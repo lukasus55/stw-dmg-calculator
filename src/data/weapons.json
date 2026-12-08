@@ -1,0 +1,203 @@
+[
+  {
+    "id": "assault_siegebreaker",
+    "slug": "siegebreaker",
+    "name": "Siegebreaker",
+    "category": "ranged",
+    "subClass": "assault",
+    "set": "Core / Military",
+    "ammoType": "light",
+    "rarities": ["epic", "legendary"],
+    "supportsCrystalEvolution": true,
+    "iconPath": null,
+    "description": "Assault Rifle: Automatic. Rapid fire weapon with good accuracy and recoil. High rate of fire burns through ammo quickly.",
+    "baseStats": {
+      "baseDamage": 43,
+      "baseCritChance": 0.1,
+      "baseCritDamage": 0.5,
+      "fireRate": 12.0,
+      "magazineSize": 30,
+      "reloadTime": 2.3,
+      "headshotMultiplier": 1.5,
+      "baseImpact": 44,
+      "baseDurability": 375
+    },
+    "perkPools": [
+      ["crit_rating", "crit_damage", "damage", "fire_rate", "reload_speed", "magazine_size"],
+      ["magazine_size", "reload_speed", "durability"],
+      ["element_physical", "element_energy", "element_fire", "element_water", "element_nature"],
+      ["crit_damage", "crit_rating", "damage", "headshot_damage"],
+      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters", "damage"]
+    ],
+    "sixthPerks": [
+      {
+        "type": "affliction",
+        "label": "Causes Affliction",
+        "description": "Causes affliction damage for 6 seconds."
+      },
+      {
+        "type": "snare",
+        "label": "Snare Target",
+        "description": "Target is slowed by 30% for 6 seconds."
+      },
+      {
+        "type": "headshot_explosion",
+        "label": "Headshot Eliminations Explode",
+        "description": "Headshot eliminations cause an explosion, damaging enemies within 0.5 tiles."
+      }
+    ],
+    "craftingCostTier5": [
+      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
+      { "name": "Efficient Mechanical Parts", "amount": 30 },
+      { "name": "Oxidized Mineral Powder", "amount": 15 },
+      { "name": "Active Powercell", "amount": 1 }
+    ],
+    "dataStatus": "verified"
+  },
+  {
+    "id": "assault_grave_digger",
+    "slug": "grave-digger",
+    "name": "Grave Digger",
+    "category": "ranged",
+    "subClass": "assault",
+    "set": "Fortnitemares",
+    "ammoType": "medium",
+    "rarities": ["legendary"],
+    "supportsCrystalEvolution": true,
+    "iconPath": null,
+    "description": "Assault Rifle: Automatic. Fires medium ammo with higher per-shot impact and larger magazine than standard rifles.",
+    "baseStats": {
+      "baseDamage": 58,
+      "baseCritChance": 0.1,
+      "baseCritDamage": 0.5,
+      "fireRate": 8.0,
+      "magazineSize": 40,
+      "reloadTime": 2.7,
+      "headshotMultiplier": 1.5,
+      "baseImpact": 65,
+      "baseDurability": 375
+    },
+    "perkPools": [
+      ["damage", "crit_rating", "crit_damage"],
+      ["reload_speed", "magazine_size", "durability"],
+      ["element_fire", "element_physical", "element_energy", "element_water", "element_nature"],
+      ["crit_damage", "crit_rating", "damage"],
+      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters"]
+    ],
+    "sixthPerks": [
+      {
+        "type": "affliction",
+        "label": "Causes Affliction",
+        "description": "Causes affliction damage for 6 seconds."
+      },
+      {
+        "type": "snare",
+        "label": "Snare Target",
+        "description": "Target is slowed by 30% for 6 seconds."
+      }
+    ],
+    "craftingCostTier5": [
+      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
+      { "name": "Efficient Mechanical Parts", "amount": 30 },
+      { "name": "Oxidized Mineral Powder", "amount": 15 },
+      { "name": "Active Powercell", "amount": 1 }
+    ],
+    "dataStatus": "estimated"
+  },
+  {
+    "id": "bow_xenon",
+    "slug": "xenon-bow",
+    "name": "Xenon Bow",
+    "category": "ranged",
+    "subClass": "bow",
+    "set": "Neon",
+    "ammoType": "energy",
+    "rarities": ["legendary"],
+    "lockedElement": "energy",
+    "supportsCrystalEvolution": true,
+    "iconPath": null,
+    "description": "Sniper Bow: Fires an energy arrow that pierces through targets, shields, and terrain.",
+    "baseStats": {
+      "baseDamage": 180,
+      "baseCritChance": 0.1,
+      "baseCritDamage": 0.75,
+      "fireRate": 2.0,
+      "magazineSize": 1,
+      "reloadTime": 1.0,
+      "headshotMultiplier": 1.5,
+      "baseImpact": 220,
+      "baseDurability": 300
+    },
+    "perkPools": [
+      ["crit_rating", "crit_damage", "damage", "reload_speed"],
+      ["fire_rate", "reload_speed", "damage"],
+      ["element_energy"],
+      ["crit_damage", "crit_rating", "damage", "headshot_damage"],
+      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters", "crit_damage"]
+    ],
+    "sixthPerks": [
+      {
+        "type": "affliction",
+        "label": "Causes Affliction",
+        "description": "Causes affliction damage for 6 seconds."
+      }
+    ],
+    "craftingCostTier5": [
+      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
+      { "name": "Efficient Mechanical Parts", "amount": 30 },
+      { "name": "Carved Twine", "amount": 15 },
+      { "name": "Active Powercell", "amount": 1 }
+    ],
+    "dataStatus": "estimated"
+  },
+  {
+    "id": "melee_spectral_blade",
+    "slug": "spectral-blade",
+    "name": "Spectral Blade",
+    "category": "melee",
+    "subClass": "sword",
+    "set": "Fortnitemares",
+    "ammoType": "none",
+    "rarities": ["legendary"],
+    "supportsCrystalEvolution": true,
+    "iconPath": null,
+    "description": "Sword: Fast-swinging blade with a Spectral Slash heavy attack that warps toward the target.",
+    "baseStats": {
+      "baseDamage": 68,
+      "baseCritChance": 0.15,
+      "baseCritDamage": 0.5,
+      "fireRate": 2.38,
+      "magazineSize": null,
+      "reloadTime": null,
+      "headshotMultiplier": null,
+      "baseImpact": 85,
+      "baseDurability": 375
+    },
+    "perkPools": [
+      ["crit_rating", "crit_damage", "damage", "attack_speed"],
+      ["heavy_attack_efficiency", "attack_speed", "durability"],
+      ["element_energy", "element_physical", "element_fire", "element_water", "element_nature"],
+      ["crit_damage", "crit_rating", "damage", "heavy_attack_efficiency"],
+      ["conditional_snared", "conditional_afflicted", "conditional_mist_monsters", "crit_damage"]
+    ],
+    "sixthPerks": [
+      {
+        "type": "snare",
+        "label": "Snare Target",
+        "description": "Target is slowed by 30% for 6 seconds."
+      },
+      {
+        "type": "affliction",
+        "label": "Causes Affliction",
+        "description": "Causes affliction damage for 6 seconds."
+      }
+    ],
+    "craftingCostTier5": [
+      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
+      { "name": "Efficient Mechanical Parts", "amount": 15 },
+      { "name": "Carved Twine", "amount": 30 },
+      { "name": "Active Powercell", "amount": 1 }
+    ],
+    "dataStatus": "verified"
+  }
+]

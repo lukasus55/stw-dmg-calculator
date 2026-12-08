@@ -1,38 +1,47 @@
 # Frontend Design & Styling Guidelines
 
-> **Status:** Visual styling rules (color palette, light/dark theme, typography, border radius, card/table styling) are marked as `[PLACEHOLDER]` and will be finalized together in the frontend design phase.
-
 ## 1. Visual Direction & Layout
-- `[PLACEHOLDER: Overall visual direction — e.g. dark/light mode, information density, approach to cards vs. data tables, and responsive layout for the calculator & weapon wiki — TBD]`
+- **Documentary Light Mode:** Clean, editorial, documentation-first interface optimized for reading dense Fortnite: Save the World weapon stats, perk interactions, and damage breakdowns without visual noise.
+- **Uncluttered Surfaces:** Prefer flat, structured sections, crisp `1px` hairline dividers (`border-border`), and clean data tables over heavy drop shadows or decorative card grids.
 
 ## 2. Color System (Theme Tokens Only)
-- **Never hardcode raw colors or default Tailwind palette utilities** (e.g., `blue-500`, `emerald-600`) directly in components once theme tokens are defined. Always reference CSS variables / Tailwind theme tokens in `globals.css`.
-- `[PLACEHOLDER: Core palette (background, surface, text, muted, primary, accent) and STW-specific semantic tokens (rarities: Common–Mythic; elements: Physical, Energy, Fire, Water, Nature) — TBD]`
+- **Never hardcode raw colors or default Tailwind palette utilities** (e.g., `blue-500`, `emerald-600`) directly in components. Always reference CSS variables / Tailwind `@theme` tokens defined in `src/app/globals.css`.
+- **Muted Neutral Core Palette:**
+  - `--color-background: #f7f7f5` (Soft paper off-white, never harsh `#ffffff`)
+  - `--color-surface: #ffffff` (Crisp elevated panels, inputs, and table rows)
+  - `--color-surface-muted: #efefec` (Subtle alternating sections, headers, and secondary controls)
+  - `--color-foreground: #171715` (Primary dark ink text)
+  - `--color-muted: #5c5c57` (Secondary labels, helper text, metadata)
+  - `--color-border: #e0e0da` (Hairline structural borders)
+  - `--color-primary: #1c1c1a` (Primary interactive buttons and active states)
+  - `--color-primary-foreground: #f7f7f5`
+- **STW Semantic Tokens (Functional Only):**
+  - Used strictly to identify weapon rarities (`--color-rarity-*`) and elements (`--color-element-*`) in badges, selectors, and elemental matrix indicators—never as decorative page backgrounds.
 
 ## 3. Typography & Fonts
-- Define font families through CSS variables (e.g., `--font-header`, `--font-sans`, and `--font-mono` for tabular numbers/DPS stats) so typefaces can be swapped without touching component code.
-- `[PLACEHOLDER: Specific font families, type scale, and numeric formatting rules — TBD]`
+- Font families are mapped through CSS variables in `src/app/globals.css` and `src/app/layout.tsx` so typefaces can be swapped in one place:
+  - `--font-sans` / `--font-header`: `Nanum Gothic` (loaded via `next/font/google`)
+  - `--font-mono`: `JetBrains Mono` (used with `tabular-nums` for all damage numbers, DPS outputs, percentages, and stat tables)
 
 ## 4. Media & Assets
-- Never invent unverified external image URLs. Reference local assets under `/public` (e.g., `/images/weapons/...`) or verified project asset paths.
-- When an asset is not yet available, render a clean, intentional fallback placeholder and track missing files.
+- Never invent unverified external image URLs. Reference local assets under `/public/images/weapons/` when available.
+- When a weapon icon is not yet available, render a clean, intentional inline SVG category fallback (`Assault`, `Bow`, `Sword`, etc.).
 
 ## 5. Universal UI & Anti-Slop Principles
-Avoid generic AI-generated UI patterns:
-- **No Emojis in UI:** Never use Unicode emojis (`🚀`, `🔥`, `💡`, etc.) as UI icons. Use `lucide-react` for general interface actions and dedicated inline SVGs or game icons for STW elements and stats.
+- **No Emojis in UI:** Never use Unicode emojis (`🚀`, `🔥`, `💡`, etc.) as UI icons. Use `lucide-react` for interface actions and dedicated inline SVGs for STW elements and weapon categories.
 - **No Decorative Clutter:** Do not sprinkle meaningless decorative symbols (`•`, `~`, `→` on every button, `[ ... ]`) unless they serve a clear functional purpose.
 - **No Unnecessary Overline Labels:** Avoid generic uppercase eyebrow tags above section headings unless they provide real categorical navigation.
-- `[PLACEHOLDER: Rules for elevation, borders, shadows, gradients, and surfaces — TBD]`
+- **No Glassmorphism or Neon Glow:** Keep surfaces solid, flat, and high-contrast.
 
 ## 6. Interaction, Accessibility & Consistency
-- **Contrast & Readability First:** Prioritize legibility—especially for dense numeric outputs, perk selectors, and elemental multiplier tables.
+- **Contrast & Readability First:** Prioritize legibility—especially for numeric outputs, perk selectors, and elemental multiplier tables.
 - **Interactive States:**
   - Every clickable/interactive element (`button`, `a`, custom controls) **must** have `cursor-pointer` and a clear hover/focus-visible transition.
   - Static, non-interactive elements **must never** have hover states.
-- **Border Radius:** `[PLACEHOLDER: Allowed border radius scale for containers, inputs, and buttons — TBD]`
-- **Section Rhythm:** `[PLACEHOLDER: Background contrast and spacing rules between adjacent panels/sections — TBD]`
+- **Border Radius:** Technical, subtle rounding (`rounded-sm` / `2px–4px` max for containers, inputs, and buttons; `rounded-full` only for status dots if needed).
+- **Section Rhythm:** Alternate subtly between `bg-background` and `bg-surface` / `bg-surface-muted` with `1px` `border-border` dividers rather than stacking identical boxed cards.
 
 ## 7. UX & Information Architecture
-- **Clear Visual Hierarchy:** Use scale, whitespace, and strategic accent contrast to guide the user naturally from weapon/perk configuration to resulting DMG/DPS breakdowns.
-- **Low Cognitive Load:** Group related controls cleanly (Gestalt proximity) and surface complex interactions (like 1st hit vs. 2nd+ hit conditional perk combos) without overwhelming the primary view.
-- **Action-Oriented Labels:** Avoid vague labels ("More", "Click here"). Controls and CTAs must clearly state what they do.
+- **Clear Visual Hierarchy:** Guide the user naturally from weapon/perk configuration to resulting DMG/DPS breakdowns, Hit #1 vs. Hit #2+ conditional combos, and Affliction DoT.
+- **Low Cognitive Load:** Group related controls cleanly (Weapon Setup, Perks 1–6, Player F.O.R.T. & Target) and surface complex STW mechanics transparently.
+- **Action-Oriented Labels:** Avoid vague labels ("More", "Click here"). Controls and CTAs must clearly state what they do (e.g., "Open in Calculator", "View Schematic").

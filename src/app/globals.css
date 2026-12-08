@@ -1,1 +1,38 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-background: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efefec;
+  --color-foreground: #171715;
+  --color-muted: #5c5c57;
+  --color-border: #e0e0da;
+  --color-primary: #1c1c1a;
+  --color-primary-foreground: #f7f7f5;
+
+  /* STW Rarity Tokens */
+  --color-rarity-common: #7a7a76;
+  --color-rarity-uncommon: #3b823e;
+  --color-rarity-rare: #2c6fb8;
+  --color-rarity-epic: #7c42a8;
+  --color-rarity-legendary: #c26417;
+  --color-rarity-mythic: #a87b16;
+
+  /* STW Element Tokens */
+  --color-element-physical: #5c5c57;
+  --color-element-energy: #247ba0;
+  --color-element-fire: #c44522;
+  --color-element-water: #2b6cb0;
+  --color-element-nature: #8b7514;
+
+  /* Typography Tokens (swap font variables in layout.tsx to change site-wide) */
+  --font-sans: var(--font-nanum-gothic), ui-sans-serif, system-ui, sans-serif;
+  --font-header: var(--font-nanum-gothic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
