@@ -215,11 +215,16 @@ export function calculateWeaponDamage(
   const isCrystal =
     input.level >= 34 && input.evolution === "crystal" && weapon.supportsCrystalEvolution;
 
+  const useFort = input.includeFortStats !== false;
+  const effectiveOffense = useFort ? Math.max(0, input.offense) : 0;
+  const effectiveTech = useFort ? Math.max(0, input.tech) : 0;
+  const effectiveHad = useFort ? Math.max(0, input.heroAbilityDamage) : 100;
+
   // 1. Base damage scaling: Rarity -> Level -> Crystal Evolution -> Offense FORT stat
   const rarityMod = RARITY_STAT_MULTIPLIERS[input.rarity];
   const levelMod = getLevelMultiplier(input.level);
   const evolutionDmgMod = isCrystal ? CRYSTAL_EVOLUTION_MODS.damageMultiplier : 1.0;
-  const offenseMod = 1 + Math.max(0, input.offense) / 100;
+  const offenseMod = 1 + effectiveOffense / 100;
 
   const scaledWeaponDamage =
     weapon.baseStats.baseDamage * rarityMod * levelMod * evolutionDmgMod * offenseMod;
@@ -320,9 +325,9 @@ export function calculateWeaponDamage(
     effectiveSixthPerk === "affliction"
       ? calculateAfflictionDot(
           weapon,
-          input.offense,
-          input.tech,
-          input.heroAbilityDamage,
+          effectiveOffense,
+          effectiveTech,
+          effectiveHad,
           baseAdditiveBonus + conditionalComboBonus,
           totalCritChance,
           critDamageFromPerks
@@ -335,6 +340,23 @@ export function calculateWeaponDamage(
           totalSixSecondDamage: 0,
           dpsContribution: 0,
         };
+
+  // 6b. Damage composition breakdown (sums to subsequentHits.averageHit)
+  const basePerHit = scaledWeaponDamage * elementalMultiplier;
+  const perksPerHit = subsequentHitTrueDamage - basePerHit;
+  const avgBodyOnly =
+    subsequentHits.bodyShot * (1 - totalCritChance) +
+    subsequentHits.critBodyShot * totalCritChance;
+  const critPerHit = avgBodyOnly - subsequentHitTrueDamage;
+  const headshotPerHit = subsequentHits.averageHit - avgBodyOnly;
+
+  const composition = {
+    basePerHit,
+    perksPerHit,
+    critPerHit,
+    headshotPerHit,
+    afflictionDps: affliction.dpsContribution,
+  };
 
   // 7. Full Elemental Matrix across all 4 Husk elements (using subsequentHits scaling)
   const huskElements: HuskElement[] = ["physical", "fire", "water", "nature"];
@@ -376,6 +398,7 @@ export function calculateWeaponDamage(
     subsequentHits,
     hasConditionalCombo: conditionalComboBonus > 0,
     affliction,
+    composition,
     elementalMatrix,
   };
 }

@@ -105,6 +105,211 @@
     "dataStatus": "estimated"
   },
   {
+    "id": "assault_wraith",
+    "slug": "wraith",
+    "name": "Wraith",
+    "category": "ranged",
+    "subClass": "assault",
+    "set": "Military",
+    "ammoType": "medium",
+    "rarities": ["epic", "legendary"],
+    "supportsCrystalEvolution": true,
+    "iconPath": null,
+    "description": "Silenced Assault Rifle: High base critical chance and critical damage, excelling at medium-range precision fire.",
+    "baseStats": {
+      "baseDamage": 50,
+      "baseCritChance": 0.2,
+      "baseCritDamage": 0.75,
+      "fireRate": 8.5,
+      "magazineSize": 30,
+      "reloadTime": 2.4,
+      "headshotMultiplier": 1.5,
+      "baseImpact": 52,
+      "baseDurability": 375
+    },
+    "perkPools": [
+      ["crit_rating", "crit_damage", "damage", "headshot_damage"],
+      ["magazine_size", "reload_speed", "durability"],
+      ["element_energy", "element_physical", "element_fire", "element_water", "element_nature"],
+      ["crit_damage", "crit_rating", "damage"],
+      ["crit_damage", "conditional_afflicted", "conditional_snared", "conditional_mist_monsters"]
+    ],
+    "sixthPerks": [
+      {
+        "type": "affliction",
+        "label": "Causes Affliction",
+        "description": "Causes affliction damage for 6 seconds."
+      },
+      {
+        "type": "snare",
+        "label": "Snare Target",
+        "description": "Target is slowed by 30% for 6 seconds."
+      },
+      {
+        "type": "headshot_explosion",
+        "label": "Headshot Eliminations Explode",
+        "description": "Headshot eliminations cause an explosion within 0.5 tiles."
+      }
+    ],
+    "craftingCostTier5": [
+      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
+      { "name": "Efficient Mechanical Parts", "amount": 30 },
+      { "name": "Oxidized Mineral Powder", "amount": 15 },
+      { "name": "Active Powercell", "amount": 1 }
+    ],
+    "dataStatus": "estimated"
+  },
+  {
+    "id": "assault_pain_train",
+    "slug": "pain-train",
+    "name": "Pain Train",
+    "category": "ranged",
+    "subClass": "assault",
+    "set": "Holiday",
+    "ammoType": "light",
+    "rarities": ["legendary"],
+    "supportsCrystalEvolution": true,
+    "iconPath": null,
+    "description": "Assault Rifle: Hard-hitting automatic rifle with steady recoil and flexible crit or damage perk builds.",
+    "baseStats": {
+      "baseDamage": 56,
+      "baseCritChance": 0.1,
+      "baseCritDamage": 0.5,
+      "fireRate": 8.0,
+      "magazineSize": 32,
+      "reloadTime": 2.3,
+      "headshotMultiplier": 1.5,
+      "baseImpact": 58,
+      "baseDurability": 375
+    },
+    "perkPools": [
+      ["crit_rating", "damage", "fire_rate"],
+      ["reload_speed", "magazine_size", "durability"],
+      ["element_energy", "element_physical", "element_fire", "element_water", "element_nature"],
+      ["crit_damage", "damage", "crit_rating"],
+      ["crit_damage", "conditional_afflicted", "conditional_mist_monsters"]
+    ],
+    "sixthPerks": [
+      {
+        "type": "affliction",
+        "label": "Causes Affliction",
+        "description": "Causes affliction damage for 6 seconds."
+      },
+      {
+        "type": "standing_still_damage",
+        "label": "Standing Still Damage",
+        "description": "Standing still grants +11% damage per second, stacking up to 5 times."
+      }
+    ],
+    "craftingCostTier5": [
+      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
+      { "name": "Efficient Mechanical Parts", "amount": 30 },
+      { "name": "Oxidized Mineral Powder", "amount": 15 },
+      { "name": "Active Powercell", "amount": 1 }
+    ],
+    "dataStatus": "estimated"
+  },
+  {
+    "id": "smg_thrasher",
+    "slug": "thrasher",
+    "name": "Thrasher",
+    "category": "ranged",
+    "subClass": "smg",
+    "set": "Core",
+    "ammoType": "light",
+    "rarities": ["epic", "legendary"],
+    "supportsCrystalEvolution": true,
+    "iconPath": null,
+    "description": "Submachine Gun: High fire rate close-quarters SMG with rapid magazine dump and fast reload.",
+    "baseStats": {
+      "baseDamage": 34,
+      "baseCritChance": 0.1,
+      "baseCritDamage": 0.5,
+      "fireRate": 14.0,
+      "magazineSize": 35,
+      "reloadTime": 2.0,
+      "headshotMultiplier": 1.5,
+      "baseImpact": 30,
+      "baseDurability": 375
+    },
+    "perkPools": [
+      ["crit_rating", "damage", "fire_rate"],
+      ["magazine_size", "reload_speed", "durability"],
+      ["element_energy", "element_physical", "element_fire", "element_water", "element_nature"],
+      ["crit_damage", "crit_rating", "damage"],
+      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters"]
+    ],
+    "sixthPerks": [
+      {
+        "type": "affliction",
+        "label": "Causes Affliction",
+        "description": "Causes affliction damage for 6 seconds."
+      },
+      {
+        "type": "snare",
+        "label": "Snare Target",
+        "description": "Target is slowed by 30% for 6 seconds."
+      }
+    ],
+    "craftingCostTier5": [
+      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
+      { "name": "Efficient Mechanical Parts", "amount": 30 },
+      { "name": "Oxidized Mineral Powder", "amount": 15 },
+      { "name": "Active Powercell", "amount": 1 }
+    ],
+    "dataStatus": "estimated"
+  },
+  {
+    "id": "shotgun_ground_pounder",
+    "slug": "ground-pounder",
+    "name": "Ground Pounder",
+    "category": "ranged",
+    "subClass": "shotgun",
+    "set": "Military",
+    "ammoType": "shells",
+    "rarities": ["epic", "legendary"],
+    "supportsCrystalEvolution": true,
+    "iconPath": null,
+    "description": "Semi-Auto Shotgun: High burst close-range shotgun with fast fire rate and strong single-target stopping power.",
+    "baseStats": {
+      "baseDamage": 145,
+      "baseCritChance": 0.1,
+      "baseCritDamage": 0.5,
+      "fireRate": 3.5,
+      "magazineSize": 7,
+      "reloadTime": 3.8,
+      "headshotMultiplier": 1.5,
+      "baseImpact": 240,
+      "baseDurability": 375
+    },
+    "perkPools": [
+      ["crit_rating", "damage", "fire_rate"],
+      ["reload_speed", "magazine_size", "durability"],
+      ["element_energy", "element_physical", "element_fire", "element_water", "element_nature"],
+      ["crit_damage", "damage", "crit_rating"],
+      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters"]
+    ],
+    "sixthPerks": [
+      {
+        "type": "affliction",
+        "label": "Causes Affliction",
+        "description": "Causes affliction damage for 6 seconds."
+      },
+      {
+        "type": "snare",
+        "label": "Snare Target",
+        "description": "Target is slowed by 30% for 6 seconds."
+      }
+    ],
+    "craftingCostTier5": [
+      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
+      { "name": "Efficient Mechanical Parts", "amount": 30 },
+      { "name": "Oxidized Mineral Powder", "amount": 15 },
+      { "name": "Active Powercell", "amount": 1 }
+    ],
+    "dataStatus": "estimated"
+  },
+  {
     "id": "bow_xenon",
     "slug": "xenon-bow",
     "name": "Xenon Bow",
@@ -146,6 +351,107 @@
       { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
       { "name": "Efficient Mechanical Parts", "amount": 30 },
       { "name": "Carved Twine", "amount": 15 },
+      { "name": "Active Powercell", "amount": 1 }
+    ],
+    "dataStatus": "estimated"
+  },
+  {
+    "id": "bow_vacuum_tube",
+    "slug": "vacuum-tube-bow",
+    "name": "Vacuum Tube Bow",
+    "category": "ranged",
+    "subClass": "bow",
+    "set": "Vacuum Tube",
+    "ammoType": "energy",
+    "rarities": ["legendary"],
+    "lockedElement": "nature",
+    "supportsCrystalEvolution": true,
+    "iconPath": null,
+    "description": "Sniper Bow: Nature-locked bow whose arrows can chain lightning to nearby enemies on hit.",
+    "baseStats": {
+      "baseDamage": 195,
+      "baseCritChance": 0.1,
+      "baseCritDamage": 0.75,
+      "fireRate": 2.0,
+      "magazineSize": 1,
+      "reloadTime": 1.0,
+      "headshotMultiplier": 1.5,
+      "baseImpact": 230,
+      "baseDurability": 300
+    },
+    "perkPools": [
+      ["crit_rating", "crit_damage", "damage", "reload_speed"],
+      ["fire_rate", "reload_speed", "damage"],
+      ["element_nature"],
+      ["crit_damage", "crit_rating", "damage", "headshot_damage"],
+      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters", "crit_damage"]
+    ],
+    "sixthPerks": [
+      {
+        "type": "chain_lightning",
+        "label": "Chain Lightning",
+        "description": "Eliminating or hitting an enemy chains lightning to up to 6 nearby targets."
+      },
+      {
+        "type": "affliction",
+        "label": "Causes Affliction",
+        "description": "Causes affliction damage for 6 seconds."
+      }
+    ],
+    "craftingCostTier5": [
+      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
+      { "name": "Efficient Mechanical Parts", "amount": 30 },
+      { "name": "Carved Twine", "amount": 15 },
+      { "name": "Active Powercell", "amount": 1 }
+    ],
+    "dataStatus": "estimated"
+  },
+  {
+    "id": "launcher_potshot",
+    "slug": "potshot",
+    "name": "The Potshot",
+    "category": "ranged",
+    "subClass": "launcher",
+    "set": "Spy",
+    "ammoType": "rockets",
+    "rarities": ["legendary"],
+    "supportsCrystalEvolution": false,
+    "iconPath": null,
+    "description": "Explosive Launcher: Fires a proximity grenade that deals massive single-target splash damage. Ore evolution only.",
+    "baseStats": {
+      "baseDamage": 420,
+      "baseCritChance": 0.1,
+      "baseCritDamage": 0.5,
+      "fireRate": 0.85,
+      "magazineSize": 1,
+      "reloadTime": 2.3,
+      "headshotMultiplier": null,
+      "baseImpact": 650,
+      "baseDurability": 125
+    },
+    "perkPools": [
+      ["crit_rating", "damage", "reload_speed"],
+      ["reload_speed", "damage", "durability"],
+      ["element_physical", "element_energy", "element_fire", "element_water", "element_nature"],
+      ["crit_damage", "damage", "crit_rating"],
+      ["conditional_mist_monsters", "conditional_afflicted", "conditional_snared"]
+    ],
+    "sixthPerks": [
+      {
+        "type": "standing_still_damage",
+        "label": "Standing Still Damage",
+        "description": "Standing still grants +11% damage per second, stacking up to 5 times."
+      },
+      {
+        "type": "affliction",
+        "label": "Causes Affliction",
+        "description": "Causes affliction damage for 6 seconds."
+      }
+    ],
+    "craftingCostTier5": [
+      { "name": "Brightcore Ore", "amount": 15 },
+      { "name": "Efficient Mechanical Parts", "amount": 30 },
+      { "name": "Oxidized Mineral Powder", "amount": 15 },
       { "name": "Active Powercell", "amount": 1 }
     ],
     "dataStatus": "estimated"

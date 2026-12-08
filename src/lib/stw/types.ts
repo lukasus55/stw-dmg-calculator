@@ -139,6 +139,8 @@ export interface CalculationInput {
   perks: SelectedPerk[];
   /** Selected 6th perk (active on Legendary/Mythic). */
   sixthPerk: SixthPerkType;
+  /** Whether to include player F.O.R.T. stats (Offense/Tech/HAD). False = pure schematic stats. */
+  includeFortStats?: boolean;
   /** Player's F.O.R.T. Offense stat. */
   offense: number;
   /** Player's F.O.R.T. Tech stat (used for 6th perk effects like Affliction). */
@@ -179,6 +181,19 @@ export interface ElementalEffectivenessRow {
   sustainedDps: number;
 }
 
+export interface DamageComposition {
+  /** Base weapon hit (Level/Rarity/Evolution/Offense * Elemental) without perks/crit/HS. */
+  basePerHit: number;
+  /** Extra damage per hit contributed by additive damage & element perks. */
+  perksPerHit: number;
+  /** Extra average damage per hit contributed by Critical Hits. */
+  critPerHit: number;
+  /** Extra average damage per hit contributed by Headshots. */
+  headshotPerHit: number;
+  /** Average Affliction DoT DPS (damage per second), if active. */
+  afflictionDps: number;
+}
+
 export interface CalculationResult {
   effectivePowerLevel: number;
   effectiveFireRate: number;
@@ -198,5 +213,6 @@ export interface CalculationResult {
   /** True if subsequent hits gain extra damage from a 6th-perk + conditional-perk combo. */
   hasConditionalCombo: boolean;
   affliction: AfflictionBreakdown;
+  composition: DamageComposition;
   elementalMatrix: ElementalEffectivenessRow[];
 }

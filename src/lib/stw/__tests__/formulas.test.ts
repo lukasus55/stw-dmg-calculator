@@ -151,4 +151,27 @@ describe("calculateWeaponDamage", () => {
     assert.ok(result.firstHit.critHeadshot !== null);
     assert.ok(Math.abs(result.firstHit.critHeadshot / body - 3.35) < 1e-6);
   });
+
+  it("ignores player F.O.R.T. stats when includeFortStats is false and sums composition to averageHit", () => {
+    const pureResult = calculateWeaponDamage(mockRangedWeapon, {
+      ...baseInput,
+      includeFortStats: false,
+      headshotRate: 0.25,
+    });
+    const fortResult = calculateWeaponDamage(mockRangedWeapon, {
+      ...baseInput,
+      includeFortStats: true,
+      headshotRate: 0.25,
+    });
+
+    // Offense 3000 = 31x multiplier compared to pure schematic (Offense 0)
+    assert.ok(Math.abs(fortResult.firstHit.bodyShot / pureResult.firstHit.bodyShot - 31) < 1e-6);
+
+    const compSum =
+      pureResult.composition.basePerHit +
+      pureResult.composition.perksPerHit +
+      pureResult.composition.critPerHit +
+      pureResult.composition.headshotPerHit;
+    assert.ok(Math.abs(compSum - pureResult.subsequentHits.averageHit) < 1e-6);
+  });
 });

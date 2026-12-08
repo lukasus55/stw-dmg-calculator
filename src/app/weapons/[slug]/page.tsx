@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ElementIcon } from "@/components/stw/ElementIcon";
+import { StarRating } from "@/components/stw/StarRating";
 import { Badge } from "@/components/ui/Badge";
 import { WeaponCategoryIcon } from "@/components/weapons/WeaponCategoryIcon";
 import { getWeaponBySlug, PERK_LABELS, WEAPONS } from "@/lib/stw";
@@ -44,10 +46,12 @@ export default async function WeaponDetailPage({
               <h1 className="font-header font-extrabold text-2xl sm:text-3xl text-foreground">
                 {weapon.name}
               </h1>
+              <StarRating level={50} />
               <Badge tone="neutral">{weapon.dataStatus}</Badge>
               {weapon.lockedElement ? (
-                <Badge tone={weapon.lockedElement}>
-                  Locked: {weapon.lockedElement}
+                <Badge tone={weapon.lockedElement} className="gap-1">
+                  <ElementIcon element={weapon.lockedElement} className="w-3 h-3" />
+                  <span>Locked: {weapon.lockedElement}</span>
                 </Badge>
               ) : null}
             </div>

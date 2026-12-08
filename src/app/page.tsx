@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Calculator, Database, Layers, ShieldAlert } from "lucide-react";
+import { ElementIcon } from "@/components/stw/ElementIcon";
 import { Badge } from "@/components/ui/Badge";
 import { ELEMENTAL_MATRIX, WEAPONS, type ElementType, type HuskElement } from "@/lib/stw";
 
@@ -114,7 +115,10 @@ export default function HomePage() {
                 {ELEMENTS.map((el) => (
                   <tr key={el} className="border-b border-border last:border-b-0">
                     <td className="py-2.5 px-4">
-                      <Badge tone={el}>{el}</Badge>
+                      <div className="inline-flex items-center gap-2">
+                        <ElementIcon element={el} className="w-4 h-4" />
+                        <Badge tone={el}>{el}</Badge>
+                      </div>
                     </td>
                     {HUSK_ELEMENTS.map((husk) => {
                       const mult = ELEMENTAL_MATRIX[el][husk];
