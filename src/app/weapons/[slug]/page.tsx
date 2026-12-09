@@ -70,7 +70,9 @@ export default async function WeaponDetailPage({
     notFound();
   }
 
-  const weaponIconSrc = resolvePublicAsset(`images/weapons/${weapon.slug}.png`);
+  const weaponIconSrc =
+    (weapon.iconPath ? resolvePublicAsset(weapon.iconPath.replace(/^\/+/, "")) : null) ??
+    resolvePublicAsset(`images/weapons/${weapon.slug}.png`);
   const categoryIconSrc =
     weapon.category === "melee" ? "/images/categories/melee.png" : "/images/categories/ranged.png";
   const ammoIconSrc = getAmmoIconPath(weapon.ammoType);

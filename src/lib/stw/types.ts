@@ -47,6 +47,8 @@ export type PerkStatType =
   | "life_leech"
   | "armor"
   | "movement_speed"
+  | "cooling_rate"
+  | "heat_capacity"
   | "element_physical"
   | "element_energy"
   | "element_fire"
@@ -55,6 +57,7 @@ export type PerkStatType =
   | "conditional_afflicted"
   | "conditional_snared"
   | "conditional_stunned"
+  | "conditional_dancing"
   | "conditional_mist_monsters";
 
 export type SixthPerkType =
@@ -68,10 +71,18 @@ export type SixthPerkType =
   | "standing_still_shield"
   | "stack_crit_rating"
   | "stack_damage"
+  | "stack_fire_rate"
   | "headshot_streak_damage"
   | "reload_explosion"
   | "reload_damage"
   | "impact_break_damage"
+  | "aoe_nova"
+  | "freeze"
+  | "dance"
+  | "shield_regen"
+  | "execute"
+  | "elemental_bonus"
+  | "special"
   | "none";
 
 export interface PerkChoice {

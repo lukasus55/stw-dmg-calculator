@@ -157,6 +157,8 @@ function computeAoeDps(
       effectiveCritChance * SCORE_BENCHMARK.explosionTargets * SCORE_BENCHMARK.explosionDamageRatio;
   } else if (sixthPerk === "reload_explosion") {
     aoeMultiplier += 0.35 * SCORE_BENCHMARK.explosionTargets;
+  } else if (sixthPerk === "aoe_nova") {
+    aoeMultiplier += 0.45 * SCORE_BENCHMARK.explosionTargets;
   }
 
   if (weapon.subClass === "launcher") {
@@ -184,8 +186,8 @@ function computeHandlingRaw(
   const scaledImpact = weapon.baseStats.baseImpact * getLevelMultiplier(SCORE_BENCHMARK.level);
   const impactFactor = Math.min(1, scaledImpact / 4000);
   const responsiveness = weapon.category === "melee" ? 1 : Math.min(1, effectiveFireRate / 8);
-  const snareBonus = sixthPerk === "snare" ? 0.1 : 0;
-  const shieldBonus = sixthPerk === "standing_still_shield" ? 0.08 : 0;
+  const snareBonus = sixthPerk === "snare" || sixthPerk === "freeze" || sixthPerk === "dance" ? 0.1 : 0;
+  const shieldBonus = sixthPerk === "standing_still_shield" || sixthPerk === "shield_regen" ? 0.08 : 0;
   const reloadBonus = sixthPerk === "reload_damage" ? 0.06 : 0;
   const stationaryPenalty =
     sixthPerk === "standing_still_damage" || sixthPerk === "standing_still_mist" ? -0.05 : 0;
@@ -264,6 +266,12 @@ export function evaluatePerkLoadoutScore(
     blendedSingleDps *= 1.18;
   } else if (effectiveSixth === "stack_crit_rating") {
     blendedSingleDps *= 1.15;
+  } else if (effectiveSixth === "stack_fire_rate") {
+    blendedSingleDps *= 1.16;
+  } else if (effectiveSixth === "execute") {
+    blendedSingleDps *= 1.14;
+  } else if (effectiveSixth === "elemental_bonus") {
+    blendedSingleDps *= 1.09;
   } else if (effectiveSixth === "headshot_streak_damage") {
     blendedSingleDps *= 1 + 0.3 * Math.min(1, input.headshotRate * 2);
   } else if (effectiveSixth === "reload_damage") {

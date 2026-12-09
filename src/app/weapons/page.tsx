@@ -13,6 +13,13 @@ export const metadata: Metadata = {
 function resolveWeaponIcons(): Record<string, string | null> {
   const icons: Record<string, string | null> = {};
   for (const w of WEAPONS) {
+    if (w.iconPath) {
+      const candidate = path.join(process.cwd(), "public", w.iconPath.replace(/^\/+/, ""));
+      if (fs.existsSync(candidate)) {
+        icons[w.slug] = w.iconPath;
+        continue;
+      }
+    }
     const filePath = path.join(process.cwd(), "public", "images", "weapons", `${w.slug}.png`);
     icons[w.slug] = fs.existsSync(filePath) ? `/images/weapons/${w.slug}.png` : null;
   }

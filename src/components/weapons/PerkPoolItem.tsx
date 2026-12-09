@@ -29,6 +29,8 @@ const PERK_DESCRIPTIONS: Record<PerkStatType, string> = {
   life_leech: "Life Leech on melee hit",
   armor: "Armor rating while weapon is equipped",
   movement_speed: "Movement Speed while weapon is equipped",
+  cooling_rate: "Overheat Cooling Rate",
+  heat_capacity: "Weapon Heat Capacity before overheating",
   element_physical: "Physical Damage (50% vs elemental husks)",
   element_energy: "Energy Damage (75% vs all elemental husks)",
   element_fire: "Fire Damage (100% vs Nature, 67% vs Fire, 25% vs Water)",
@@ -37,6 +39,7 @@ const PERK_DESCRIPTIONS: Record<PerkStatType, string> = {
   conditional_afflicted: "Damage to Afflicted targets",
   conditional_snared: "Damage to Snared/Slowed targets",
   conditional_stunned: "Damage to Stunned, Staggered, or Knocked Down targets",
+  conditional_dancing: "Damage to Dancing targets",
   conditional_mist_monsters: "Damage to Mist Monsters & Bosses",
 };
 

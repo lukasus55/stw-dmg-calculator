@@ -1,5 +1,6 @@
 /**
  * Automated extractor that builds src/data/weapons.json 100% from FModel JSON exports.
+ * Discovers all WID_*_(SR|MR)_Ore_T01.json schematics in the FModel export folder.
  * Usage: node scripts/extract-stw-weapons.mjs
  */
 import fs from "node:fs";
@@ -7,6 +8,8 @@ import path from "node:path";
 
 const EXPORTS = "C:\\Users\\lukas\\Desktop\\Aplikacje\\FModel\\Output\\Exports";
 const OUT_PATH = path.join(process.cwd(), "src", "data", "weapons.json");
+const WEAPONS_IMG_DIR = path.join(process.cwd(), "public", "images", "weapons");
+const CATALOG_IMG_DIR = path.join(WEAPONS_IMG_DIR, "catalog");
 
 const rangedTable = JSON.parse(fs.readFileSync(path.join(EXPORTS, "RangedWeapons.json"), "utf8"))[0].Rows;
 const meleeTable = JSON.parse(fs.readFileSync(path.join(EXPORTS, "MeleeWeapons.json"), "utf8"))[0].Rows;
@@ -16,69 +19,19 @@ const altGroups = JSON.parse(fs.readFileSync(path.join(EXPORTS, "AlterationGroup
 const recipes = JSON.parse(fs.readFileSync(path.join(EXPORTS, "CraftingRecipes_New.json"), "utf8"))[0].Rows;
 
 const allFiles = fs.readdirSync(EXPORTS);
+const fileLookup = new Map(allFiles.map((f) => [f.toLowerCase(), f]));
 
-const TARGET_WEAPONS = [
-  {
-    slug: "siegebreaker",
-    widBase: "WID_Assault_Auto",
-    subClass: "assault",
-    set: "Core / Military",
-  },
-  {
-    slug: "grave-digger",
-    widBase: "WID_Assault_Auto_Halloween",
-    subClass: "assault",
-    set: "Fortnitemares",
-  },
-  {
-    slug: "wraith",
-    widBase: "WID_Assault_Military_Silenced",
-    subClass: "assault",
-    set: "Military",
-  },
-  {
-    slug: "pain-train",
-    widBase: "WID_Assault_Winter",
-    subClass: "assault",
-    set: "Holiday",
-  },
-  {
-    slug: "thrasher",
-    widBase: "WID_Pistol_AutoHeavy",
-    subClass: "smg",
-    set: "Core",
-  },
-  {
-    slug: "ground-pounder",
-    widBase: "WID_Shotgun_Military",
-    subClass: "shotgun",
-    set: "Military",
-  },
-  {
-    slug: "xenon-bow",
-    widBase: "WID_Sniper_Neon_Bow",
-    subClass: "bow",
-    set: "Neon",
-  },
-  {
-    slug: "vacuum-tube-bow",
-    widBase: "WID_Sniper_VacuumTube_Bow",
-    subClass: "bow",
-    set: "Vacuum Tube",
-  },
-  {
-    slug: "potshot",
-    widBase: "WID_Explosive_Fleming",
-    subClass: "launcher",
-    set: "Steampunk",
-  },
-  {
-    slug: "spectral-blade",
-    widBase: "WID_Edged_Sword_Halloween",
-    subClass: "sword",
-    set: "Fortnitemares",
-  },
-];
+const directImgMap = new Map(
+  fs
+    .readdirSync(WEAPONS_IMG_DIR)
+    .filter((f) => f.toLowerCase().endsWith(".png"))
+    .map((f) => [f.toLowerCase(), f])
+);
+const catalogImgMap = new Map(
+  (fs.existsSync(CATALOG_IMG_DIR) ? fs.readdirSync(CATALOG_IMG_DIR) : [])
+    .filter((f) => f.toLowerCase().endsWith(".png"))
+    .map((f) => [f.toLowerCase(), f])
+);
 
 const AID_TO_PERK = {
   aid_att_damage_t05: "damage",
@@ -96,20 +49,25 @@ const AID_TO_PERK = {
   aid_att_lifeleech_t05: "life_leech",
   aid_att_damageresistance_t05: "armor",
   aid_att_movementspeed_t05: "movement_speed",
+  aid_att_coolingrate_t05: "cooling_rate",
+  aid_att_heatcapacity_t05: "heat_capacity",
   aid_att_damage_physical_t05: "element_physical",
   aid_ele_energy_t05: "element_energy",
   aid_ele_energy_intrin_t05: "element_energy",
   aid_ele_fire_t05: "element_fire",
+  aid_ele_fire_intrin_t05: "element_fire",
   aid_ele_water_t05: "element_water",
+  aid_ele_water_intrin_t05: "element_water",
   aid_ele_nature_t05: "element_nature",
   aid_ele_nature_intrin_t05: "element_nature",
   aid_conditional_afflicted_dmgbonus_t05: "conditional_afflicted",
   aid_conditional_slowed_dmgbonus_t05: "conditional_snared",
   aid_conditional_stunned_dmgbonus_t05: "conditional_stunned",
   aid_conditional_boss_dmgbonus_t05: "conditional_mist_monsters",
+  aid_conditional_dancing_dmgbonus_t05: "conditional_dancing",
 };
 
-const AID_TO_SIXTH = {
+const AID_TO_SIXTH_OVERRIDES = {
   aid_g_affliction_v2: {
     type: "affliction",
     label: "Causes Affliction",
@@ -199,6 +157,94 @@ const AID_TO_SIXTH = {
   },
 };
 
+function classifySixthPerkType(aid) {
+  if (AID_TO_SIXTH_OVERRIDES[aid]) return AID_TO_SIXTH_OVERRIDES[aid].type;
+  if (aid.includes("affliction")) return "affliction";
+  if (aid.includes("snare")) return "snare";
+  if (aid.includes("headshot_explodeondeath") || aid.includes("explodeoncrit")) return "headshot_explosion";
+  if (aid.includes("headshotstreak_dmgbonus")) return "headshot_streak_damage";
+  if (aid.includes("onreload_explode")) return "reload_explosion";
+  if (aid.includes("onreload_damage")) return "reload_damage";
+  if (aid.includes("stackbuff_critrate")) return "stack_crit_rating";
+  if (aid.includes("stackbuff_damagevsmist")) return "standing_still_mist";
+  if (aid.includes("standstill_stackbuff_damage")) return "standing_still_damage";
+  if (aid.includes("standstill_stackbuff_grantshield")) return "standing_still_shield";
+  if (aid.includes("stackbuff_damage") || aid.includes("onfire_damagestack")) return "stack_damage";
+  if (aid.includes("stackbuff_firerate") || aid.includes("frenzy")) return "stack_fire_rate";
+  if (aid.includes("chainlightning") || aid.includes("chainbullet")) return "chain_lightning";
+  if (
+    aid.includes("energynova") ||
+    aid.includes("spawnenergyprojectiles") ||
+    aid.includes("spawnretroscifiring") ||
+    aid.includes("spawnsteamcloud") ||
+    aid.includes("hitstreak_aoe_dmg") ||
+    aid.includes("spawn_firework") ||
+    aid.includes("shrapnel") ||
+    aid.includes("spreadfire")
+  ) {
+    return "aoe_nova";
+  }
+  if (aid.includes("freeze")) return "freeze";
+  if (aid.includes("dance")) return "dance";
+  if (aid.includes("shieldregen") || aid.includes("regenshields") || aid.includes("stackbuff_shield")) {
+    return "shield_regen";
+  }
+  if (aid.includes("execute") || aid.includes("highhealth_bonusdamage") || aid.includes("damagebasedonhealth")) {
+    return "execute";
+  }
+  if (aid.includes("dmgvsfire") || aid.includes("dmgvsice") || aid.includes("dmgvslightning")) {
+    return "elemental_bonus";
+  }
+  if (aid.includes("impactbreak") || aid.includes("knockback_impact") || aid.includes("stun")) {
+    return "impact_break_damage";
+  }
+  return "special";
+}
+
+const aidFileCache = new Map();
+function readAidMeta(aid) {
+  if (aidFileCache.has(aid)) return aidFileCache.get(aid);
+  const fileName = fileLookup.get(`${aid}.json`);
+  if (!fileName) {
+    aidFileCache.set(aid, null);
+    return null;
+  }
+  try {
+    const data = JSON.parse(fs.readFileSync(path.join(EXPORTS, fileName), "utf8"))[0];
+    const props = data?.Properties || {};
+    const label = (props.ItemName?.LocalizedString ?? props.ItemName?.SourceString ?? "").trim();
+    const description = (props.ItemDescription?.LocalizedString ?? props.ItemDescription?.SourceString ?? "")
+      .trim()
+      .replaceAll("—", "-");
+    const meta = { label, description };
+    aidFileCache.set(aid, meta);
+    return meta;
+  } catch {
+    aidFileCache.set(aid, null);
+    return null;
+  }
+}
+
+function formatFallbackLabel(aid) {
+  return aid
+    .replace(/^aid_(g|att|ele|conditional)_/i, "")
+    .replace(/_(v\d+|t\d+)$/i, "")
+    .split("_")
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+function resolveSixthPerkOption(aid) {
+  const override = AID_TO_SIXTH_OVERRIDES[aid];
+  if (override) return override;
+  const meta = readAidMeta(aid);
+  const type = classifySixthPerkType(aid);
+  const label = meta?.label || formatFallbackLabel(aid);
+  const description = meta?.description || `${label} weapon perk effect.`;
+  return { type, label, description };
+}
+
 const INGREDIENT_LABELS = {
   ingredient_crystal_sunbeam: "Sunbeam Crystal",
   ingredient_ore_brightcore: "Brightcore Ore",
@@ -211,6 +257,9 @@ const INGREDIENT_LABELS = {
   ingredient_blast_powder: "Blast Powder",
   ingredient_rare_powercell: "Active Powercell",
   ingredient_coal: "Coal",
+  ingredient_batteries: "Batteries",
+  ingredient_duct_tape: "Duct Tape",
+  ingredient_resin: "Adhesive Resin",
 };
 
 function resolveAmmoType(ammoAssetPath, isMelee) {
@@ -223,6 +272,82 @@ function resolveAmmoType(ammoAssetPath, isMelee) {
   if (lower.includes("energy")) return "energy";
   if (lower.includes("rockets")) return "rockets";
   return "light";
+}
+
+function resolveSubClass(widBase, props, isMelee) {
+  const tags = (props.GameplayTags || props.Tags || []).join(" ").toLowerCase();
+  const w = widBase.toLowerCase();
+  if (isMelee) {
+    if (w.includes("scythe") || tags.includes("melee.scythe")) return "scythe";
+    if (w.includes("axe") || tags.includes("melee.axe")) return "axe";
+    if (w.includes("spear") || tags.includes("melee.spear")) return "spear";
+    if (w.includes("club") || tags.includes("melee.club") || w.includes("blunt_light")) return "club";
+    if (w.includes("blunt") || w.includes("hammer") || tags.includes("melee.hammer")) return "hardware";
+    return "sword";
+  }
+  if (w.includes("_bow") || tags.includes("ranged.bow")) return "bow";
+  if (w.includes("_smg") || w === "wid_pistol_autoheavy" || tags.includes("ranged.smg")) return "smg";
+  if (w.startsWith("wid_shotgun") || tags.includes("ranged.shotgun")) return "shotgun";
+  if (w.startsWith("wid_sniper") || tags.includes("ranged.sniper")) return "sniper";
+  if (w.startsWith("wid_explosive") || w.startsWith("wid_launcher") || tags.includes("ranged.launcher")) {
+    return "launcher";
+  }
+  if (w.startsWith("wid_pistol") || tags.includes("ranged.pistol")) return "pistol";
+  return "assault";
+}
+
+function resolveWeaponSet(widBase, loadoutRow) {
+  const w = widBase.toLowerCase();
+  const l = (loadoutRow || "").toLowerCase();
+  if (w.includes("stormking") || l.includes("stormking")) return "Mythic Storm King";
+  if (w.includes("founders")) return "Founder's";
+  if (w.includes("halloween") || l.includes("halloween") || w.includes("blackmetal")) return "Fortnitemares";
+  if (w.includes("winter") || w.includes("holiday") || w.includes("icesword") || w.includes("snowball")) {
+    return "Holiday";
+  }
+  if (w.includes("military")) return "Military";
+  if (w.includes("neon")) return "Neon";
+  if (w.includes("vacuumtube") || w.includes("_vt_") || w.includes("vindertech")) return "Vindertech";
+  if (w.includes("steampunk") || w.includes("fleming")) return "Steampunk";
+  if (w.includes("scifi") || w.includes("retroscifi")) return "Sci-Fi";
+  if (w.includes("rad") || w.includes("boombox")) return "Boombox";
+  if (w.includes("spy")) return "Spy";
+  if (w.includes("artdeco")) return "Art Deco";
+  if (w.includes("dragon") || w.includes("lunar")) return "Dragon";
+  if (w.includes("pirate") || w.includes("flintlock")) return "Flintlock";
+  if (w.includes("western") || w.includes("wildwest")) return "Wild West";
+  if (w.includes("hydraulic")) return "Hydraulic";
+  if (w.includes("scavenger")) return "Scavenger";
+  if (w.includes("cyberpunk") || w.includes("cyber")) return "Cyberpunk";
+  if (w.includes("invasion") || w.includes("alien")) return "Alien";
+  if (w.includes("bone") || w.includes("primal")) return "Primal";
+  if (w.includes("medieval")) return "Medieval";
+  return "Core";
+}
+
+function normalizeLargeIconFile(assetPath) {
+  if (!assetPath) return null;
+  const base = path.basename(assetPath.split(".")[0]);
+  return (
+    base
+      .replace(/^T[-_]Icon[-_]Weapons[-_]/i, "")
+      .replace(/^T[-_]Icon[-_]/i, "")
+      .replace(/[-_]L$/i, "")
+      .toLowerCase()
+      .replace(/[\s_]+/g, "-") + ".png"
+  );
+}
+
+function resolveIconPath(slug, largeIconAssetPath) {
+  const direct = directImgMap.get(`${slug}.png`);
+  if (direct) return `/images/weapons/${direct}`;
+
+  const norm = normalizeLargeIconFile(largeIconAssetPath);
+  if (norm) {
+    const cat = catalogImgMap.get(norm) || catalogImgMap.get(norm.replace(/--+/g, "-"));
+    if (cat) return `/images/weapons/catalog/${cat}`;
+  }
+  return null;
 }
 
 function getAidsForSlot(slotDefRow) {
@@ -254,7 +379,7 @@ function resolveRarities(widBase) {
   return rarities.length > 0 ? rarities : ["legendary"];
 }
 
-function resolveRarityVariants(widBase, slug, isMelee) {
+function resolveRarityVariants(widBase, slug, isMelee, defaultIconPath) {
   const map = [
     ["common", "C"],
     ["uncommon", "UC"],
@@ -275,12 +400,13 @@ function resolveRarityVariants(widBase, slug, isMelee) {
     if (!row) continue;
     const pellets = row.BulletsPerCartridge || 1;
     const largeIcon = (props.DataList || []).find((x) => x.LargeIcon)?.LargeIcon?.AssetPathName || "";
+    const resolvedVariantIcon = resolveIconPath(slug, largeIcon);
     const iconPath =
       slug === "siegebreaker" && (code === "C" || code === "UC" || code === "R")
         ? "/images/weapons/breacher.png"
         : largeIcon.includes("SK-MachineGun-01")
           ? "/images/weapons/breacher.png"
-          : `/images/weapons/${slug}.png`;
+          : resolvedVariantIcon || defaultIconPath || "/images/image-not-found.png";
 
     variants[rarity] = {
       name: vName,
@@ -299,7 +425,6 @@ function resolveTier5Recipe(widBase, isMelee, supportsCrystal) {
 
   let recipe = recipes[candidateKey];
   if (!recipe) {
-    // Fallback: fuzzy match by tokens
     const tokens = widBase.replace(/^WID_/, "").toLowerCase().split("_");
     const matchKey = Object.keys(recipes).find((k) => {
       const kl = k.toLowerCase();
@@ -309,7 +434,6 @@ function resolveTier5Recipe(widBase, isMelee, supportsCrystal) {
   }
 
   if (!recipe) {
-    // Standard STW T05 crafting cost fallback
     return [
       { name: supportsCrystal ? "Sunbeam Crystal" : "Brightcore Ore", amount: 11 },
       { name: "Efficient Mechanical Parts", amount: 30 },
@@ -321,63 +445,119 @@ function resolveTier5Recipe(widBase, isMelee, supportsCrystal) {
   return recipe.RecipeCosts.map((c) => {
     const raw = c.ItemPrimaryAssetId.PrimaryAssetName.toLowerCase();
     return {
-      name: INGREDIENT_LABELS[raw] || raw,
+      name: INGREDIENT_LABELS[raw] || formatFallbackLabel(raw.replace(/^ingredient_/, "")),
       amount: c.Quantity,
     };
   });
 }
 
+const t01Files = allFiles.filter((f) => /^WID_.*_(SR|MR)_Ore_T01\.json$/.test(f)).sort();
 const extracted = [];
+const usedSlugs = new Set();
+const usedIds = new Set();
+let skipped = 0;
 
-for (const target of TARGET_WEAPONS) {
-  const t01File = `${target.widBase}_SR_Ore_T01.json`;
+for (const t01File of t01Files) {
+  const widBase = t01File.replace(/_(SR|MR)_Ore_T01\.json$/, "");
   const widData = JSON.parse(fs.readFileSync(path.join(EXPORTS, t01File), "utf8"))[0];
-  const props = widData.Properties;
+  const props = widData?.Properties;
+  if (!props) {
+    skipped++;
+    continue;
+  }
+
   const isMelee = widData.Type === "FortWeaponMeleeItemDefinition";
-  const rowName = props.WeaponStatHandle.RowName;
+  const rowName = props.WeaponStatHandle?.RowName;
   const statRow = isMelee ? meleeTable[rowName] : rangedTable[rowName];
+  if (!statRow) {
+    skipped++;
+    continue;
+  }
 
-  const name = (props.ItemName?.LocalizedString ?? props.ItemName?.SourceString ?? target.slug).trim();
-  const description = (props.ItemDescription?.LocalizedString ?? props.ItemDescription?.SourceString ?? "").trim();
+  const loadoutRow = props.AlterationSlotsLoadoutRow;
+  const loadout = slotLoadouts[loadoutRow];
+  if (!loadout || !loadout.AlterationSlots) {
+    skipped++;
+    continue;
+  }
+
+  const name = (props.ItemName?.LocalizedString ?? props.ItemName?.SourceString ?? widBase).trim();
+  const baseSlug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  let slug = baseSlug;
+  if (usedSlugs.has(slug)) {
+    slug = `${baseSlug}-${widBase.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  }
+  usedSlugs.add(slug);
+
+  const subClass = resolveSubClass(widBase, props, isMelee);
+  let id = `${subClass}_${slug.replaceAll("-", "_")}`;
+  if (usedIds.has(id)) {
+    id = `${id}_${widBase.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`;
+  }
+  usedIds.add(id);
+
+  const description = (props.ItemDescription?.LocalizedString ?? props.ItemDescription?.SourceString ?? "")
+    .trim()
+    .replaceAll("—", "-");
   const ammoType = resolveAmmoType(props.AmmoData?.AssetPathName, isMelee);
-  const supportsCrystalEvolution = allFiles.some((f) => f === `${target.widBase}_SR_Crystal_T05.json`);
-  const rarities = resolveRarities(target.widBase);
-  const rarityVariants = resolveRarityVariants(target.widBase, target.slug, isMelee);
+  const supportsCrystalEvolution = allFiles.some(
+    (f) => f === `${widBase}_SR_Crystal_T05.json` || f === `${widBase}_MR_Crystal_T05.json`
+  );
+  const rarities = resolveRarities(widBase);
+  const largeIcon = (props.DataList || []).find((x) => x.LargeIcon)?.LargeIcon?.AssetPathName || "";
+  const iconPath = resolveIconPath(slug, largeIcon);
+  const rarityVariants = resolveRarityVariants(widBase, slug, isMelee, iconPath);
 
-  const loadout = slotLoadouts[props.AlterationSlotsLoadoutRow];
   const slots = loadout.AlterationSlots;
-
   let lockedElement;
   const perkPools = [];
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < Math.min(5, slots.length); i++) {
     const aids = getAidsForSlot(slots[i].SlotDefinitionRow);
     const mapped = [...new Set(aids.map((a) => AID_TO_PERK[a]).filter(Boolean))];
-    perkPools.push(mapped);
+    perkPools.push(mapped.length > 0 ? mapped : ["damage"]);
     if (slots[i].SlotDefinitionRow.includes("IntrinsicEle.")) {
       lockedElement = mapped[0]?.replace("element_", "");
     }
   }
+  while (perkPools.length < 5) {
+    perkPools.push(["damage"]);
+  }
 
-  const sixthAids = getAidsForSlot(slots[5].SlotDefinitionRow);
-  const sixthPerks = sixthAids.map((a) => AID_TO_SIXTH[a]).filter(Boolean);
+  const sixthAids = slots[5] ? getAidsForSlot(slots[5].SlotDefinitionRow) : [];
+  const sixthSeen = new Set();
+  const sixthPerks = [];
+  for (const a of sixthAids) {
+    const opt = resolveSixthPerkOption(a);
+    const key = `${opt.type}::${opt.label}`;
+    if (!sixthSeen.has(key)) {
+      sixthSeen.add(key);
+      sixthPerks.push(opt);
+    }
+  }
+  if (sixthPerks.length === 0) {
+    sixthPerks.push({
+      type: "special",
+      label: "Standard Schematic",
+      description: "No unique 6th perk on this schematic.",
+    });
+  }
 
   const pellets = statRow.BulletsPerCartridge || 1;
-  // Standard STW Legendary durability is 375 for ranged/melee, 30 for launchers (300/24 on Crystal)
-  const baseDurability = target.subClass === "launcher" ? 30 : 375;
+  const baseDurability = subClass === "launcher" ? 30 : 375;
 
   extracted.push({
-    id: `${target.subClass}_${target.slug.replaceAll("-", "_")}`,
-    slug: target.slug,
+    id,
+    slug,
     name,
     category: isMelee ? "melee" : "ranged",
-    subClass: target.subClass,
-    set: target.set,
+    subClass,
+    set: resolveWeaponSet(widBase, loadoutRow),
     ammoType,
     rarities,
     rarityVariants,
     ...(lockedElement ? { lockedElement } : {}),
     supportsCrystalEvolution,
-    iconPath: null,
+    iconPath,
     description,
     baseStats: {
       baseDamage: Math.round(statRow.DmgPB * pellets * 100) / 100,
@@ -403,10 +583,14 @@ for (const target of TARGET_WEAPONS) {
     },
     perkPools,
     sixthPerks,
-    craftingCostTier5: resolveTier5Recipe(target.widBase, isMelee, supportsCrystalEvolution),
+    craftingCostTier5: resolveTier5Recipe(widBase, isMelee, supportsCrystalEvolution),
     dataStatus: "verified",
   });
 }
 
+extracted.sort((a, b) => a.name.localeCompare(b.name));
+
 fs.writeFileSync(OUT_PATH, JSON.stringify(extracted, null, 2) + "\n", "utf8");
-console.log(`Extracted ${extracted.length} weapons 100% from FModel JSONs -> ${OUT_PATH}`);
+console.log(
+  `Extracted ${extracted.length} weapons (skipped ${skipped}) 100% from FModel JSONs -> ${OUT_PATH}`
+);

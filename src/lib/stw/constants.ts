@@ -182,6 +182,13 @@ export const PERK_VALUES: Record<PerkStatType, Record<PerkRarity, number>> = {
     epic: 0.375,
     legendary: 0.45,
   },
+  conditional_dancing: {
+    common: 0.15,
+    uncommon: 0.225,
+    rare: 0.3,
+    epic: 0.375,
+    legendary: 0.45,
+  },
   conditional_mist_monsters: {
     common: 0.12,
     uncommon: 0.18,
@@ -217,6 +224,20 @@ export const PERK_VALUES: Record<PerkStatType, Record<PerkRarity, number>> = {
     epic: 0.11,
     legendary: 0.14,
   },
+  cooling_rate: {
+    common: 0.15,
+    uncommon: 0.225,
+    rare: 0.3,
+    epic: 0.375,
+    legendary: 0.45,
+  },
+  heat_capacity: {
+    common: 0.15,
+    uncommon: 0.225,
+    rare: 0.3,
+    epic: 0.375,
+    legendary: 0.45,
+  },
 };
 
 export const PERK_LABELS: Record<PerkStatType, string> = {
@@ -235,6 +256,8 @@ export const PERK_LABELS: Record<PerkStatType, string> = {
   life_leech: "Life Leech",
   armor: "Armor",
   movement_speed: "Movement Speed",
+  cooling_rate: "Cooling Rate",
+  heat_capacity: "Heat Capacity",
   element_physical: "Element: Physical",
   element_energy: "Element: Energy",
   element_fire: "Element: Fire",
@@ -243,6 +266,7 @@ export const PERK_LABELS: Record<PerkStatType, string> = {
   conditional_afflicted: "Damage to Afflicted Targets",
   conditional_snared: "Damage to Snared/Slowed Targets",
   conditional_stunned: "Damage to Stunned/Staggered Targets",
+  conditional_dancing: "Damage to Dancing Targets",
   conditional_mist_monsters: "Damage to Mist Monsters & Bosses",
 };
 
