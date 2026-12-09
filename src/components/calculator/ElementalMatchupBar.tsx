@@ -58,7 +58,7 @@ export function ElementalMatchupBar({
               }}
               onMouseEnter={() => onHoverTargetElement?.(row.targetElement)}
               onMouseLeave={() => onHoverTargetElement?.(null)}
-              className={`p-2.5 border text-left transition-all cursor-pointer active:scale-[0.98] ${
+              className={`p-2.5 border text-left transition-all cursor-pointer ${
                 active
                   ? "bg-surface border-primary ring-1 ring-primary"
                   : "bg-surface-muted border-border hover:border-muted"

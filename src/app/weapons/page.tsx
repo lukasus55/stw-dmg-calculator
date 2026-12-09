@@ -2,12 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { WeaponCatalog } from "@/components/weapons/WeaponCatalog";
-import { WEAPONS } from "@/lib/stw";
+import { scoreWeaponCatalog, WEAPONS } from "@/lib/stw";
 
 export const metadata: Metadata = {
-  title: "Weapon Schematic Wiki",
+  title: "Weapon Schematic Database",
   description:
-    "Searchable Fortnite: Save the World weapon schematic database with base stats, valid perk pools, and Tier 5 crafting costs.",
+    "Searchable Fortnite: Save the World weapon schematic database with calculated Weapon Scores, perk pools, and Tier 5 crafting costs.",
 };
 
 function resolveWeaponIcons(): Record<string, string | null> {
@@ -21,19 +21,20 @@ function resolveWeaponIcons(): Record<string, string | null> {
 
 export default function WeaponsPage() {
   const weaponIcons = resolveWeaponIcons();
+  const scores = scoreWeaponCatalog(WEAPONS);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
       <div className="space-y-1">
-        <h1 className="font-header font-extrabold text-2xl sm:text-3xl text-foreground">
-          Weapon Schematic Wiki
+        <h1 className="font-header font-normal text-2xl sm:text-3xl text-foreground">
+          Weapon Schematic Database
         </h1>
         <p className="text-sm text-muted">
-          Searchable Fortnite: Save the World weapon schematic catalog.
+          Searchable Fortnite: Save the World weapon schematic database.
         </p>
       </div>
 
-      <WeaponCatalog weapons={WEAPONS} weaponIcons={weaponIcons} />
+      <WeaponCatalog weapons={WEAPONS} weaponIcons={weaponIcons} scores={scores} />
     </div>
   );
 }

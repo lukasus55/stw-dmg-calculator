@@ -65,7 +65,7 @@ export function RichPopoverSelect<T extends string>({
         className={`w-full flex items-center justify-between gap-2 text-left border border-border bg-surface transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
           disabled
             ? "opacity-50 cursor-not-allowed"
-            : "cursor-pointer hover:border-muted active:scale-[0.99]"
+            : "cursor-pointer hover:border-muted"
         } ${triggerClassName}`}
       >
         <div className="min-w-0 flex-1">{triggerContent}</div>
@@ -120,7 +120,7 @@ export function RichPopoverSelect<T extends string>({
                 >
                   {opt.media ? <div className="shrink-0">{opt.media}</div> : null}
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-bold truncate">{opt.label}</div>
+                    <div className="text-xs truncate">{opt.label}</div>
                     {opt.sublabel ? (
                       <div className="text-[11px] text-muted truncate">{opt.sublabel}</div>
                     ) : null}

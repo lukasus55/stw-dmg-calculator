@@ -112,7 +112,7 @@ export function PerkWorkbenchRow({
               onMouseEnter={() => !locked && onHover?.({ type: perk.type, rarity: r })}
               onMouseLeave={() => onHover?.(null)}
               className={`w-3.5 h-6 transition-all ${
-                locked ? "cursor-not-allowed" : "cursor-pointer active:scale-[0.92]"
+                locked ? "cursor-not-allowed" : "cursor-pointer"
               } ${
                 filled
                   ? `${PIP_COLOR[r]} opacity-100`

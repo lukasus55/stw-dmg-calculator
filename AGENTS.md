@@ -32,6 +32,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## 3. Repository & Workflow Rules
 - **DO NOT TOUCH GIT:** The `.git` repository is managed exclusively by the user. Never run `git init`, `git add`, `git commit`, `git checkout`, `git reset`, or any command that modifies git state.
+- **Skip Unit Tests on Pure UI Changes:** When making frontend/UI-only edits that do not touch calculation or domain logic (`src/lib/stw/`), do **not** waste time or tokens running `npm test`. Run `npx tsc --noEmit` and `npm run lint` as needed.
 - **Next.js 16 Docs:** Always check `node_modules/next/dist/docs/` when in doubt about Next.js 16 APIs or conventions.
 - **UI Guidelines:** Before building any views or components, read [`DESIGN.md`](./DESIGN.md).
 

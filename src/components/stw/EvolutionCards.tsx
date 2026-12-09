@@ -44,7 +44,7 @@ export function EvolutionCards({
           onMouseLeave={() => onHover?.(null)}
           onFocus={() => onHover?.("ore")}
           onBlur={() => onHover?.(null)}
-          className={`p-2.5 border text-left flex items-start gap-2.5 transition-all cursor-pointer active:scale-[0.99] ${
+          className={`p-2.5 border text-left flex items-start gap-2.5 transition-all cursor-pointer ${
             value === "ore"
               ? "bg-surface border-primary ring-1 ring-primary"
               : "bg-surface-muted border-border hover:border-muted"
@@ -76,8 +76,8 @@ export function EvolutionCards({
             crystalLocked
               ? "opacity-45 cursor-not-allowed bg-surface-muted border-border"
               : value === "crystal"
-              ? "bg-surface border-primary ring-1 ring-primary cursor-pointer active:scale-[0.99]"
-              : "bg-surface-muted border-border hover:border-muted cursor-pointer active:scale-[0.99]"
+              ? "bg-surface border-primary ring-1 ring-primary cursor-pointer"
+              : "bg-surface-muted border-border hover:border-muted cursor-pointer"
           }`}
         >
           <GameAssetImage src={crystalIconSrc} alt={crystalName} size={36} />

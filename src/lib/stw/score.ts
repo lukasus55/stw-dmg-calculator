@@ -289,20 +289,22 @@ export function scoreWeaponCatalog(
   const scored: Record<string, WeaponScoreResult> = {};
   for (const weapon of weapons) {
     const raw = rawBySlug[weapon.slug];
-    const singleTargetScore = Math.round((raw.effectiveDps / maxSingle) * 100);
-    const aoeScore = Math.round((raw.aoeDps / maxAoe) * 100);
-    const handlingScore = Math.round((raw.handlingRaw / maxHandling) * 100);
+    const rawSingle = (raw.effectiveDps / maxSingle) * 100;
+    const rawAoe = (raw.aoeDps / maxAoe) * 100;
+    const rawHandling = (raw.handlingRaw / maxHandling) * 100;
+
+    const singleTargetScore = Math.round(rawSingle * 100) / 100;
+    const aoeScore = Math.round(rawAoe * 100) / 100;
+    const handlingScore = Math.round(rawHandling * 100) / 100;
+
+    const rawOverall =
+      rawSingle * SCORE_WEIGHTS.singleTarget +
+      rawAoe * SCORE_WEIGHTS.aoe +
+      rawHandling * SCORE_WEIGHTS.handling;
 
     const overallScore = Math.max(
       0,
-      Math.min(
-        100,
-        Math.round(
-          singleTargetScore * SCORE_WEIGHTS.singleTarget +
-            aoeScore * SCORE_WEIGHTS.aoe +
-            handlingScore * SCORE_WEIGHTS.handling
-        )
-      )
+      Math.min(100, Math.round(rawOverall * 100) / 100)
     );
 
     scored[weapon.slug] = {

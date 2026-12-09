@@ -15,7 +15,7 @@ export function Input({
   return (
     <div className="flex flex-col gap-1">
       {label ? (
-        <label htmlFor={id} className="text-xs font-bold text-foreground">
+        <label htmlFor={id} className="text-xs font-normal text-muted">
           {label}
         </label>
       ) : null}

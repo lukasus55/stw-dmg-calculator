@@ -72,7 +72,7 @@ export function SixthPerkSelector({
               onFocus={() => !locked && onHover?.(opt.type)}
               onBlur={() => onHover?.(null)}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold border transition-all ${
-                locked ? "cursor-not-allowed" : "cursor-pointer active:scale-[0.98]"
+                locked ? "cursor-not-allowed" : "cursor-pointer"
               } ${
                 active
                   ? "bg-primary text-primary-foreground border-primary"

@@ -65,7 +65,7 @@ export function RangeSlider({
               disabled={disabled}
               onClick={() => onChange(p)}
               className={`px-2 py-0.5 text-[11px] font-mono tabular-nums font-bold border transition-colors ${
-                disabled ? "cursor-not-allowed" : "cursor-pointer active:scale-[0.97]"
+                disabled ? "cursor-not-allowed" : "cursor-pointer"
               } ${
                 clamped === p
                   ? "bg-primary text-primary-foreground border-primary"

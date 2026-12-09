@@ -29,7 +29,8 @@
 - **Verified Asset Pipeline:** Support official PNG assets in `/public/images/weapons/` and `/public/images/materials/` with bespoke, multi-layer vector SVG illustrations as zero-latency fallbacks. Never invent unverified external image URLs.
 
 ## 5. Tactile Controls & Modern Web Standards
-- **Zero Default Browser Chrome Look:** Never expose plain, unstyled browser `<select>` walls or generic form grids for primary calculator controls.
+- **Strict Ban on Default Browser Controls:** Never render unstyled or default browser `<button>`, `<select>`, `<input>`, or native dialogs/alerts directly in pages or feature components. Every interactive control must use our custom-styled primitives in `src/components/ui/` (`Button`, `RichPopoverSelect`, `Input`, `ToggleGroup`, `RangeSlider`, `Tooltip`) matching the site's dark, sharp-corner aesthetic.
+- **Zero Default Browser Chrome Look:** Never expose plain, unstyled browser `<select>` walls or generic form grids for primary calculator or filter controls.
   - **Rich Pickers & Popovers:** Use either native `appearance: base-select` (`<selectedcontent>`) with graceful fallback or accessible `<dialog closedby="any">` / `[popover="auto"]` drawers/popovers tethered via CSS Anchor Positioning (`position-area`, `position-try-fallbacks`) with `@supports` fallbacks.
   - **Range Sliders:** Style native `<input type="range">` tracks and thumbs cleanly across WebKit/Firefox (`--slider-progress`) rather than rebuilding sliders with `<div>`s.
   - **Tooltips & Toggletips (WCAG 1.4.13):** Use explicit `i` / `?` toggletips (`popover="hint"` with `popovertargetaction="show"` and `auto` fallback) for formula explanations so touch and keyboard users have equal access.

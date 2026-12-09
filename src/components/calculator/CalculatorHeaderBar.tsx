@@ -109,7 +109,7 @@ export function CalculatorHeaderBar({
         <button
           type="button"
           popoverTarget={fortPopoverId}
-          className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold border border-border bg-surface-muted hover:border-muted transition-all cursor-pointer active:scale-[0.98]"
+          className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold border border-border bg-surface-muted hover:border-muted transition-all cursor-pointer"
         >
           <SlidersHorizontal className="w-3.5 h-3.5 text-foreground" aria-hidden="true" />
           <span className="text-foreground">

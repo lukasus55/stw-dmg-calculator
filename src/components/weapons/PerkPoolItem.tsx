@@ -1,0 +1,112 @@
+"use client";
+
+import { Tooltip } from "@/components/ui/Tooltip";
+import { PERK_LABELS, PERK_VALUES, type PerkRarity, type PerkStatType } from "@/lib/stw";
+
+const RARITIES: PerkRarity[] = ["common", "uncommon", "rare", "epic", "legendary"];
+
+const RARITY_COLOR: Record<PerkRarity, string> = {
+  common: "text-rarity-common",
+  uncommon: "text-rarity-uncommon",
+  rare: "text-rarity-rare",
+  epic: "text-rarity-epic",
+  legendary: "text-rarity-legendary",
+};
+
+const PERK_DESCRIPTIONS: Record<PerkStatType, string> = {
+  damage: "Base weapon damage dealt",
+  crit_rating: "Critical Rating (diminishing returns to Crit Chance)",
+  crit_damage: "Critical Hit Damage bonus",
+  fire_rate: "Fire Rate",
+  attack_speed: "Melee Attack Speed",
+  reload_speed: "Reload Speed",
+  magazine_size: "Magazine Size",
+  headshot_damage: "Headshot Damage bonus (additive with Crit Damage)",
+  impact: "Impact & Knockback",
+  durability: "Weapon Durability",
+  heavy_attack_efficiency: "Heavy Attack Energy Efficiency",
+  element_physical: "Physical Damage (50% vs elemental husks)",
+  element_energy: "Energy Damage (75% vs all elemental husks)",
+  element_fire: "Fire Damage (100% vs Nature, 67% vs Fire, 25% vs Water)",
+  element_water: "Water Damage (100% vs Fire, 67% vs Water, 25% vs Nature)",
+  element_nature: "Nature Damage (100% vs Water, 67% vs Nature, 25% vs Fire)",
+  conditional_afflicted: "Damage to Afflicted targets",
+  conditional_snared: "Damage to Snared/Slowed targets",
+  conditional_mist_monsters: "Damage to Mist Monsters & Bosses",
+};
+
+function formatPerkValue(type: PerkStatType, rarity: PerkRarity): string {
+  const val = PERK_VALUES[type][rarity];
+  if (type === "crit_rating") return `+${val}`;
+  const pct = Math.round(val * 1000) / 10;
+  return `+${pct}%`;
+}
+
+export function PerkPoolItem({
+  type,
+  isOptimal,
+}: {
+  type: PerkStatType;
+  isOptimal: boolean;
+}) {
+  const tooltipContent = (
+    <span className="block space-y-1">
+      <span className="block text-foreground font-medium">
+        {PERK_DESCRIPTIONS[type]}
+      </span>
+      <span className="block tabular-nums">
+        {RARITIES.map((rarity, idx) => (
+          <span key={rarity}>
+            <span className={RARITY_COLOR[rarity]}>{formatPerkValue(type, rarity)}</span>
+            {idx < RARITIES.length - 1 ? <span className="text-muted"> / </span> : null}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+
+  return (
+    <Tooltip content={tooltipContent}>
+      <span
+        className={`text-sm transition-colors ${
+          isOptimal
+            ? "text-foreground font-medium"
+            : "text-muted hover:text-foreground/80"
+        }`}
+      >
+        {PERK_LABELS[type]}
+      </span>
+    </Tooltip>
+  );
+}
+
+export function SixthPerkPoolItem({
+  label,
+  description,
+  isOptimal,
+}: {
+  label: string;
+  description: string;
+  isOptimal: boolean;
+}) {
+  return (
+    <Tooltip
+      content={
+        <span className="block space-y-1">
+          <span className="block font-medium text-foreground">{label}</span>
+          <span className="block text-muted leading-relaxed">{description}</span>
+        </span>
+      }
+    >
+      <span
+        className={`text-sm transition-colors ${
+          isOptimal
+            ? "text-foreground font-medium"
+            : "text-muted hover:text-foreground/80"
+        }`}
+      >
+        {label}
+      </span>
+    </Tooltip>
+  );
+}

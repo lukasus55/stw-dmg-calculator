@@ -66,7 +66,7 @@ export function LevelSuperchargerControl({
               }}
               onMouseEnter={() => onHover?.(tier.level)}
               onMouseLeave={() => onHover?.(null)}
-              className={`py-1.5 px-1 text-xs font-mono tabular-nums font-bold border transition-all cursor-pointer active:scale-[0.97] ${
+              className={`py-1.5 px-1 text-xs font-mono tabular-nums font-bold border transition-all cursor-pointer ${
                 active
                   ? "bg-primary text-primary-foreground border-primary"
                   : highlighted
@@ -109,7 +109,7 @@ export function LevelSuperchargerControl({
                 }}
                 onMouseEnter={() => onHover?.(targetLevel)}
                 onMouseLeave={() => onHover?.(null)}
-                className={`w-6 h-6 flex items-center justify-center border text-xs font-bold transition-all cursor-pointer active:scale-[0.95] ${
+                className={`w-6 h-6 flex items-center justify-center border text-xs font-bold transition-all cursor-pointer ${
                   active
                     ? "bg-element-energy text-surface border-element-energy"
                     : "bg-surface text-muted border-border hover:border-muted"

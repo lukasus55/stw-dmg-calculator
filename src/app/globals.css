@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0a0a0b;
-  --color-surface: #121214;
-  --color-surface-muted: #1a1a1e;
-  --color-foreground: #f2f2f0;
-  --color-muted: #9a9a95;
-  --color-border: #27272a;
-  --color-primary: #f2f2f0;
-  --color-primary-foreground: #0a0a0b;
+  --color-background: #1b1b21;
+  --color-surface: #22222a;
+  --color-surface-muted: #2a2a35;
+  --color-foreground: #f3f4f6;
+  --color-muted: #9ca3b0;
+  --color-border: #32323f;
+  --color-primary: #f3f4f6;
+  --color-primary-foreground: #1b1b21;
 
   /* Live Delta Preview Tokens */
   --color-positive: #34d399;

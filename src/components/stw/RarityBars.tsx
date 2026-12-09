@@ -53,7 +53,7 @@ export function RarityBars({
             } ${
               active
                 ? "opacity-100 scale-y-110"
-                : "opacity-30 hover:opacity-75 active:scale-[0.97]"
+                : "opacity-30 hover:opacity-75"
             }`}
           />
         );
