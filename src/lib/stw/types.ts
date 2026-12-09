@@ -43,6 +43,10 @@ export type PerkStatType =
   | "impact"
   | "durability"
   | "heavy_attack_efficiency"
+  | "stability"
+  | "life_leech"
+  | "armor"
+  | "movement_speed"
   | "element_physical"
   | "element_energy"
   | "element_fire"
@@ -50,6 +54,7 @@ export type PerkStatType =
   | "element_nature"
   | "conditional_afflicted"
   | "conditional_snared"
+  | "conditional_stunned"
   | "conditional_mist_monsters";
 
 export type SixthPerkType =
@@ -59,6 +64,14 @@ export type SixthPerkType =
   | "crit_explosion"
   | "chain_lightning"
   | "standing_still_damage"
+  | "standing_still_mist"
+  | "standing_still_shield"
+  | "stack_crit_rating"
+  | "stack_damage"
+  | "headshot_streak_damage"
+  | "reload_explosion"
+  | "reload_damage"
+  | "impact_break_damage"
   | "none";
 
 export interface PerkChoice {
@@ -91,11 +104,30 @@ export interface WeaponBaseStats {
   baseImpact: number;
   /** Base durability before evolution modifiers. */
   baseDurability: number;
+  /** Pellets or projectiles fired per shot (default 1). */
+  bulletsPerCartridge?: number;
+  /** Durability consumed per shot or swing. */
+  durabilityPerUse?: number;
+  /** Base hipfire spread (ranged weapons). */
+  spread?: number;
+  /** Damage falloff values at point-blank, mid, and long range. */
+  rangeDamage?: {
+    pb: number;
+    mid: number;
+    long: number;
+  };
 }
 
 export interface CraftingMaterialCost {
   name: string;
   amount: number;
+}
+
+export interface RarityVariantData {
+  name: string;
+  iconPath?: string | null;
+  baseDamage: number;
+  baseImpact: number;
 }
 
 export interface WeaponSchematic {
@@ -108,6 +140,8 @@ export interface WeaponSchematic {
   ammoType: AmmoType;
   /** Available rarities for this schematic. */
   rarities: Rarity[];
+  /** Per-rarity overrides (exact FModel stats, name, and icon when appearance/name changes). */
+  rarityVariants?: Partial<Record<Rarity, RarityVariantData>>;
   /** Native locked element if the weapon cannot change elements (e.g. Xenon Bow = energy). */
   lockedElement?: ElementType;
   /** Whether the weapon supports Crystal (Shadowshard/Sunbeam) evolution at Tier 4+. */

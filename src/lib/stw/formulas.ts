@@ -220,14 +220,17 @@ export function calculateWeaponDamage(
   const effectiveTech = useFort ? Math.max(0, input.tech) : 0;
   const effectiveHad = useFort ? Math.max(0, input.heroAbilityDamage) : 100;
 
-  // 1. Base damage scaling: Rarity -> Level -> Crystal Evolution -> Offense FORT stat
-  const rarityMod = RARITY_STAT_MULTIPLIERS[input.rarity];
+  // 1. Base damage scaling: Rarity (exact variant or multiplier) -> Level -> Crystal Evolution -> Offense FORT stat
+  const variant = weapon.rarityVariants?.[input.rarity];
+  const baseForRarity = variant
+    ? variant.baseDamage
+    : weapon.baseStats.baseDamage * RARITY_STAT_MULTIPLIERS[input.rarity];
   const levelMod = getLevelMultiplier(input.level);
   const evolutionDmgMod = isCrystal ? CRYSTAL_EVOLUTION_MODS.damageMultiplier : 1.0;
   const offenseMod = 1 + effectiveOffense / 100;
 
   const scaledWeaponDamage =
-    weapon.baseStats.baseDamage * rarityMod * levelMod * evolutionDmgMod * offenseMod;
+    baseForRarity * levelMod * evolutionDmgMod * offenseMod;
 
   // 2. Fire rate / Attack speed, Magazine, Reload, Durability
   const fireRateBonus = sumPerkStat(

@@ -7,27 +7,102 @@
     "subClass": "assault",
     "set": "Core / Military",
     "ammoType": "light",
-    "rarities": ["epic", "legendary"],
+    "rarities": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary"
+    ],
+    "rarityVariants": {
+      "common": {
+        "name": "Breacher",
+        "iconPath": "/images/weapons/breacher.png",
+        "baseDamage": 17,
+        "baseImpact": 46
+      },
+      "uncommon": {
+        "name": "Breacher",
+        "iconPath": "/images/weapons/breacher.png",
+        "baseDamage": 20,
+        "baseImpact": 52
+      },
+      "rare": {
+        "name": "Breacher",
+        "iconPath": "/images/weapons/breacher.png",
+        "baseDamage": 22,
+        "baseImpact": 58
+      },
+      "epic": {
+        "name": "Siegebreaker",
+        "iconPath": "/images/weapons/siegebreaker.png",
+        "baseDamage": 24,
+        "baseImpact": 63
+      },
+      "legendary": {
+        "name": "Siegebreaker",
+        "iconPath": "/images/weapons/siegebreaker.png",
+        "baseDamage": 26,
+        "baseImpact": 69
+      }
+    },
     "supportsCrystalEvolution": true,
     "iconPath": null,
-    "description": "Assault Rifle: Automatic. Rapid fire weapon with good accuracy and recoil. High rate of fire burns through ammo quickly.",
+    "description": "Assault Weapon: Fully Automatic. Flexible assault rifle capable of handling all types of combat scenarios. High rate of fire with solid accuracy when aiming down sights and firing in controlled bursts.",
     "baseStats": {
-      "baseDamage": 43,
+      "baseDamage": 26,
       "baseCritChance": 0.1,
       "baseCritDamage": 0.5,
-      "fireRate": 12.0,
+      "fireRate": 12,
       "magazineSize": 30,
       "reloadTime": 2.3,
       "headshotMultiplier": 1.5,
-      "baseImpact": 44,
-      "baseDurability": 375
+      "baseImpact": 69,
+      "baseDurability": 375,
+      "bulletsPerCartridge": 1,
+      "durabilityPerUse": 0.053333335,
+      "spread": 0.083333336,
+      "rangeDamage": {
+        "pb": 26,
+        "mid": 18.2,
+        "long": 5.2
+      }
     },
     "perkPools": [
-      ["crit_rating", "crit_damage", "damage", "fire_rate", "reload_speed", "magazine_size"],
-      ["magazine_size", "reload_speed", "durability"],
-      ["element_physical", "element_energy", "element_fire", "element_water", "element_nature"],
-      ["crit_damage", "crit_rating", "damage", "headshot_damage"],
-      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters", "damage"]
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "fire_rate",
+        "reload_speed"
+      ],
+      [
+        "durability",
+        "magazine_size",
+        "reload_speed",
+        "stability",
+        "damage"
+      ],
+      [
+        "element_energy",
+        "element_fire",
+        "element_nature",
+        "element_physical",
+        "element_water"
+      ],
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "headshot_damage",
+        "magazine_size"
+      ],
+      [
+        "conditional_mist_monsters",
+        "conditional_afflicted",
+        "conditional_snared",
+        "conditional_stunned"
+      ]
     ],
     "sixthPerks": [
       {
@@ -36,21 +111,43 @@
         "description": "Causes affliction damage for 6 seconds."
       },
       {
-        "type": "snare",
-        "label": "Snare Target",
-        "description": "Target is slowed by 30% for 6 seconds."
+        "type": "reload_explosion",
+        "label": "Paint the Field",
+        "description": "Hitting enemies marks them; reloading detonates marks in a 0.5 tile radius for 65% weapon damage per mark."
       },
       {
-        "type": "headshot_explosion",
-        "label": "Headshot Eliminations Explode",
-        "description": "Headshot eliminations cause an explosion, damaging enemies within 0.5 tiles."
+        "type": "headshot_streak_damage",
+        "label": "Consecutive Headshot Bonus",
+        "description": "Getting 5 headshots in a row increases ranged weapon damage by +30% for 10 seconds."
+      },
+      {
+        "type": "snare",
+        "label": "Snare Target",
+        "description": "Damage dealt snares the target by 30% for 6 seconds."
+      },
+      {
+        "type": "stack_crit_rating",
+        "label": "Stacking Crit Rating",
+        "description": "Each shot fired grants +1.8 Critical Rating for 1 second, stacking up to 15 times."
       }
     ],
     "craftingCostTier5": [
-      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
-      { "name": "Efficient Mechanical Parts", "amount": 30 },
-      { "name": "Oxidized Mineral Powder", "amount": 15 },
-      { "name": "Active Powercell", "amount": 1 }
+      {
+        "name": "Quartz Crystal",
+        "amount": 13
+      },
+      {
+        "name": "Efficient Mechanical Parts",
+        "amount": 30
+      },
+      {
+        "name": "Active Powercell",
+        "amount": 1
+      },
+      {
+        "name": "Sunbeam Crystal",
+        "amount": 11
+      }
     ],
     "dataStatus": "verified"
   },
@@ -62,27 +159,73 @@
     "subClass": "assault",
     "set": "Fortnitemares",
     "ammoType": "medium",
-    "rarities": ["legendary"],
+    "rarities": [
+      "legendary"
+    ],
+    "rarityVariants": {
+      "legendary": {
+        "name": "Grave Digger",
+        "iconPath": "/images/weapons/grave-digger.png",
+        "baseDamage": 31,
+        "baseImpact": 83
+      }
+    },
     "supportsCrystalEvolution": true,
     "iconPath": null,
-    "description": "Assault Rifle: Automatic. Fires medium ammo with higher per-shot impact and larger magazine than standard rifles.",
+    "description": "Assault Weapon: Fully Automatic. A spooky assault rifle that fires medium ammo, gaining damage and impact at the cost of accuracy and fire rate.",
     "baseStats": {
-      "baseDamage": 58,
+      "baseDamage": 31,
       "baseCritChance": 0.1,
       "baseCritDamage": 0.5,
-      "fireRate": 8.0,
+      "fireRate": 8,
       "magazineSize": 40,
       "reloadTime": 2.7,
       "headshotMultiplier": 1.5,
-      "baseImpact": 65,
-      "baseDurability": 375
+      "baseImpact": 83,
+      "baseDurability": 375,
+      "bulletsPerCartridge": 1,
+      "durabilityPerUse": 0.064166665,
+      "spread": 0.125,
+      "rangeDamage": {
+        "pb": 31,
+        "mid": 21.7,
+        "long": 6.2
+      }
     },
     "perkPools": [
-      ["damage", "crit_rating", "crit_damage"],
-      ["reload_speed", "magazine_size", "durability"],
-      ["element_fire", "element_physical", "element_energy", "element_water", "element_nature"],
-      ["crit_damage", "crit_rating", "damage"],
-      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters"]
+      [
+        "element_energy",
+        "element_fire",
+        "element_nature",
+        "element_physical",
+        "element_water"
+      ],
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "fire_rate",
+        "reload_speed"
+      ],
+      [
+        "conditional_mist_monsters",
+        "conditional_afflicted",
+        "conditional_snared",
+        "conditional_stunned"
+      ],
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "headshot_damage",
+        "magazine_size"
+      ],
+      [
+        "damage",
+        "magazine_size",
+        "reload_speed",
+        "impact"
+      ]
     ],
     "sixthPerks": [
       {
@@ -91,18 +234,35 @@
         "description": "Causes affliction damage for 6 seconds."
       },
       {
-        "type": "snare",
-        "label": "Snare Target",
-        "description": "Target is slowed by 30% for 6 seconds."
+        "type": "headshot_explosion",
+        "label": "Headshot Eliminations Explode",
+        "description": "Headshot eliminations cause an explosion, damaging enemies within 0.5 tiles for 30% weapon damage."
+      },
+      {
+        "type": "stack_damage",
+        "label": "Stacking Damage",
+        "description": "Each shot fired grants +1.8% Damage for 1 second, stacking up to 15 times."
       }
     ],
     "craftingCostTier5": [
-      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
-      { "name": "Efficient Mechanical Parts", "amount": 30 },
-      { "name": "Oxidized Mineral Powder", "amount": 15 },
-      { "name": "Active Powercell", "amount": 1 }
+      {
+        "name": "Quartz Crystal",
+        "amount": 13
+      },
+      {
+        "name": "Efficient Mechanical Parts",
+        "amount": 30
+      },
+      {
+        "name": "Active Powercell",
+        "amount": 1
+      },
+      {
+        "name": "Sunbeam Crystal",
+        "amount": 11
+      }
     ],
-    "dataStatus": "estimated"
+    "dataStatus": "verified"
   },
   {
     "id": "assault_wraith",
@@ -112,27 +272,81 @@
     "subClass": "assault",
     "set": "Military",
     "ammoType": "medium",
-    "rarities": ["epic", "legendary"],
+    "rarities": [
+      "epic",
+      "legendary"
+    ],
+    "rarityVariants": {
+      "epic": {
+        "name": "Wraith",
+        "iconPath": "/images/weapons/wraith.png",
+        "baseDamage": 28,
+        "baseImpact": 70
+      },
+      "legendary": {
+        "name": "Wraith",
+        "iconPath": "/images/weapons/wraith.png",
+        "baseDamage": 30,
+        "baseImpact": 77
+      }
+    },
     "supportsCrystalEvolution": true,
     "iconPath": null,
-    "description": "Silenced Assault Rifle: High base critical chance and critical damage, excelling at medium-range precision fire.",
+    "description": "Assault Weapon: Silenced - Military. A silenced assault rifle with excellent headshot damage and stability. Maintains impressive accuracy when fired in controlled bursts. Equipped with a suppressor that greatly reduces distance that enemies hear gunshots.",
     "baseStats": {
-      "baseDamage": 50,
+      "baseDamage": 30,
       "baseCritChance": 0.2,
       "baseCritDamage": 0.75,
-      "fireRate": 8.5,
+      "fireRate": 7.15,
       "magazineSize": 30,
-      "reloadTime": 2.4,
-      "headshotMultiplier": 1.5,
-      "baseImpact": 52,
-      "baseDurability": 375
+      "reloadTime": 2.3,
+      "headshotMultiplier": 1.75,
+      "baseImpact": 77,
+      "baseDurability": 375,
+      "bulletsPerCartridge": 1,
+      "durabilityPerUse": 0.0721756,
+      "spread": 0.13986014,
+      "rangeDamage": {
+        "pb": 30,
+        "mid": 21,
+        "long": 6
+      }
     },
     "perkPools": [
-      ["crit_rating", "crit_damage", "damage", "headshot_damage"],
-      ["magazine_size", "reload_speed", "durability"],
-      ["element_energy", "element_physical", "element_fire", "element_water", "element_nature"],
-      ["crit_damage", "crit_rating", "damage"],
-      ["crit_damage", "conditional_afflicted", "conditional_snared", "conditional_mist_monsters"]
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "fire_rate",
+        "reload_speed"
+      ],
+      [
+        "durability",
+        "magazine_size",
+        "reload_speed",
+        "stability",
+        "damage"
+      ],
+      [
+        "element_energy",
+        "element_fire",
+        "element_nature",
+        "element_physical",
+        "element_water"
+      ],
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "headshot_damage",
+        "magazine_size"
+      ],
+      [
+        "conditional_mist_monsters",
+        "crit_damage",
+        "damage",
+        "headshot_damage"
+      ]
     ],
     "sixthPerks": [
       {
@@ -141,23 +355,45 @@
         "description": "Causes affliction damage for 6 seconds."
       },
       {
-        "type": "snare",
-        "label": "Snare Target",
-        "description": "Target is slowed by 30% for 6 seconds."
+        "type": "headshot_streak_damage",
+        "label": "Consecutive Headshot Bonus",
+        "description": "Getting 5 headshots in a row increases ranged weapon damage by +30% for 10 seconds."
       },
       {
-        "type": "headshot_explosion",
-        "label": "Headshot Eliminations Explode",
-        "description": "Headshot eliminations cause an explosion within 0.5 tiles."
+        "type": "snare",
+        "label": "Snare Target",
+        "description": "Damage dealt snares the target by 30% for 6 seconds."
+      },
+      {
+        "type": "standing_still_damage",
+        "label": "Standing Still: Damage",
+        "description": "Standing in place for 2 seconds grants +11% Damage, stacking up to 5 times."
+      },
+      {
+        "type": "standing_still_mist",
+        "label": "Standing Still: Mist Monsters",
+        "description": "Standing in place for 2 seconds grants +17% Damage vs. Mist Monsters, stacking up to 5 times."
       }
     ],
     "craftingCostTier5": [
-      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
-      { "name": "Efficient Mechanical Parts", "amount": 30 },
-      { "name": "Oxidized Mineral Powder", "amount": 15 },
-      { "name": "Active Powercell", "amount": 1 }
+      {
+        "name": "Quartz Crystal",
+        "amount": 13
+      },
+      {
+        "name": "Efficient Mechanical Parts",
+        "amount": 30
+      },
+      {
+        "name": "Active Powercell",
+        "amount": 1
+      },
+      {
+        "name": "Sunbeam Crystal",
+        "amount": 11
+      }
     ],
-    "dataStatus": "estimated"
+    "dataStatus": "verified"
   },
   {
     "id": "assault_pain_train",
@@ -167,47 +403,110 @@
     "subClass": "assault",
     "set": "Holiday",
     "ammoType": "light",
-    "rarities": ["legendary"],
+    "rarities": [
+      "legendary"
+    ],
+    "rarityVariants": {
+      "legendary": {
+        "name": "Pain Train",
+        "iconPath": "/images/weapons/pain-train.png",
+        "baseDamage": 33,
+        "baseImpact": 94
+      }
+    },
     "supportsCrystalEvolution": true,
     "iconPath": null,
-    "description": "Assault Rifle: Hard-hitting automatic rifle with steady recoil and flexible crit or damage perk builds.",
+    "description": "Assault Weapon: Winter. Assault rifle with a slow rate of fire that packs a punch per shot.  Slow and steady wins the race!",
     "baseStats": {
-      "baseDamage": 56,
+      "baseDamage": 33,
       "baseCritChance": 0.1,
       "baseCritDamage": 0.5,
-      "fireRate": 8.0,
-      "magazineSize": 32,
-      "reloadTime": 2.3,
+      "fireRate": 7.5,
+      "magazineSize": 30,
+      "reloadTime": 2.133,
       "headshotMultiplier": 1.5,
-      "baseImpact": 58,
-      "baseDurability": 375
+      "baseImpact": 94,
+      "baseDurability": 375,
+      "bulletsPerCartridge": 1,
+      "durabilityPerUse": 0.06814444,
+      "spread": 0.13333334,
+      "rangeDamage": {
+        "pb": 33,
+        "mid": 23.1,
+        "long": 6.6
+      }
     },
     "perkPools": [
-      ["crit_rating", "damage", "fire_rate"],
-      ["reload_speed", "magazine_size", "durability"],
-      ["element_energy", "element_physical", "element_fire", "element_water", "element_nature"],
-      ["crit_damage", "damage", "crit_rating"],
-      ["crit_damage", "conditional_afflicted", "conditional_mist_monsters"]
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "fire_rate",
+        "reload_speed"
+      ],
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "headshot_damage",
+        "magazine_size"
+      ],
+      [
+        "element_energy",
+        "element_fire",
+        "element_nature",
+        "element_physical",
+        "element_water"
+      ],
+      [
+        "damage",
+        "magazine_size",
+        "reload_speed",
+        "impact"
+      ],
+      [
+        "conditional_mist_monsters",
+        "damage",
+        "crit_rating",
+        "crit_damage"
+      ]
     ],
     "sixthPerks": [
+      {
+        "type": "stack_damage",
+        "label": "Stacking Damage",
+        "description": "Each shot fired grants +1.8% Damage for 1 second, stacking up to 15 times."
+      },
       {
         "type": "affliction",
         "label": "Causes Affliction",
         "description": "Causes affliction damage for 6 seconds."
       },
       {
-        "type": "standing_still_damage",
-        "label": "Standing Still Damage",
-        "description": "Standing still grants +11% damage per second, stacking up to 5 times."
+        "type": "stack_crit_rating",
+        "label": "Stacking Crit Rating",
+        "description": "Each shot fired grants +1.8 Critical Rating for 1 second, stacking up to 15 times."
       }
     ],
     "craftingCostTier5": [
-      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
-      { "name": "Efficient Mechanical Parts", "amount": 30 },
-      { "name": "Oxidized Mineral Powder", "amount": 15 },
-      { "name": "Active Powercell", "amount": 1 }
+      {
+        "name": "Quartz Crystal",
+        "amount": 13
+      },
+      {
+        "name": "Efficient Mechanical Parts",
+        "amount": 30
+      },
+      {
+        "name": "Active Powercell",
+        "amount": 1
+      },
+      {
+        "name": "Sunbeam Crystal",
+        "amount": 11
+      }
     ],
-    "dataStatus": "estimated"
+    "dataStatus": "verified"
   },
   {
     "id": "smg_thrasher",
@@ -217,27 +516,88 @@
     "subClass": "smg",
     "set": "Core",
     "ammoType": "light",
-    "rarities": ["epic", "legendary"],
+    "rarities": [
+      "rare",
+      "epic",
+      "legendary"
+    ],
+    "rarityVariants": {
+      "rare": {
+        "name": "Thrasher",
+        "iconPath": "/images/weapons/thrasher.png",
+        "baseDamage": 26,
+        "baseImpact": 60
+      },
+      "epic": {
+        "name": "Thrasher",
+        "iconPath": "/images/weapons/thrasher.png",
+        "baseDamage": 28,
+        "baseImpact": 66
+      },
+      "legendary": {
+        "name": "Thrasher",
+        "iconPath": "/images/weapons/thrasher.png",
+        "baseDamage": 31,
+        "baseImpact": 72
+      }
+    },
     "supportsCrystalEvolution": true,
     "iconPath": null,
-    "description": "Submachine Gun: High fire rate close-quarters SMG with rapid magazine dump and fast reload.",
+    "description": "SMG. Fires at a very high rate, dealing great damage while consuming a lot of ammo. Good for run-and-gun combat, and accurate enough to fight at mid range when fired in short bursts.",
     "baseStats": {
-      "baseDamage": 34,
+      "baseDamage": 31,
       "baseCritChance": 0.1,
       "baseCritDamage": 0.5,
-      "fireRate": 14.0,
-      "magazineSize": 35,
-      "reloadTime": 2.0,
+      "fireRate": 12,
+      "magazineSize": 25,
+      "reloadTime": 2.3,
       "headshotMultiplier": 1.5,
-      "baseImpact": 30,
-      "baseDurability": 375
+      "baseImpact": 72,
+      "baseDurability": 375,
+      "bulletsPerCartridge": 1,
+      "durabilityPerUse": 0.058444444,
+      "spread": 0.083333336,
+      "rangeDamage": {
+        "pb": 31,
+        "mid": 21.7,
+        "long": 6.2
+      }
     },
     "perkPools": [
-      ["crit_rating", "damage", "fire_rate"],
-      ["magazine_size", "reload_speed", "durability"],
-      ["element_energy", "element_physical", "element_fire", "element_water", "element_nature"],
-      ["crit_damage", "crit_rating", "damage"],
-      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters"]
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "fire_rate",
+        "reload_speed"
+      ],
+      [
+        "durability",
+        "magazine_size",
+        "reload_speed",
+        "stability",
+        "damage"
+      ],
+      [
+        "element_energy",
+        "element_fire",
+        "element_nature",
+        "element_physical",
+        "element_water"
+      ],
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "headshot_damage",
+        "magazine_size"
+      ],
+      [
+        "conditional_mist_monsters",
+        "conditional_afflicted",
+        "conditional_snared",
+        "conditional_stunned"
+      ]
     ],
     "sixthPerks": [
       {
@@ -246,18 +606,45 @@
         "description": "Causes affliction damage for 6 seconds."
       },
       {
-        "type": "snare",
-        "label": "Snare Target",
-        "description": "Target is slowed by 30% for 6 seconds."
+        "type": "headshot_explosion",
+        "label": "Headshot Eliminations Explode",
+        "description": "Headshot eliminations cause an explosion, damaging enemies within 0.5 tiles for 30% weapon damage."
+      },
+      {
+        "type": "headshot_streak_damage",
+        "label": "Consecutive Headshot Bonus",
+        "description": "Getting 5 headshots in a row increases ranged weapon damage by +30% for 10 seconds."
+      },
+      {
+        "type": "reload_damage",
+        "label": "Active Reload",
+        "description": "Hitting an enemy grants +1.7% weapon damage and +1% reload speed for 2 seconds, stacking up to 25 times."
+      },
+      {
+        "type": "stack_crit_rating",
+        "label": "Stacking Crit Rating",
+        "description": "Each shot fired grants +1.8 Critical Rating for 1 second, stacking up to 15 times."
       }
     ],
     "craftingCostTier5": [
-      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
-      { "name": "Efficient Mechanical Parts", "amount": 30 },
-      { "name": "Oxidized Mineral Powder", "amount": 15 },
-      { "name": "Active Powercell", "amount": 1 }
+      {
+        "name": "Quartz Crystal",
+        "amount": 13
+      },
+      {
+        "name": "Carved Twine",
+        "amount": 30
+      },
+      {
+        "name": "Active Powercell",
+        "amount": 1
+      },
+      {
+        "name": "Sunbeam Crystal",
+        "amount": 11
+      }
     ],
-    "dataStatus": "estimated"
+    "dataStatus": "verified"
   },
   {
     "id": "shotgun_ground_pounder",
@@ -267,27 +654,202 @@
     "subClass": "shotgun",
     "set": "Military",
     "ammoType": "shells",
-    "rarities": ["epic", "legendary"],
+    "rarities": [
+      "epic",
+      "legendary"
+    ],
+    "rarityVariants": {
+      "epic": {
+        "name": "Ground Pounder",
+        "iconPath": "/images/weapons/ground-pounder.png",
+        "baseDamage": 189,
+        "baseImpact": 502
+      },
+      "legendary": {
+        "name": "Ground Pounder",
+        "iconPath": "/images/weapons/ground-pounder.png",
+        "baseDamage": 206,
+        "baseImpact": 548
+      }
+    },
     "supportsCrystalEvolution": true,
     "iconPath": null,
-    "description": "Semi-Auto Shotgun: High burst close-range shotgun with fast fire rate and strong single-target stopping power.",
+    "description": "Shotgun: Tactical Semi-Automatic - Military. Rapid fire military shotgun with tight spread but stiff recoil. Good for dealing a lot of damage very quickly, but expect to reload often.",
     "baseStats": {
-      "baseDamage": 145,
+      "baseDamage": 206,
       "baseCritChance": 0.1,
       "baseCritDamage": 0.5,
-      "fireRate": 3.5,
+      "fireRate": 4.5,
       "magazineSize": 7,
-      "reloadTime": 3.8,
-      "headshotMultiplier": 1.5,
-      "baseImpact": 240,
-      "baseDurability": 375
+      "reloadTime": 5,
+      "headshotMultiplier": 1.25,
+      "baseImpact": 548,
+      "baseDurability": 375,
+      "bulletsPerCartridge": 10,
+      "durabilityPerUse": 0.3121693,
+      "spread": 0.28333333,
+      "rangeDamage": {
+        "pb": 206,
+        "mid": 144.2,
+        "long": 41.2
+      }
     },
     "perkPools": [
-      ["crit_rating", "damage", "fire_rate"],
-      ["reload_speed", "magazine_size", "durability"],
-      ["element_energy", "element_physical", "element_fire", "element_water", "element_nature"],
-      ["crit_damage", "damage", "crit_rating"],
-      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters"]
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "fire_rate",
+        "reload_speed"
+      ],
+      [
+        "durability",
+        "magazine_size",
+        "reload_speed",
+        "stability",
+        "damage"
+      ],
+      [
+        "element_energy",
+        "element_fire",
+        "element_nature",
+        "element_physical",
+        "element_water"
+      ],
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "headshot_damage",
+        "magazine_size"
+      ],
+      [
+        "conditional_mist_monsters",
+        "conditional_afflicted",
+        "conditional_snared",
+        "conditional_stunned"
+      ]
+    ],
+    "sixthPerks": [
+      {
+        "type": "affliction",
+        "label": "Causes Affliction",
+        "description": "Causes affliction damage for 6 seconds."
+      },
+      {
+        "type": "headshot_explosion",
+        "label": "Headshot Eliminations Explode",
+        "description": "Headshot eliminations cause an explosion, damaging enemies within 0.5 tiles for 30% weapon damage."
+      },
+      {
+        "type": "headshot_streak_damage",
+        "label": "Consecutive Headshot Bonus",
+        "description": "Getting 5 headshots in a row increases ranged weapon damage by +30% for 10 seconds."
+      },
+      {
+        "type": "snare",
+        "label": "Snare Target",
+        "description": "Damage dealt snares the target by 30% for 6 seconds."
+      },
+      {
+        "type": "impact_break_damage",
+        "label": "Impact Break",
+        "description": "Stunning or knocking back an enemy deals bonus base damage."
+      }
+    ],
+    "craftingCostTier5": [
+      {
+        "name": "ingredient_planks",
+        "amount": 7
+      },
+      {
+        "name": "ingredient_powder_t05",
+        "amount": 30
+      },
+      {
+        "name": "Active Powercell",
+        "amount": 1
+      },
+      {
+        "name": "Sunbeam Crystal",
+        "amount": 11
+      }
+    ],
+    "dataStatus": "verified"
+  },
+  {
+    "id": "bow_xenon_bow",
+    "slug": "xenon-bow",
+    "name": "Xenon Bow",
+    "category": "ranged",
+    "subClass": "bow",
+    "set": "Neon",
+    "ammoType": "energy",
+    "rarities": [
+      "legendary"
+    ],
+    "rarityVariants": {
+      "legendary": {
+        "name": "Xenon Bow",
+        "iconPath": "/images/weapons/xenon-bow.png",
+        "baseDamage": 204,
+        "baseImpact": 347
+      }
+    },
+    "lockedElement": "energy",
+    "supportsCrystalEvolution": true,
+    "iconPath": null,
+    "description": "Sniper Rifle: Bow - Neon. Fires an arrow that drops over time. Damage, range, and velocity increase with charge time. Arrow pierces through targets.",
+    "baseStats": {
+      "baseDamage": 204,
+      "baseCritChance": 0.1,
+      "baseCritDamage": 0.75,
+      "fireRate": 2,
+      "magazineSize": 1,
+      "reloadTime": 1.296,
+      "headshotMultiplier": 2.5,
+      "baseImpact": 347,
+      "baseDurability": 375,
+      "bulletsPerCartridge": 1,
+      "durabilityPerUse": 0.59866667,
+      "spread": 0,
+      "rangeDamage": {
+        "pb": 204,
+        "mid": 142.8,
+        "long": 40.8
+      }
+    },
+    "perkPools": [
+      [
+        "element_energy"
+      ],
+      [
+        "crit_damage",
+        "damage",
+        "reload_speed",
+        "impact"
+      ],
+      [
+        "crit_rating",
+        "damage",
+        "impact",
+        "durability",
+        "fire_rate"
+      ],
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "headshot_damage",
+        "stability"
+      ],
+      [
+        "damage",
+        "crit_rating",
+        "conditional_mist_monsters",
+        "conditional_afflicted",
+        "conditional_snared"
+      ]
     ],
     "sixthPerks": [
       {
@@ -298,113 +860,136 @@
       {
         "type": "snare",
         "label": "Snare Target",
-        "description": "Target is slowed by 30% for 6 seconds."
+        "description": "Damage dealt snares the target by 30% for 6 seconds."
       }
     ],
     "craftingCostTier5": [
-      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
-      { "name": "Efficient Mechanical Parts", "amount": 30 },
-      { "name": "Oxidized Mineral Powder", "amount": 15 },
-      { "name": "Active Powercell", "amount": 1 }
-    ],
-    "dataStatus": "estimated"
-  },
-  {
-    "id": "bow_xenon",
-    "slug": "xenon-bow",
-    "name": "Xenon Bow",
-    "category": "ranged",
-    "subClass": "bow",
-    "set": "Neon",
-    "ammoType": "energy",
-    "rarities": ["legendary"],
-    "lockedElement": "energy",
-    "supportsCrystalEvolution": true,
-    "iconPath": null,
-    "description": "Sniper Bow: Fires an energy arrow that pierces through targets, shields, and terrain.",
-    "baseStats": {
-      "baseDamage": 180,
-      "baseCritChance": 0.1,
-      "baseCritDamage": 0.75,
-      "fireRate": 2.0,
-      "magazineSize": 1,
-      "reloadTime": 1.0,
-      "headshotMultiplier": 1.5,
-      "baseImpact": 220,
-      "baseDurability": 300
-    },
-    "perkPools": [
-      ["crit_rating", "crit_damage", "damage", "reload_speed"],
-      ["fire_rate", "reload_speed", "damage"],
-      ["element_energy"],
-      ["crit_damage", "crit_rating", "damage", "headshot_damage"],
-      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters", "crit_damage"]
-    ],
-    "sixthPerks": [
       {
-        "type": "affliction",
-        "label": "Causes Affliction",
-        "description": "Causes affliction damage for 6 seconds."
+        "name": "Quartz Crystal",
+        "amount": 13
+      },
+      {
+        "name": "Carved Twine",
+        "amount": 30
+      },
+      {
+        "name": "Active Powercell",
+        "amount": 1
+      },
+      {
+        "name": "Sunbeam Crystal",
+        "amount": 11
       }
     ],
-    "craftingCostTier5": [
-      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
-      { "name": "Efficient Mechanical Parts", "amount": 30 },
-      { "name": "Carved Twine", "amount": 15 },
-      { "name": "Active Powercell", "amount": 1 }
-    ],
-    "dataStatus": "estimated"
+    "dataStatus": "verified"
   },
   {
-    "id": "bow_vacuum_tube",
+    "id": "bow_vacuum_tube_bow",
     "slug": "vacuum-tube-bow",
     "name": "Vacuum Tube Bow",
     "category": "ranged",
     "subClass": "bow",
     "set": "Vacuum Tube",
-    "ammoType": "energy",
-    "rarities": ["legendary"],
+    "ammoType": "heavy",
+    "rarities": [
+      "epic",
+      "legendary"
+    ],
+    "rarityVariants": {
+      "epic": {
+        "name": "Vacuum Tube Bow",
+        "iconPath": "/images/weapons/vacuum-tube-bow.png",
+        "baseDamage": 261,
+        "baseImpact": 446
+      },
+      "legendary": {
+        "name": "Vacuum Tube Bow",
+        "iconPath": "/images/weapons/vacuum-tube-bow.png",
+        "baseDamage": 285,
+        "baseImpact": 486
+      }
+    },
     "lockedElement": "nature",
     "supportsCrystalEvolution": true,
     "iconPath": null,
-    "description": "Sniper Bow: Nature-locked bow whose arrows can chain lightning to nearby enemies on hit.",
+    "description": "Sniper Rifle: Bow - Vacuum Tube. Fires an arrow that drops over time. Damage, range, and velocity increase with charge time.",
     "baseStats": {
-      "baseDamage": 195,
+      "baseDamage": 285,
       "baseCritChance": 0.1,
       "baseCritDamage": 0.75,
-      "fireRate": 2.0,
+      "fireRate": 2,
       "magazineSize": 1,
-      "reloadTime": 1.0,
-      "headshotMultiplier": 1.5,
-      "baseImpact": 230,
-      "baseDurability": 300
+      "reloadTime": 1.296,
+      "headshotMultiplier": 2.5,
+      "baseImpact": 486,
+      "baseDurability": 375,
+      "bulletsPerCartridge": 1,
+      "durabilityPerUse": 0.59866667,
+      "spread": 0,
+      "rangeDamage": {
+        "pb": 285,
+        "mid": 199.5,
+        "long": 57
+      }
     },
     "perkPools": [
-      ["crit_rating", "crit_damage", "damage", "reload_speed"],
-      ["fire_rate", "reload_speed", "damage"],
-      ["element_nature"],
-      ["crit_damage", "crit_rating", "damage", "headshot_damage"],
-      ["conditional_afflicted", "conditional_snared", "conditional_mist_monsters", "crit_damage"]
+      [
+        "element_nature"
+      ],
+      [
+        "crit_damage",
+        "damage",
+        "reload_speed",
+        "impact"
+      ],
+      [
+        "crit_rating",
+        "damage",
+        "impact",
+        "durability",
+        "fire_rate"
+      ],
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "headshot_damage",
+        "stability"
+      ],
+      [
+        "damage",
+        "crit_rating",
+        "conditional_mist_monsters",
+        "conditional_afflicted",
+        "conditional_snared"
+      ]
     ],
     "sixthPerks": [
       {
         "type": "chain_lightning",
         "label": "Chain Lightning",
-        "description": "Eliminating or hitting an enemy chains lightning to up to 6 nearby targets."
-      },
-      {
-        "type": "affliction",
-        "label": "Causes Affliction",
-        "description": "Causes affliction damage for 6 seconds."
+        "description": "Hitting an enemy causes chain lightning to strike up to 6 nearby enemies."
       }
     ],
     "craftingCostTier5": [
-      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
-      { "name": "Efficient Mechanical Parts", "amount": 30 },
-      { "name": "Carved Twine", "amount": 15 },
-      { "name": "Active Powercell", "amount": 1 }
+      {
+        "name": "Quartz Crystal",
+        "amount": 13
+      },
+      {
+        "name": "Carved Twine",
+        "amount": 30
+      },
+      {
+        "name": "Active Powercell",
+        "amount": 1
+      },
+      {
+        "name": "Sunbeam Crystal",
+        "amount": 11
+      }
     ],
-    "dataStatus": "estimated"
+    "dataStatus": "verified"
   },
   {
     "id": "launcher_potshot",
@@ -412,97 +997,233 @@
     "name": "The Potshot",
     "category": "ranged",
     "subClass": "launcher",
-    "set": "Spy",
-    "ammoType": "rockets",
-    "rarities": ["legendary"],
+    "set": "Steampunk",
+    "ammoType": "light",
+    "rarities": [
+      "legendary"
+    ],
+    "rarityVariants": {
+      "legendary": {
+        "name": "The Potshot",
+        "iconPath": "/images/weapons/potshot.png",
+        "baseDamage": 1106,
+        "baseImpact": 6651
+      }
+    },
     "supportsCrystalEvolution": false,
     "iconPath": null,
-    "description": "Explosive Launcher: Fires a proximity grenade that deals massive single-target splash damage. Ore evolution only.",
+    "description": "Explosive Weapon: Grenade Launcher - Spec Ops. Uses explosive ammo to shoot proximity grenades that damage groups of enemies in a moderate radius when they explode.",
     "baseStats": {
-      "baseDamage": 420,
-      "baseCritChance": 0.1,
+      "baseDamage": 1106,
+      "baseCritChance": 0.15,
       "baseCritDamage": 0.5,
-      "fireRate": 0.85,
-      "magazineSize": 1,
-      "reloadTime": 2.3,
+      "fireRate": 0.65,
+      "magazineSize": 6,
+      "reloadTime": 3.155,
       "headshotMultiplier": null,
-      "baseImpact": 650,
-      "baseDurability": 125
+      "baseImpact": 6651,
+      "baseDurability": 30,
+      "bulletsPerCartridge": 1,
+      "durabilityPerUse": 1,
+      "spread": 0,
+      "rangeDamage": {
+        "pb": 1106,
+        "mid": 1106,
+        "long": 1106
+      }
     },
     "perkPools": [
-      ["crit_rating", "damage", "reload_speed"],
-      ["reload_speed", "damage", "durability"],
-      ["element_physical", "element_energy", "element_fire", "element_water", "element_nature"],
-      ["crit_damage", "damage", "crit_rating"],
-      ["conditional_mist_monsters", "conditional_afflicted", "conditional_snared"]
+      [
+        "crit_damage",
+        "damage",
+        "fire_rate",
+        "magazine_size"
+      ],
+      [
+        "damage",
+        "magazine_size",
+        "reload_speed",
+        "impact"
+      ],
+      [
+        "element_energy",
+        "element_fire",
+        "element_nature",
+        "element_physical",
+        "element_water"
+      ],
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "impact",
+        "durability"
+      ],
+      [
+        "conditional_mist_monsters",
+        "damage",
+        "fire_rate",
+        "impact"
+      ]
     ],
     "sixthPerks": [
       {
         "type": "standing_still_damage",
-        "label": "Standing Still Damage",
-        "description": "Standing still grants +11% damage per second, stacking up to 5 times."
+        "label": "Standing Still: Damage",
+        "description": "Standing in place for 2 seconds grants +11% Damage, stacking up to 5 times."
+      },
+      {
+        "type": "standing_still_mist",
+        "label": "Standing Still: Mist Monsters",
+        "description": "Standing in place for 2 seconds grants +17% Damage vs. Mist Monsters, stacking up to 5 times."
+      },
+      {
+        "type": "standing_still_shield",
+        "label": "Standing Still: Shield",
+        "description": "Standing in place for 1 second regenerates 10% of max shield."
       },
       {
         "type": "affliction",
         "label": "Causes Affliction",
         "description": "Causes affliction damage for 6 seconds."
+      },
+      {
+        "type": "snare",
+        "label": "Snare Target",
+        "description": "Damage dealt snares the target by 30% for 6 seconds."
       }
     ],
     "craftingCostTier5": [
-      { "name": "Brightcore Ore", "amount": 15 },
-      { "name": "Efficient Mechanical Parts", "amount": 30 },
-      { "name": "Oxidized Mineral Powder", "amount": 15 },
-      { "name": "Active Powercell", "amount": 1 }
+      {
+        "name": "ingredient_blastpowder",
+        "amount": 15
+      },
+      {
+        "name": "Efficient Mechanical Parts",
+        "amount": 30
+      },
+      {
+        "name": "Active Powercell",
+        "amount": 1
+      },
+      {
+        "name": "Brightcore Ore",
+        "amount": 11
+      }
     ],
-    "dataStatus": "estimated"
+    "dataStatus": "verified"
   },
   {
-    "id": "melee_spectral_blade",
+    "id": "sword_spectral_blade",
     "slug": "spectral-blade",
     "name": "Spectral Blade",
     "category": "melee",
     "subClass": "sword",
     "set": "Fortnitemares",
     "ammoType": "none",
-    "rarities": ["legendary"],
+    "rarities": [
+      "legendary"
+    ],
+    "rarityVariants": {
+      "legendary": {
+        "name": "Spectral Blade",
+        "iconPath": "/images/weapons/spectral-blade.png",
+        "baseDamage": 68,
+        "baseImpact": 91
+      }
+    },
     "supportsCrystalEvolution": true,
     "iconPath": null,
-    "description": "Sword: Fast-swinging blade with a Spectral Slash heavy attack that warps toward the target.",
+    "description": "Sword: Medium. Uses an above average attack speed to deal high sustained damage, with moderate impact. Spectral Slash: Warp to the targeted enemy, dealing heavy damage. May stagger smaller enemies.",
     "baseStats": {
       "baseDamage": 68,
       "baseCritChance": 0.15,
       "baseCritDamage": 0.5,
-      "fireRate": 2.38,
+      "fireRate": 2.14,
       "magazineSize": null,
       "reloadTime": null,
       "headshotMultiplier": null,
-      "baseImpact": 85,
-      "baseDurability": 375
+      "baseImpact": 91,
+      "baseDurability": 375,
+      "bulletsPerCartridge": 1,
+      "durabilityPerUse": 0.25252524,
+      "rangeDamage": {
+        "pb": 68,
+        "mid": 68,
+        "long": 68
+      }
     },
     "perkPools": [
-      ["crit_rating", "crit_damage", "damage", "attack_speed"],
-      ["heavy_attack_efficiency", "attack_speed", "durability"],
-      ["element_energy", "element_physical", "element_fire", "element_water", "element_nature"],
-      ["crit_damage", "crit_rating", "damage", "heavy_attack_efficiency"],
-      ["conditional_snared", "conditional_afflicted", "conditional_mist_monsters", "crit_damage"]
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "attack_speed",
+        "life_leech"
+      ],
+      [
+        "damage",
+        "crit_damage",
+        "armor",
+        "movement_speed",
+        "heavy_attack_efficiency"
+      ],
+      [
+        "element_energy",
+        "element_fire",
+        "element_nature",
+        "element_physical",
+        "element_water"
+      ],
+      [
+        "crit_rating",
+        "crit_damage",
+        "damage",
+        "heavy_attack_efficiency",
+        "attack_speed"
+      ],
+      [
+        "conditional_snared",
+        "armor",
+        "life_leech",
+        "attack_speed",
+        "movement_speed"
+      ]
     ],
     "sixthPerks": [
       {
         "type": "snare",
         "label": "Snare Target",
-        "description": "Target is slowed by 30% for 6 seconds."
+        "description": "Damage dealt snares the target by 30% for 6 seconds."
       },
       {
-        "type": "affliction",
-        "label": "Causes Affliction",
-        "description": "Causes affliction damage for 6 seconds."
+        "type": "stack_damage",
+        "label": "Heavy Blows",
+        "description": "Hitting an enemy grants +6% Damage for 5 seconds, stacking up to 5 times."
+      },
+      {
+        "type": "stack_crit_rating",
+        "label": "Critical Frenzy",
+        "description": "Hitting an enemy grants +6 Critical Rating for 5 seconds, stacking up to 5 times."
       }
     ],
     "craftingCostTier5": [
-      { "name": "Sunbeam Crystal / Brightcore Ore", "amount": 11 },
-      { "name": "Efficient Mechanical Parts", "amount": 15 },
-      { "name": "Carved Twine", "amount": 30 },
-      { "name": "Active Powercell", "amount": 1 }
+      {
+        "name": "ingredient_ore_alloy",
+        "amount": 8
+      },
+      {
+        "name": "Efficient Mechanical Parts",
+        "amount": 36
+      },
+      {
+        "name": "Active Powercell",
+        "amount": 1
+      },
+      {
+        "name": "Sunbeam Crystal",
+        "amount": 11
+      }
     ],
     "dataStatus": "verified"
   }

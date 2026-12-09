@@ -12,9 +12,9 @@ export type MethodologyTerm =
 
 const TERM_COPY: Record<MethodologyTerm, { title: string; summary: string }> = {
   weapon_score: {
-    title: "Weapon Score (0–100)",
+    title: "Weapon Score (0-100)",
     summary:
-      "Weighted benchmark rating of the optimal God Roll at PL 130: 60% Single Target, 25% AoE / Crowd, and 15% Handling.",
+      "Weighted benchmark rating of the best perk roll: 85% Combat (Single Target or Single Target + AoE blend) and 15% Handling.",
   },
   effective_3s_dps: {
     title: "Effective 3s DPS",

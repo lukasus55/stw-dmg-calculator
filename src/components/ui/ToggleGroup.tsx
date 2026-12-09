@@ -1,9 +1,13 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 export interface ToggleOption<T extends string> {
   value: T;
   label: string;
+  icon?: ReactNode;
   disabled?: boolean;
+  activeClassName?: string;
 }
 
 export interface ToggleGroupProps<T extends string> {
@@ -33,17 +37,18 @@ export function ToggleGroup<T extends string>({
               type="button"
               disabled={opt.disabled}
               onClick={() => onChange(opt.value)}
-              className={`px-2.5 py-1 text-xs font-normal transition-colors duration-150 ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-normal transition-colors duration-150 ${
                 opt.disabled
                   ? "opacity-40 cursor-not-allowed text-muted"
                   : "cursor-pointer"
               } ${
                 active
-                  ? "bg-surface text-foreground border border-border"
+                  ? opt.activeClassName ?? "bg-surface text-foreground border border-border"
                   : "text-muted hover:text-foreground border border-transparent"
               }`}
             >
-              {opt.label}
+              {opt.icon ? <span className="inline-flex shrink-0 items-center">{opt.icon}</span> : null}
+              <span>{opt.label}</span>
             </button>
           );
         })}

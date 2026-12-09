@@ -1,37 +1,37 @@
 # Weapon Score Specification
 
-The **Weapon Score** (`0–100`) provides a single, transparent rating for comparing Fortnite: Save the World weapon schematics on `/weapons` and `/calculator` without exposing confusing `Hit #1 vs. Hit #2+` splits in primary tables.
+The **Weapon Score** (`0-100`) rates Fortnite: Save the World weapon schematics using real game data extracted from FModel JSON exports.
 
 ## 1. Benchmark Baseline
-Every schematic is evaluated under standardized endgame conditions so comparisons reflect the schematic itself rather than hero loadout differences:
-- **Rarity & Level:** Highest supported rarity (`Legendary` or `Mythic`), **Level 50 (PL 130, 5-Star)**, all 5 perk slots at `Legendary` Perk-Up.
-- **Evolution Path:** `Crystal` (Sunbeam) if `supportsCrystalEvolution` is `true`, otherwise `Ore` (Brightcore).
-- **Element & Target:** `lockedElement` if fixed (e.g., `Energy` on Xenon Bow, `Nature` on Vacuum Tube Bow), otherwise `Energy` (`75%` effectiveness) against an elemental Husk.
+- **Rarity & Level:** Selected rarity (defaults to highest supported) and tier (defaults to Level 50 / PL 130), Legendary Perk-Up on unlocked slots.
+- **Evolution Path:** `Crystal` (Sunbeam/Shadowshard) if supported at Tier 4+, otherwise `Ore` (Brightcore/Obsidian).
+- **Element & Target:** `lockedElement` if fixed, otherwise `Energy` (`75%` effectiveness) against an elemental husk.
 - **Headshot Rate:** `25%` for ranged weapons with a `headshotMultiplier`; `0%` for melee weapons and launchers.
-- **F.O.R.T. Stats:** Standardized `DEFAULT_FORT_STATS` (`Offense` / `Tech` / `Hero Ability Damage`).
+- **F.O.R.T. Stats:** `3,000` Offense, `3,000` Tech, `100` Hero Ability Damage.
 
-## 2. Automatic God Roll Optimizer
-Instead of hardcoding recommended perks per weapon, the engine enumerates all legal combinations from the schematic's `perkPools` (slots 1–5) and `sixthPerkOptions` (slot 6), selecting the loadout that maximizes the weapon's raw performance score.
+## 2. God Roll Optimizer & 3-Second Engagement Window
+The engine tests all valid combinations from `perkPools` (Slots 1-5) and `sixthPerks` (Slot 6), respecting unlock levels (`5, 10, 15, 15, 20, 25`) and rarity slot limits.
 
-## 3. 3-Second Engagement Window (Replacing Hit #1 vs. Hit #2+)
-Conditional 5th perks (`+45% Damage to Afflicted` or `Snared` targets) only activate starting on **Hit #2+** once the matching 6th perk applies the status effect:
-- Let $N = \max(1,\ \text{effectiveFireRate} \times 3.0\text{ s})$ be the expected shots/swings in a 3-second engagement window.
-- **Hit #1** receives weight $\frac{1}{N}$; **Hit #2+** receives weight $\frac{N - 1}{N}$.
-- Fast-firing weapons (e.g., ARs/SMGs) naturally realize ~95% of the conditional bonus, whereas slow single-shot weapons (e.g., Bows) realize a smaller effective share.
+Conditional 5th perks (`+45%` vs. Afflicted or Snared) are blended over a `3.0s` engagement window:
+- `Shots = max(1, effectiveFireRate * 3.0)`
+- `Hit #1 weight = 1 / Shots`, `Hit #2+ weight = 1 - 1 / Shots`
 
-## 4. 6th Perk Modeling
-- **Affliction:** Adds 1x `affliction.dpsContribution` (6-second DoT scaled by `Tech`, `Offense`, and `HAD`, crit-capable) and enables `+45% vs. Afflicted` on Hit #2+.
-- **Snare (`-30%` Movement Speed):** Enables `+45% vs. Snared` on Hit #2+ and grants a small crowd-control utility bonus in Handling.
-- **Standing Still (`+11%/s` up to `+55%`):** Modeled at a realistic `55%` combat uptime (`+30.25%` effective additive damage) rather than assuming 100% stationary play.
-- **Chain Lightning (e.g., Vacuum Tube Bow):** Contributes AoE DPS across nearby targets (modeled against a standardized `2.5` secondary targets in range).
-- **Headshot Explosion / Crit Explosion:** Contributes AoE splash DPS proportional to trigger probability (headshot rate or crit chance) across `2.0` nearby targets.
-- **Intrinsic AoE Traits:** Launchers and piercing weapons (e.g., Xenon Bow) receive an intrinsic AoE splash factor for crowd-clear evaluation.
+## 3. 6th Perk Modeling
+- **Causes Affliction:** Adds 1x `affliction.dpsContribution` + enables `+45% vs. Afflicted` on Hit #2+.
+- **Snare Target:** Enables `+45% vs. Snared` on Hit #2+ and adds `+0.10` to Handling.
+- **Stacking Damage / Heavy Blows:** `+18%` average sustained DPS uplift over 3s.
+- **Stacking Crit Rating / Critical Frenzy:** `+15%` average crit DPS uplift over 3s.
+- **Consecutive Headshot Bonus:** `+30%` damage weighted by `min(1, headshotRate * 2)`.
+- **Active Reload:** `+16%` average DPS uplift and `+0.06` Handling.
+- **Paint the Field (Reload Explosion):** `0.35 * 2.0` AoE splash multiplier.
+- **Headshot / Crit Explosions:** `triggerChance * 2.0 * 0.5` AoE splash multiplier.
+- **Chain Lightning:** `3.5` secondary target AoE multiplier.
+- **Standing Still (Damage / Mist / Shield):** `55%` uptime (`+30.25%` damage, Mist Monster share, or `+0.08` Handling shield utility; `-0.05` mobility penalty on damage variants).
+- **Impact Break:** `+4%` DPS bonus on stun/knockback procs.
 
-## 5. Final Score Formula (`0–100`)
-Each sub-metric is normalized (`0–100`) against the highest benchmark in the evaluated catalog:
-
-$$\text{Score} = 0.60 \times \text{SingleTarget}_{\text{norm}} + 0.25 \times \text{AoE}_{\text{norm}} + 0.15 \times \text{Handling}_{\text{norm}}$$
-
-- **Single-Target (`60%`):** Effective sustained DPS over the 3-second engagement window (including reload cycles, crit math, conditional combos, and Affliction DoT).
-- **AoE / Crowd Clear (`25%`):** Multi-target splash, Chain Lightning, piercing, and explosion 6th perks.
-- **Handling & Utility (`15%`):** Magazine uptime (shooting time vs. reload time), base `Impact` stagger potential, and Snare crowd-control utility.
+## 4. Final Score Formula (`0-100`)
+- `SingleTarget = sqrt(effectiveDps / maxSingle) * 100`
+- `AoE = sqrt(aoeDps / maxAoe) * 100` (or `0` when `aoeDps == 0`)
+- `Handling = (handlingRaw / maxHandling) * 100`
+- `Combat = max(SingleTarget, 0.65 * SingleTarget + 0.35 * AoE)`
+- `Weapon Score = 0.85 * Combat + 0.15 * Handling`

@@ -175,12 +175,47 @@ export const PERK_VALUES: Record<PerkStatType, Record<PerkRarity, number>> = {
     epic: 0.375,
     legendary: 0.45,
   },
+  conditional_stunned: {
+    common: 0.15,
+    uncommon: 0.225,
+    rare: 0.3,
+    epic: 0.375,
+    legendary: 0.45,
+  },
   conditional_mist_monsters: {
     common: 0.12,
     uncommon: 0.18,
     rare: 0.24,
     epic: 0.3,
     legendary: 0.36,
+  },
+  stability: {
+    common: 0.1,
+    uncommon: 0.15,
+    rare: 0.2,
+    epic: 0.25,
+    legendary: 0.3,
+  },
+  life_leech: {
+    common: 0.018,
+    uncommon: 0.027,
+    rare: 0.036,
+    epic: 0.045,
+    legendary: 0.054,
+  },
+  armor: {
+    common: 10,
+    uncommon: 15,
+    rare: 20,
+    epic: 30,
+    legendary: 40,
+  },
+  movement_speed: {
+    common: 0.04,
+    uncommon: 0.06,
+    rare: 0.08,
+    epic: 0.11,
+    legendary: 0.14,
   },
 };
 
@@ -196,6 +231,10 @@ export const PERK_LABELS: Record<PerkStatType, string> = {
   impact: "Impact",
   durability: "Durability",
   heavy_attack_efficiency: "Heavy Attack Energy Efficiency",
+  stability: "Weapon Stability",
+  life_leech: "Life Leech",
+  armor: "Armor",
+  movement_speed: "Movement Speed",
   element_physical: "Element: Physical",
   element_energy: "Element: Energy",
   element_fire: "Element: Fire",
@@ -203,6 +242,7 @@ export const PERK_LABELS: Record<PerkStatType, string> = {
   element_nature: "Element: Nature",
   conditional_afflicted: "Damage to Afflicted Targets",
   conditional_snared: "Damage to Snared/Slowed Targets",
+  conditional_stunned: "Damage to Stunned/Staggered Targets",
   conditional_mist_monsters: "Damage to Mist Monsters & Bosses",
 };
 

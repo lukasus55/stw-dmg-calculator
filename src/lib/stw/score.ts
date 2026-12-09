@@ -11,9 +11,10 @@ import type {
 } from "./types.ts";
 
 export const SCORE_WEIGHTS = {
-  singleTarget: 0.6,
-  aoe: 0.25,
+  combat: 0.85,
   handling: 0.15,
+  aoeBlendSingle: 0.65,
+  aoeBlendCrowd: 0.35,
 } as const;
 
 export const SCORE_BENCHMARK = {
@@ -25,11 +26,11 @@ export const SCORE_BENCHMARK = {
   rangedHeadshotRate: 0.25,
   standingStillUptime: 0.55,
   standingStillMaxBonus: 0.55,
-  chainLightningTargets: 2.5,
+  chainLightningTargets: 3.5,
   explosionTargets: 2.0,
   explosionDamageRatio: 0.5,
-  launcherSplashTargets: 2.2,
-  piercingBonusTargets: 1.5,
+  launcherSplashTargets: 1.5,
+  piercingBonusTargets: 2.0,
 } as const;
 
 export interface RawLoadoutMetrics {
@@ -58,13 +59,26 @@ export interface WeaponScoreResult {
   benchmarkElement: ElementType;
 }
 
+export interface BenchmarkOptions {
+  rarity?: Rarity;
+  level?: number;
+  evolution?: EvolutionPath;
+}
+
 function getBenchmarkInput(
   weapon: WeaponSchematic,
   perks: SelectedPerk[],
-  sixthPerk: SixthPerkType
+  sixthPerk: SixthPerkType,
+  options?: BenchmarkOptions
 ): CalculationInput {
-  const benchmarkRarity = weapon.rarities[weapon.rarities.length - 1] ?? "legendary";
-  const benchmarkEvolution: EvolutionPath = weapon.supportsCrystalEvolution ? "crystal" : "ore";
+  const benchmarkRarity = options?.rarity ?? weapon.rarities[weapon.rarities.length - 1] ?? "legendary";
+  const level = options?.level ?? SCORE_BENCHMARK.level;
+  const requestedEvolution: EvolutionPath =
+    options?.evolution ?? (weapon.supportsCrystalEvolution ? "crystal" : "ore");
+  const benchmarkEvolution: EvolutionPath =
+    level >= 34 && requestedEvolution === "crystal" && weapon.supportsCrystalEvolution
+      ? "crystal"
+      : "ore";
   const headshotRate =
     weapon.category === "ranged" && weapon.baseStats.headshotMultiplier !== null
       ? SCORE_BENCHMARK.rangedHeadshotRate
@@ -72,7 +86,7 @@ function getBenchmarkInput(
 
   return {
     rarity: benchmarkRarity,
-    level: SCORE_BENCHMARK.level,
+    level,
     evolution: benchmarkEvolution,
     perks,
     sixthPerk,
@@ -103,6 +117,8 @@ function computeAoeDps(
   } else if (sixthPerk === "crit_explosion") {
     aoeMultiplier +=
       effectiveCritChance * SCORE_BENCHMARK.explosionTargets * SCORE_BENCHMARK.explosionDamageRatio;
+  } else if (sixthPerk === "reload_explosion") {
+    aoeMultiplier += 0.35 * SCORE_BENCHMARK.explosionTargets;
   }
 
   if (weapon.subClass === "launcher") {
@@ -128,12 +144,24 @@ function computeHandlingRaw(
   }
 
   const scaledImpact = weapon.baseStats.baseImpact * getLevelMultiplier(SCORE_BENCHMARK.level);
-  const impactFactor = Math.min(1, scaledImpact / 5000);
+  const impactFactor = Math.min(1, scaledImpact / 4000);
+  const responsiveness = weapon.category === "melee" ? 1 : Math.min(1, effectiveFireRate / 8);
   const snareBonus = sixthPerk === "snare" ? 0.1 : 0;
-  const stationaryPenalty = sixthPerk === "standing_still_damage" ? -0.05 : 0;
-  const meleeBonus = weapon.category === "melee" ? 0.05 : 0;
+  const shieldBonus = sixthPerk === "standing_still_shield" ? 0.08 : 0;
+  const reloadBonus = sixthPerk === "reload_damage" ? 0.06 : 0;
+  const stationaryPenalty =
+    sixthPerk === "standing_still_damage" || sixthPerk === "standing_still_mist" ? -0.05 : 0;
 
-  return Math.max(0.1, magazineUptime * 0.75 + impactFactor * 0.25 + snareBonus + meleeBonus + stationaryPenalty);
+  return Math.max(
+    0.1,
+    magazineUptime * 0.55 +
+      responsiveness * 0.25 +
+      impactFactor * 0.2 +
+      snareBonus +
+      shieldBonus +
+      reloadBonus +
+      stationaryPenalty
+  );
 }
 
 /**
@@ -143,10 +171,13 @@ function computeHandlingRaw(
 export function evaluatePerkLoadoutScore(
   weapon: WeaponSchematic,
   perks: SelectedPerk[],
-  sixthPerk: SixthPerkType
+  sixthPerk: SixthPerkType,
+  options?: BenchmarkOptions
 ): RawLoadoutMetrics {
-  const input = getBenchmarkInput(weapon, perks, sixthPerk);
-  const res = calculateWeaponDamage(weapon, input);
+  const input = getBenchmarkInput(weapon, perks, sixthPerk, options);
+  const effectiveSixth: SixthPerkType =
+    input.rarity === "legendary" || input.rarity === "mythic" ? sixthPerk : "none";
+  const res = calculateWeaponDamage(weapon, { ...input, sixthPerk: effectiveSixth });
 
   const shotsInWindow = Math.max(1, res.effectiveFireRate * SCORE_BENCHMARK.engagementWindowSeconds);
   const hit1Weight = 1 / shotsInWindow;
@@ -155,22 +186,39 @@ export function evaluatePerkLoadoutScore(
   let blendedSingleDps =
     res.firstHit.sustainedDps * hit1Weight + res.subsequentHits.sustainedDps * hit2PlusWeight;
 
-  if (sixthPerk === "standing_still_damage") {
+  if (effectiveSixth === "standing_still_damage") {
     const uptimeBonus = SCORE_BENCHMARK.standingStillMaxBonus * SCORE_BENCHMARK.standingStillUptime;
     blendedSingleDps *= 1 + uptimeBonus;
+  } else if (effectiveSixth === "standing_still_mist") {
+    // Applies to Mist Monsters (~30% of high-value targets) at 55% standing uptime.
+    blendedSingleDps *= 1 + 0.85 * SCORE_BENCHMARK.standingStillUptime * 0.3;
+  } else if (effectiveSixth === "stack_damage") {
+    // Ramps up over the 3s engagement window (avg ~18% additive damage).
+    blendedSingleDps *= 1.18;
+  } else if (effectiveSixth === "stack_crit_rating") {
+    // +1.8 CR/shot (ranged) or +6 CR/hit (melee), modeled as ~+15% effective crit DPS uplift.
+    blendedSingleDps *= 1.15;
+  } else if (effectiveSixth === "headshot_streak_damage") {
+    // +30% damage after 5 consecutive headshots; weighted by ranged headshot rate.
+    blendedSingleDps *= 1 + 0.3 * Math.min(1, input.headshotRate * 2);
+  } else if (effectiveSixth === "reload_damage") {
+    // Active Reload: +1.7% dmg & +1% reload per hit up to 25 stacks (~+16% avg sustained uplift).
+    blendedSingleDps *= 1.16;
+  } else if (effectiveSixth === "impact_break_damage") {
+    blendedSingleDps *= 1.04;
   }
 
   const effectiveDps = blendedSingleDps + (res.affliction.active ? res.affliction.dpsContribution : 0);
   const aoeDps = computeAoeDps(
     weapon,
-    sixthPerk,
+    effectiveSixth,
     blendedSingleDps,
     res.totalCritChance,
     input.headshotRate
   );
   const handlingRaw = computeHandlingRaw(
     weapon,
-    sixthPerk,
+    effectiveSixth,
     res.effectiveFireRate,
     res.effectiveMagazineSize,
     res.effectiveReloadTime
@@ -178,13 +226,16 @@ export function evaluatePerkLoadoutScore(
 
   // Proxy raw score used to rank perk combinations before catalog-wide normalization.
   const combinedRawScore =
-    effectiveDps * SCORE_WEIGHTS.singleTarget +
-    aoeDps * SCORE_WEIGHTS.aoe +
-    effectiveDps * 0.15 * handlingRaw;
+    Math.max(
+      effectiveDps,
+      effectiveDps * SCORE_WEIGHTS.aoeBlendSingle + aoeDps * SCORE_WEIGHTS.aoeBlendCrowd
+    ) *
+      SCORE_WEIGHTS.combat +
+    effectiveDps * SCORE_WEIGHTS.handling * handlingRaw;
 
   return {
     perks,
-    sixthPerk,
+    sixthPerk: effectiveSixth,
     effectiveDps,
     aoeDps,
     handlingRaw,
@@ -238,7 +289,10 @@ function buildPerkCombinations(
 /**
  * Enumerates all legal perk combinations for a weapon and returns the optimal God Roll.
  */
-export function findOptimalWeaponLoadout(weapon: WeaponSchematic): RawLoadoutMetrics {
+export function findOptimalWeaponLoadout(
+  weapon: WeaponSchematic,
+  options?: BenchmarkOptions
+): RawLoadoutMetrics {
   const combinations = buildPerkCombinations(weapon.perkPools, weapon.lockedElement);
   const sixthOptions =
     weapon.sixthPerks.length > 0
@@ -249,7 +303,7 @@ export function findOptimalWeaponLoadout(weapon: WeaponSchematic): RawLoadoutMet
 
   for (const perks of combinations) {
     for (const sixth of sixthOptions) {
-      const candidate = evaluatePerkLoadoutScore(weapon, perks, sixth);
+      const candidate = evaluatePerkLoadoutScore(weapon, perks, sixth, options);
       if (!best || candidate.combinedRawScore > best.combinedRawScore) {
         best = candidate;
       }
@@ -261,7 +315,7 @@ export function findOptimalWeaponLoadout(weapon: WeaponSchematic): RawLoadoutMet
       type: pool[0] ?? "damage",
       rarity: "legendary",
     }));
-    return evaluatePerkLoadoutScore(weapon, fallbackPerks, sixthOptions[0] ?? "none");
+    return evaluatePerkLoadoutScore(weapon, fallbackPerks, sixthOptions[0] ?? "none", options);
   }
 
   return best;
@@ -269,9 +323,12 @@ export function findOptimalWeaponLoadout(weapon: WeaponSchematic): RawLoadoutMet
 
 /**
  * Computes normalized 0-100 Weapon Scores across a catalog of schematics.
+ * Optionally evaluates one target weapon at a custom tier/evolution while keeping
+ * the catalog's PL 130 top benchmarks as the 100-point normalization reference.
  */
 export function scoreWeaponCatalog(
-  weapons: WeaponSchematic[]
+  weapons: WeaponSchematic[],
+  overrideTarget?: { slug: string; options: BenchmarkOptions }
 ): Record<string, WeaponScoreResult> {
   const rawBySlug: Record<string, RawLoadoutMetrics> = {};
   let maxSingle = 1;
@@ -279,28 +336,36 @@ export function scoreWeaponCatalog(
   let maxHandling = 1;
 
   for (const weapon of weapons) {
-    const best = findOptimalWeaponLoadout(weapon);
-    rawBySlug[weapon.slug] = best;
-    if (best.effectiveDps > maxSingle) maxSingle = best.effectiveDps;
-    if (best.aoeDps > maxAoe) maxAoe = best.aoeDps;
-    if (best.handlingRaw > maxHandling) maxHandling = best.handlingRaw;
+    const baseBest = findOptimalWeaponLoadout(weapon);
+    if (baseBest.effectiveDps > maxSingle) maxSingle = baseBest.effectiveDps;
+    if (baseBest.aoeDps > maxAoe) maxAoe = baseBest.aoeDps;
+    if (baseBest.handlingRaw > maxHandling) maxHandling = baseBest.handlingRaw;
+
+    if (overrideTarget && overrideTarget.slug === weapon.slug) {
+      rawBySlug[weapon.slug] = findOptimalWeaponLoadout(weapon, overrideTarget.options);
+    } else {
+      rawBySlug[weapon.slug] = baseBest;
+    }
   }
 
   const scored: Record<string, WeaponScoreResult> = {};
   for (const weapon of weapons) {
     const raw = rawBySlug[weapon.slug];
-    const rawSingle = (raw.effectiveDps / maxSingle) * 100;
-    const rawAoe = (raw.aoeDps / maxAoe) * 100;
+    // Square-root compression prevents extreme launcher burst from crushing AR/SMG/Bow scores.
+    const rawSingle = Math.sqrt(Math.max(0, raw.effectiveDps) / maxSingle) * 100;
+    const rawAoe = raw.aoeDps > 0 ? Math.sqrt(raw.aoeDps / maxAoe) * 100 : 0;
     const rawHandling = (raw.handlingRaw / maxHandling) * 100;
 
     const singleTargetScore = Math.round(rawSingle * 100) / 100;
     const aoeScore = Math.round(rawAoe * 100) / 100;
     const handlingScore = Math.round(rawHandling * 100) / 100;
 
+    const combatScore = Math.max(
+      rawSingle,
+      rawSingle * SCORE_WEIGHTS.aoeBlendSingle + rawAoe * SCORE_WEIGHTS.aoeBlendCrowd
+    );
     const rawOverall =
-      rawSingle * SCORE_WEIGHTS.singleTarget +
-      rawAoe * SCORE_WEIGHTS.aoe +
-      rawHandling * SCORE_WEIGHTS.handling;
+      combatScore * SCORE_WEIGHTS.combat + rawHandling * SCORE_WEIGHTS.handling;
 
     const overallScore = Math.max(
       0,
