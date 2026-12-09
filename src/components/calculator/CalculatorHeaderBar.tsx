@@ -48,12 +48,17 @@ export function CalculatorHeaderBar({
     label: w.name,
     sublabel: `${w.subClass.toUpperCase()} · ${w.set}`,
     media: (
-      <GameAssetImage src={weaponIcons[w.slug]} alt={w.name} size={32} />
+      <GameAssetImage
+        src={weaponIcons[w.slug]}
+        alt={w.name}
+        size={32}
+        glowRarity={w.rarities[w.rarities.length - 1]}
+      />
     ),
   }));
 
   return (
-    <div className="p-4 border border-border rounded-sm bg-surface flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="p-4 border border-border bg-surface flex flex-col md:flex-row md:items-center justify-between gap-4">
       {/* Left: Artwork + Rarity Bars + Rich Select */}
       <div className="flex items-start gap-3.5 min-w-0 flex-1">
         <div className="w-16 shrink-0 space-y-1.5">
@@ -61,6 +66,7 @@ export function CalculatorHeaderBar({
             src={weaponIcons[selectedWeapon.slug]}
             alt={`${selectedWeapon.name} schematic`}
             size={64}
+            glowRarity={input.rarity}
           />
           <RarityBars
             rarities={selectedWeapon.rarities}
@@ -103,7 +109,7 @@ export function CalculatorHeaderBar({
         <button
           type="button"
           popoverTarget={fortPopoverId}
-          className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-sm border border-border bg-surface-muted hover:border-muted transition-all cursor-pointer active:scale-[0.98]"
+          className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold border border-border bg-surface-muted hover:border-muted transition-all cursor-pointer active:scale-[0.98]"
         >
           <SlidersHorizontal className="w-3.5 h-3.5 text-foreground" aria-hidden="true" />
           <span className="text-foreground">
@@ -136,7 +142,7 @@ export function CalculatorHeaderBar({
               onClick={() =>
                 onChangeInput({ ...input, includeFortStats: !fortActive })
               }
-              className={`px-2.5 py-1 text-[11px] font-bold rounded-sm border transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 text-[11px] font-bold border transition-colors cursor-pointer ${
                 fortActive
                   ? "bg-primary text-primary-foreground border-primary"
                   : "bg-surface-muted text-muted border-border hover:text-foreground"
@@ -156,7 +162,7 @@ export function CalculatorHeaderBar({
                   onClick={() =>
                     onChangeInput({ ...input, offense: p.offense, tech: p.tech })
                   }
-                  className="px-2 py-1 text-[11px] font-bold rounded-sm border border-border bg-surface-muted hover:border-muted cursor-pointer disabled:cursor-not-allowed"
+                  className="px-2 py-1 text-[11px] font-bold border border-border bg-surface-muted hover:border-muted cursor-pointer disabled:cursor-not-allowed"
                 >
                   {p.label}
                 </button>

@@ -38,7 +38,7 @@ export default async function WeaponDetailPage({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-border pb-6">
         <div className="flex items-start gap-4">
-          <div className="p-3 border border-border rounded-sm bg-surface">
+          <div className="p-3 border border-border bg-surface">
             <WeaponCategoryIcon subClass={weapon.subClass} className="w-7 h-7 text-foreground" />
           </div>
           <div className="space-y-2">
@@ -61,7 +61,7 @@ export default async function WeaponDetailPage({
 
         <Link
           href={`/calculator?weapon=${weapon.slug}`}
-          className="inline-flex items-center justify-center px-4 py-2 text-sm font-bold bg-primary text-primary-foreground border border-primary rounded-sm hover:opacity-90 transition-opacity cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center px-4 py-2 text-sm font-bold bg-primary text-primary-foreground border border-primary hover:opacity-90 transition-opacity cursor-pointer shrink-0"
         >
           Configure in Calculator
         </Link>
@@ -101,7 +101,7 @@ export default async function WeaponDetailPage({
           ].map((stat) => (
             <div
               key={stat.label}
-              className="p-3 border border-border rounded-sm bg-surface"
+              className="p-3 border border-border bg-surface"
             >
               <div className="text-xs text-muted">{stat.label}</div>
               <div className="text-base font-bold font-mono tabular-nums text-foreground mt-0.5">
@@ -117,7 +117,7 @@ export default async function WeaponDetailPage({
         <h2 className="font-header font-bold text-lg text-foreground">
           Valid Perk Pools (Slots 1–5 &amp; 6th Perk)
         </h2>
-        <div className="border border-border rounded-sm bg-surface divide-y divide-border">
+        <div className="border border-border bg-surface divide-y divide-border">
           {weapon.perkPools.map((pool, idx) => (
             <div key={idx} className="p-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
               <div className="w-24 text-xs font-bold text-muted shrink-0">
@@ -153,7 +153,7 @@ export default async function WeaponDetailPage({
         <h2 className="font-header font-bold text-lg text-foreground">
           Tier 5 Crafting Cost
         </h2>
-        <div className="border border-border rounded-sm bg-surface divide-y divide-border">
+        <div className="border border-border bg-surface divide-y divide-border">
           {weapon.craftingCostTier5.map((mat) => (
             <div
               key={mat.name}

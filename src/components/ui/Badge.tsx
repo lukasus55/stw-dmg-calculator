@@ -40,7 +40,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center px-2 py-0.5 text-xs font-bold border rounded-sm capitalize ${TONE_CLASSES[tone]} ${className}`}
+      className={`inline-flex items-center px-2 py-0.5 text-xs font-bold border capitalize ${TONE_CLASSES[tone]} ${className}`}
       {...props}
     />
   );

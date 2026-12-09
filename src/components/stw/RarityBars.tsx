@@ -48,7 +48,7 @@ export function RarityBars({
             onMouseLeave={() => onHover?.(null)}
             onFocus={() => onHover?.(rarity)}
             onBlur={() => onHover?.(null)}
-            className={`flex-1 h-2 rounded-xs transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+            className={`flex-1 h-2 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               RARITY_BG[rarity]
             } ${
               active

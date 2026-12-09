@@ -24,7 +24,7 @@ export function ToggleGroup<T extends string>({
       {label ? (
         <span className="text-xs font-bold text-foreground">{label}</span>
       ) : null}
-      <div className="inline-flex flex-wrap border border-border rounded-sm bg-surface-muted p-0.5 gap-0.5">
+      <div className="inline-flex flex-wrap border border-border bg-surface-muted p-0.5 gap-0.5">
         {options.map((opt) => {
           const active = opt.value === value;
           return (
@@ -33,7 +33,7 @@ export function ToggleGroup<T extends string>({
               type="button"
               disabled={opt.disabled}
               onClick={() => onChange(opt.value)}
-              className={`px-2.5 py-1 text-xs font-bold rounded-sm transition-colors duration-150 ${
+              className={`px-2.5 py-1 text-xs font-bold transition-colors duration-150 ${
                 opt.disabled
                   ? "opacity-40 cursor-not-allowed text-muted"
                   : "cursor-pointer"

@@ -1,37 +1,39 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-background: #f7f7f5;
-  --color-surface: #ffffff;
-  --color-surface-muted: #efefec;
-  --color-foreground: #171715;
-  --color-muted: #5c5c57;
-  --color-border: #e0e0da;
-  --color-primary: #1c1c1a;
-  --color-primary-foreground: #f7f7f5;
+@theme {
+  --color-background: #0a0a0b;
+  --color-surface: #121214;
+  --color-surface-muted: #1a1a1e;
+  --color-foreground: #f2f2f0;
+  --color-muted: #9a9a95;
+  --color-border: #27272a;
+  --color-primary: #f2f2f0;
+  --color-primary-foreground: #0a0a0b;
 
   /* Live Delta Preview Tokens */
-  --color-positive: #1f7a44;
-  --color-negative: #c4362c;
+  --color-positive: #34d399;
+  --color-negative: #f87171;
 
   /* STW Rarity Tokens */
-  --color-rarity-common: #7a7a76;
-  --color-rarity-uncommon: #3b823e;
-  --color-rarity-rare: #2c6fb8;
-  --color-rarity-epic: #7c42a8;
-  --color-rarity-legendary: #c26417;
-  --color-rarity-mythic: #a87b16;
+  --color-rarity-common: #9ca3af;
+  --color-rarity-uncommon: #4ade80;
+  --color-rarity-rare: #60a5fa;
+  --color-rarity-epic: #c084fc;
+  --color-rarity-legendary: #fb923c;
+  --color-rarity-mythic: #facc15;
 
   /* STW Element Tokens */
-  --color-element-physical: #5c5c57;
-  --color-element-energy: #247ba0;
-  --color-element-fire: #c44522;
-  --color-element-water: #2b6cb0;
-  --color-element-nature: #8b7514;
+  --color-element-physical: #a1a1aa;
+  --color-element-energy: #38bdf8;
+  --color-element-fire: #f87171;
+  --color-element-water: #60a5fa;
+  --color-element-nature: #facc15;
+}
 
+@theme inline {
   /* Typography Tokens (swap font variables in layout.tsx to change site-wide) */
-  --font-sans: var(--font-nanum-gothic), ui-sans-serif, system-ui, sans-serif;
-  --font-header: var(--font-nanum-gothic), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-noto-sans-mayan-numerals), ui-sans-serif, system-ui, sans-serif;
+  --font-header: var(--font-noto-sans-mayan-numerals), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -45,10 +47,10 @@ body {
 [popover].stw-popover {
   padding: 0;
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: 0;
   background-color: var(--color-surface);
   color: var(--color-foreground);
-  box-shadow: 0 12px 28px -8px rgb(23 23 21 / 0.14);
+  box-shadow: 0 16px 32px -8px rgb(0 0 0 / 0.65);
 }
 
 [popover].stw-popover:is(:popover-open, .\:popover-open) {
@@ -102,7 +104,7 @@ input[type="range"].stw-slider {
 input[type="range"].stw-slider:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 input[type="range"].stw-slider::-webkit-slider-runnable-track {

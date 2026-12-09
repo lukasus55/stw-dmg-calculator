@@ -62,7 +62,7 @@ export function RichPopoverSelect<T extends string>({
         disabled={disabled}
         popoverTarget={popoverId}
         aria-label={ariaLabel}
-        className={`w-full flex items-center justify-between gap-2 text-left rounded-sm border border-border bg-surface transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+        className={`w-full flex items-center justify-between gap-2 text-left border border-border bg-surface transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
           disabled
             ? "opacity-50 cursor-not-allowed"
             : "cursor-pointer hover:border-muted active:scale-[0.99]"
@@ -92,7 +92,7 @@ export function RichPopoverSelect<T extends string>({
               placeholder="Filter..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full px-2.5 py-1 text-xs bg-surface border border-border rounded-sm text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+              className="w-full px-2.5 py-1 text-xs bg-surface border border-border text-foreground focus-visible:outline-2 focus-visible:outline-primary"
             />
           </div>
         ) : null}
@@ -112,7 +112,7 @@ export function RichPopoverSelect<T extends string>({
                   onMouseLeave={() => onHoverOption?.(null)}
                   onFocus={() => onHoverOption?.(opt.value)}
                   onBlur={() => onHoverOption?.(null)}
-                  className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-sm text-left transition-colors cursor-pointer ${
+                  className={`w-full flex items-center gap-2.5 px-2.5 py-2 text-left transition-colors cursor-pointer ${
                     selected
                       ? "bg-surface-muted text-foreground"
                       : "hover:bg-surface-muted/70 text-foreground"

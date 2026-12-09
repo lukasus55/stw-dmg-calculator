@@ -1,18 +1,19 @@
 "use client";
 
+import { ArrowUpRight, FileText } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Badge } from "@/components/ui/Badge";
+import { GameAssetImage } from "@/components/ui/GameAssetImage";
 import { Input } from "@/components/ui/Input";
 import { ToggleGroup } from "@/components/ui/ToggleGroup";
-import { WeaponCategoryIcon } from "@/components/weapons/WeaponCategoryIcon";
 import type { WeaponCategory, WeaponSchematic } from "@/lib/stw";
 
 interface WeaponCatalogProps {
   weapons: WeaponSchematic[];
+  weaponIcons: Record<string, string | null>;
 }
 
-export function WeaponCatalog({ weapons }: WeaponCatalogProps) {
+export function WeaponCatalog({ weapons, weaponIcons }: WeaponCatalogProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"all" | WeaponCategory>("all");
 
@@ -59,71 +60,73 @@ export function WeaponCatalog({ weapons }: WeaponCatalogProps) {
           No weapon schematics match the current filter.
         </p>
       ) : (
-        <div className="overflow-x-auto border border-border rounded-sm bg-surface">
+        <div className="overflow-x-auto border border-border bg-surface">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="border-b border-border bg-surface-muted text-xs uppercase tracking-wider text-muted">
                 <th className="py-2.5 px-4 font-bold">Weapon</th>
                 <th className="py-2.5 px-4 font-bold">Class</th>
-                <th className="py-2.5 px-4 font-bold">Base DMG</th>
-                <th className="py-2.5 px-4 font-bold">Crit</th>
-                <th className="py-2.5 px-4 font-bold">Fire Rate</th>
-                <th className="py-2.5 px-4 font-bold">Status</th>
+                <th className="py-2.5 px-4 font-bold">Score</th>
                 <th className="py-2.5 px-4 font-bold text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
-              {filtered.map((weapon) => (
-                <tr
-                  key={weapon.id}
-                  className="border-b border-border last:border-b-0"
-                >
-                  <td className="py-3 px-4">
-                    <div className="flex items-center gap-3">
-                      <WeaponCategoryIcon subClass={weapon.subClass} />
-                      <div>
+              {filtered.map((weapon) => {
+                const iconSrc = weaponIcons[weapon.slug];
+                const highestRarity = weapon.rarities[weapon.rarities.length - 1];
+                return (
+                  <tr
+                    key={weapon.id}
+                    className="border-b border-border last:border-b-0"
+                  >
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-3">
+                        {iconSrc ? (
+                          <GameAssetImage
+                            src={iconSrc}
+                            alt={`${weapon.name} schematic`}
+                            size={44}
+                            glowRarity={highestRarity}
+                          />
+                        ) : null}
+                        <div>
+                          <Link
+                            href={`/weapons/${weapon.slug}`}
+                            className="font-bold text-foreground hover:underline cursor-pointer"
+                          >
+                            {weapon.name}
+                          </Link>
+                          <div className="text-xs text-muted">{weapon.set}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-3 px-4 capitalize text-foreground">
+                      {weapon.subClass}
+                    </td>
+                    <td className="py-3 px-4 font-mono tabular-nums text-muted">
+                      —
+                    </td>
+                    <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-2">
                         <Link
                           href={`/weapons/${weapon.slug}`}
-                          className="font-bold text-foreground hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium tracking-wide bg-surface-muted text-foreground hover:bg-border transition-colors cursor-pointer active:scale-[0.98]"
                         >
-                          {weapon.name}
+                          <FileText className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
+                          <span>View Schematic</span>
                         </Link>
-                        <div className="text-xs text-muted">{weapon.set}</div>
+                        <Link
+                          href={`/calculator?weapon=${weapon.slug}`}
+                          className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium tracking-wide bg-primary text-primary-foreground hover:opacity-90 transition-opacity cursor-pointer active:scale-[0.98]"
+                        >
+                          <span>Open in Calculator</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </Link>
                       </div>
-                    </div>
-                  </td>
-                  <td className="py-3 px-4 capitalize text-foreground">
-                    {weapon.subClass}
-                  </td>
-                  <td className="py-3 px-4 font-mono tabular-nums text-foreground">
-                    {weapon.baseStats.baseDamage}
-                  </td>
-                  <td className="py-3 px-4 font-mono tabular-nums text-foreground">
-                    {Math.round(weapon.baseStats.baseCritChance * 100)}% / +
-                    {Math.round(weapon.baseStats.baseCritDamage * 100)}%
-                  </td>
-                  <td className="py-3 px-4 font-mono tabular-nums text-foreground">
-                    {weapon.baseStats.fireRate.toFixed(2)}/s
-                  </td>
-                  <td className="py-3 px-4">
-                    <Badge tone="neutral">{weapon.dataStatus}</Badge>
-                  </td>
-                  <td className="py-3 px-4 text-right space-x-2 whitespace-nowrap">
-                    <Link
-                      href={`/weapons/${weapon.slug}`}
-                      className="inline-block px-2.5 py-1 text-xs font-bold border border-border rounded-sm bg-surface hover:bg-surface-muted transition-colors cursor-pointer"
-                    >
-                      View Schematic
-                    </Link>
-                    <Link
-                      href={`/calculator?weapon=${weapon.slug}`}
-                      className="inline-block px-2.5 py-1 text-xs font-bold border border-primary rounded-sm bg-primary text-primary-foreground hover:opacity-90 transition-opacity cursor-pointer"
-                    >
-                      Open in Calculator
-                    </Link>
-                  </td>
-                </tr>
-              ))}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

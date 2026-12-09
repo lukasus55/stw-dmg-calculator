@@ -44,7 +44,7 @@ export function EvolutionCards({
           onMouseLeave={() => onHover?.(null)}
           onFocus={() => onHover?.("ore")}
           onBlur={() => onHover?.(null)}
-          className={`p-2.5 rounded-sm border text-left flex items-start gap-2.5 transition-all cursor-pointer active:scale-[0.99] ${
+          className={`p-2.5 border text-left flex items-start gap-2.5 transition-all cursor-pointer active:scale-[0.99] ${
             value === "ore"
               ? "bg-surface border-primary ring-1 ring-primary"
               : "bg-surface-muted border-border hover:border-muted"
@@ -72,7 +72,7 @@ export function EvolutionCards({
           onMouseLeave={() => onHover?.(null)}
           onFocus={() => !crystalLocked && onHover?.("crystal")}
           onBlur={() => onHover?.(null)}
-          className={`p-2.5 rounded-sm border text-left flex items-start gap-2.5 transition-all ${
+          className={`p-2.5 border text-left flex items-start gap-2.5 transition-all ${
             crystalLocked
               ? "opacity-45 cursor-not-allowed bg-surface-muted border-border"
               : value === "crystal"

@@ -22,7 +22,7 @@ export function ElementalMatchupBar({
   onHoverTargetElement,
 }: ElementalMatchupBarProps) {
   return (
-    <section className="p-4 border border-border rounded-sm bg-surface space-y-3">
+    <section className="p-4 border border-border bg-surface space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-header font-bold text-sm text-foreground">
           Target Husk &amp; Elemental Matchup
@@ -58,7 +58,7 @@ export function ElementalMatchupBar({
               }}
               onMouseEnter={() => onHoverTargetElement?.(row.targetElement)}
               onMouseLeave={() => onHoverTargetElement?.(null)}
-              className={`p-2.5 rounded-sm border text-left transition-all cursor-pointer active:scale-[0.98] ${
+              className={`p-2.5 border text-left transition-all cursor-pointer active:scale-[0.98] ${
                 active
                   ? "bg-surface border-primary ring-1 ring-primary"
                   : "bg-surface-muted border-border hover:border-muted"

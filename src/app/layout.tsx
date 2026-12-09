@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Nanum_Gothic } from "next/font/google";
+import { JetBrains_Mono, Noto_Sans_Mayan_Numerals } from "next/font/google";
 import "./globals.css";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 
-const nanumGothic = Nanum_Gothic({
+const notoSansMayanNumerals = Noto_Sans_Mayan_Numerals({
   subsets: ["latin"],
-  weight: ["400", "700", "800"],
-  variable: "--font-nanum-gothic",
+  weight: "400",
+  variable: "--font-noto-sans-mayan-numerals",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${nanumGothic.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${notoSansMayanNumerals.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen flex flex-col antialiased bg-background text-foreground">
         <SiteHeader />
         <main className="flex-1">{children}</main>

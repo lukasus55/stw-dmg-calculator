@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import { WeaponCatalog } from "@/components/weapons/WeaponCatalog";
 import { WEAPONS } from "@/lib/stw";
@@ -8,7 +10,18 @@ export const metadata: Metadata = {
     "Searchable Fortnite: Save the World weapon schematic database with base stats, valid perk pools, and Tier 5 crafting costs.",
 };
 
+function resolveWeaponIcons(): Record<string, string | null> {
+  const icons: Record<string, string | null> = {};
+  for (const w of WEAPONS) {
+    const filePath = path.join(process.cwd(), "public", "images", "weapons", `${w.slug}.png`);
+    icons[w.slug] = fs.existsSync(filePath) ? `/images/weapons/${w.slug}.png` : null;
+  }
+  return icons;
+}
+
 export default function WeaponsPage() {
+  const weaponIcons = resolveWeaponIcons();
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
       <div className="space-y-1">
@@ -16,12 +29,11 @@ export default function WeaponsPage() {
           Weapon Schematic Wiki
         </h1>
         <p className="text-sm text-muted">
-          Base level 1 statistics, valid perk slots, and crafting requirements
-          for Fortnite: Save the World schematics.
+          Searchable Fortnite: Save the World weapon schematic catalog.
         </p>
       </div>
 
-      <WeaponCatalog weapons={WEAPONS} />
+      <WeaponCatalog weapons={WEAPONS} weaponIcons={weaponIcons} />
     </div>
   );
 }

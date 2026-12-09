@@ -41,7 +41,7 @@ export function TelemetryHeroCard({
   const hsPct = (comp.headshotPerHit / compTotal) * 100;
 
   return (
-    <section className="p-5 border border-border rounded-sm bg-surface space-y-5">
+    <section className="p-5 border border-border bg-surface space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
         <div className="flex items-center gap-2">
           <ElementIcon element={result.weaponElement} className="w-5 h-5" />
@@ -62,7 +62,7 @@ export function TelemetryHeroCard({
 
       {/* Inline Hit #1 vs Hit #2+ Toggle (only when combo exists) */}
       {result.hasConditionalCombo ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 p-2.5 bg-surface-muted border border-border rounded-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-2.5 bg-surface-muted border border-border">
           <div className="text-xs text-foreground">
             <span className="font-bold">Hit #2+ Combo: </span>
             <span className="font-mono tabular-nums text-muted">
@@ -92,7 +92,7 @@ export function TelemetryHeroCard({
 
       {/* Primary KPI Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3 bg-surface-muted rounded-sm">
+        <div className="p-3 bg-surface-muted">
           <div className="text-[11px] font-bold text-muted">Sustained DPS</div>
           <div className="text-2xl font-extrabold font-mono tabular-nums text-foreground mt-0.5">
             {fmt(active.sustainedDps)}
@@ -100,7 +100,7 @@ export function TelemetryHeroCard({
           <DeltaBadge current={active.sustainedDps} preview={previewActive?.sustainedDps} />
         </div>
 
-        <div className="p-3 bg-surface-muted rounded-sm">
+        <div className="p-3 bg-surface-muted">
           <div className="text-[11px] font-bold text-muted">Burst DPS</div>
           <div className="text-2xl font-extrabold font-mono tabular-nums text-foreground mt-0.5">
             {fmt(active.burstDps)}
@@ -108,7 +108,7 @@ export function TelemetryHeroCard({
           <DeltaBadge current={active.burstDps} preview={previewActive?.burstDps} />
         </div>
 
-        <div className="p-3 bg-surface-muted rounded-sm">
+        <div className="p-3 bg-surface-muted">
           <div className="text-[11px] font-bold text-muted">Average Hit</div>
           <div className="text-2xl font-extrabold font-mono tabular-nums text-foreground mt-0.5">
             {fmt(active.averageHit)}
@@ -116,7 +116,7 @@ export function TelemetryHeroCard({
           <DeltaBadge current={active.averageHit} preview={previewActive?.averageHit} />
         </div>
 
-        <div className="p-3 bg-surface-muted rounded-sm">
+        <div className="p-3 bg-surface-muted">
           <div className="flex items-center gap-1 text-[11px] font-bold text-muted">
             <span>Crit Chance / DMG</span>
             <Toggletip
@@ -147,7 +147,7 @@ export function TelemetryHeroCard({
             </span>
           ) : null}
         </div>
-        <div className="h-2.5 w-full rounded-sm overflow-hidden flex bg-surface-muted border border-border">
+        <div className="h-2.5 w-full overflow-hidden flex bg-surface-muted border border-border">
           <div
             style={{ width: `${Math.max(0, basePct)}%` }}
             className="bg-muted/70"

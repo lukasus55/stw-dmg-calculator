@@ -34,7 +34,7 @@ export function WeaponConfigPanel({
 
   return (
     <div className="space-y-4">
-      <section className="p-4 border border-border rounded-sm bg-surface space-y-4">
+      <section className="p-4 border border-border bg-surface space-y-4">
         <LevelSuperchargerControl
           level={input.level}
           superchargerIconSrc={materialIcons["weapon-supercharger"] ?? null}
@@ -61,7 +61,7 @@ export function WeaponConfigPanel({
         />
       </section>
 
-      <section className="p-4 border border-border rounded-sm bg-surface space-y-3">
+      <section className="p-4 border border-border bg-surface space-y-3">
         <div className="flex items-center justify-between gap-2 border-b border-border pb-2">
           <h2 className="font-header font-bold text-sm text-foreground">
             Perks (Slots 1–6)

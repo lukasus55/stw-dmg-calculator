@@ -75,7 +75,7 @@ export default function CalculatorPage({
 
       <Suspense
         fallback={
-          <div className="p-6 border border-border rounded-sm bg-surface text-sm text-muted">
+          <div className="p-6 border border-border bg-surface text-sm text-muted">
             Loading workbench...
           </div>
         }

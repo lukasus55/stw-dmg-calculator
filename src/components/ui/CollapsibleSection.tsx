@@ -19,7 +19,7 @@ export function CollapsibleSection({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <section className="border border-border rounded-sm bg-surface overflow-hidden">
+    <section className="border border-border bg-surface overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
