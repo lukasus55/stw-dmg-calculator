@@ -49,15 +49,22 @@ function formatPerkValue(type: PerkStatType, rarity: PerkRarity): string {
 
 export function PerkPoolItem({
   type,
+  isSelected,
   isOptimal,
+  disabled = false,
+  onSelect,
 }: {
   type: PerkStatType;
+  isSelected: boolean;
   isOptimal: boolean;
+  disabled?: boolean;
+  onSelect?: () => void;
 }) {
   const tooltipContent = (
     <span className="block space-y-1">
       <span className="block text-foreground font-medium">
         {PERK_DESCRIPTIONS[type]}
+        {isOptimal ? " (Optimal)" : ""}
       </span>
       <span className="block tabular-nums">
         {RARITIES.map((rarity, idx) => (
@@ -72,15 +79,21 @@ export function PerkPoolItem({
 
   return (
     <Tooltip content={tooltipContent}>
-      <span
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={onSelect}
+        aria-pressed={isSelected}
         className={`text-sm transition-colors ${
-          isOptimal
+          disabled ? "cursor-not-allowed" : "cursor-pointer"
+        } ${
+          isSelected
             ? "text-foreground font-medium"
             : "text-muted hover:text-foreground/80"
         }`}
       >
         {PERK_LABELS[type]}
-      </span>
+      </button>
     </Tooltip>
   );
 }
@@ -88,30 +101,45 @@ export function PerkPoolItem({
 export function SixthPerkPoolItem({
   label,
   description,
+  isSelected,
   isOptimal,
+  disabled = false,
+  onSelect,
 }: {
   label: string;
   description: string;
+  isSelected: boolean;
   isOptimal: boolean;
+  disabled?: boolean;
+  onSelect?: () => void;
 }) {
   return (
     <Tooltip
       content={
         <span className="block space-y-1">
-          <span className="block font-medium text-foreground">{label}</span>
+          <span className="block font-medium text-foreground">
+            {label}
+            {isOptimal ? " (Optimal)" : ""}
+          </span>
           <span className="block text-muted leading-relaxed">{description}</span>
         </span>
       }
     >
-      <span
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={onSelect}
+        aria-pressed={isSelected}
         className={`text-sm transition-colors ${
-          isOptimal
+          disabled ? "cursor-not-allowed" : "cursor-pointer"
+        } ${
+          isSelected
             ? "text-foreground font-medium"
             : "text-muted hover:text-foreground/80"
         }`}
       >
         {label}
-      </span>
+      </button>
     </Tooltip>
   );
 }

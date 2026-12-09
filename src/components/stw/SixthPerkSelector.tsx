@@ -39,7 +39,7 @@ export function SixthPerkSelector({
     <div className={`space-y-2 pt-2 border-t border-border ${locked ? "opacity-50" : ""}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-bold text-foreground">
-          6th Perk (Core){locked ? " — Requires Legendary+" : ""}
+          6th Perk (Core){locked ? " - Requires Legendary+" : ""}
         </span>
         {isSynergyMatch ? (
           <Badge tone="uncommon" className="gap-1">

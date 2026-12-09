@@ -33,10 +33,10 @@ export function RangeSlider({
   return (
     <div className={`space-y-1.5 ${disabled ? "opacity-50" : ""}`}>
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-xs font-bold text-foreground">
+        <label htmlFor={id} className="text-xs font-normal text-muted">
           {label}
         </label>
-        <span className="text-xs font-mono tabular-nums font-bold text-foreground">
+        <span className="text-xs tabular-nums font-medium text-foreground">
           {clamped}
           {unit}
         </span>
@@ -64,7 +64,7 @@ export function RangeSlider({
               type="button"
               disabled={disabled}
               onClick={() => onChange(p)}
-              className={`px-2 py-0.5 text-[11px] font-mono tabular-nums font-bold border transition-colors ${
+              className={`px-2 py-0.5 text-[11px] tabular-nums font-normal border transition-colors ${
                 disabled ? "cursor-not-allowed" : "cursor-pointer"
               } ${
                 clamped === p

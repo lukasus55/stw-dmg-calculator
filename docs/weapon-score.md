@@ -5,7 +5,7 @@ The **Weapon Score** (`0-100`) rates Fortnite: Save the World weapon schematics 
 ## 1. Benchmark Baseline
 - **Rarity & Level:** Selected rarity (defaults to highest supported) and tier (defaults to Level 50 / PL 130), Legendary Perk-Up on unlocked slots.
 - **Evolution Path:** `Crystal` (Sunbeam/Shadowshard) if supported at Tier 4+, otherwise `Ore` (Brightcore/Obsidian).
-- **Element & Target:** `lockedElement` if fixed, otherwise `Energy` (`75%` effectiveness) against an elemental husk.
+- **Element & Target:** `lockedElement` if fixed, otherwise evaluated against the default target mix (`80%` Physical + `20%` Elemental split evenly across Fire/Water/Nature) with `95%` Regular Husks and `5%` Mist Monsters.
 - **Headshot Rate:** `25%` for ranged weapons with a `headshotMultiplier`; `0%` for melee weapons and launchers.
 - **F.O.R.T. Stats:** `3,000` Offense, `3,000` Tech, `100` Hero Ability Damage.
 

@@ -1,3 +1,4 @@
+import { ELEMENTAL_MATRIX } from "./constants.ts";
 import { calculateWeaponDamage, getLevelMultiplier, resolveWeaponElement } from "./formulas.ts";
 import type {
   CalculationInput,
@@ -17,6 +18,14 @@ export const SCORE_WEIGHTS = {
   aoeBlendCrowd: 0.35,
 } as const;
 
+export type ElementMixMode =
+  | "default_mix"
+  | "physical"
+  | "fire"
+  | "water"
+  | "nature"
+  | "elemental_even";
+
 export const SCORE_BENCHMARK = {
   level: 50,
   offense: 3000,
@@ -24,6 +33,7 @@ export const SCORE_BENCHMARK = {
   heroAbilityDamage: 100,
   engagementWindowSeconds: 3.0,
   rangedHeadshotRate: 0.25,
+  defaultMistMonsterShare: 0.05,
   standingStillUptime: 0.55,
   standingStillMaxBonus: 0.55,
   chainLightningTargets: 3.5,
@@ -63,6 +73,33 @@ export interface BenchmarkOptions {
   rarity?: Rarity;
   level?: number;
   evolution?: EvolutionPath;
+  offense?: number;
+  tech?: number;
+  heroAbilityDamage?: number;
+  headshotRate?: number;
+  elementMix?: ElementMixMode;
+  mistMonsterShare?: number;
+}
+
+export interface CatalogBenchmarks {
+  maxSingle: number;
+  maxAoe: number;
+  maxHandling: number;
+}
+
+function getWeightedElementMultiplier(
+  weaponElement: ElementType,
+  mix: ElementMixMode = "default_mix"
+): number {
+  const row = ELEMENTAL_MATRIX[weaponElement];
+  if (mix === "physical") return row.physical;
+  if (mix === "fire") return row.fire;
+  if (mix === "water") return row.water;
+  if (mix === "nature") return row.nature;
+  const evenElem = (row.fire + row.water + row.nature) / 3;
+  if (mix === "elemental_even") return evenElem;
+  // Default Mix: 80% Physical + 20% Elemental split evenly across Fire/Water/Nature.
+  return 0.8 * row.physical + 0.2 * evenElem;
 }
 
 function getBenchmarkInput(
@@ -81,7 +118,7 @@ function getBenchmarkInput(
       : "ore";
   const headshotRate =
     weapon.category === "ranged" && weapon.baseStats.headshotMultiplier !== null
-      ? SCORE_BENCHMARK.rangedHeadshotRate
+      ? (options?.headshotRate ?? SCORE_BENCHMARK.rangedHeadshotRate)
       : 0;
 
   return {
@@ -90,12 +127,13 @@ function getBenchmarkInput(
     evolution: benchmarkEvolution,
     perks,
     sixthPerk,
-    targetElement: "fire",
+    // Evaluate at 1.0x (physical target) and apply weighted element mix in evaluatePerkLoadoutScore.
+    targetElement: "physical",
     targetIsMistMonster: false,
     headshotRate,
-    offense: SCORE_BENCHMARK.offense,
-    tech: SCORE_BENCHMARK.tech,
-    heroAbilityDamage: SCORE_BENCHMARK.heroAbilityDamage,
+    offense: options?.offense ?? SCORE_BENCHMARK.offense,
+    tech: options?.tech ?? SCORE_BENCHMARK.tech,
+    heroAbilityDamage: options?.heroAbilityDamage ?? SCORE_BENCHMARK.heroAbilityDamage,
     includeFortStats: true,
   };
 }
@@ -177,51 +215,78 @@ export function evaluatePerkLoadoutScore(
   const input = getBenchmarkInput(weapon, perks, sixthPerk, options);
   const effectiveSixth: SixthPerkType =
     input.rarity === "legendary" || input.rarity === "mythic" ? sixthPerk : "none";
-  const res = calculateWeaponDamage(weapon, { ...input, sixthPerk: effectiveSixth });
+  const mistShare = Math.max(
+    0,
+    Math.min(1, options?.mistMonsterShare ?? SCORE_BENCHMARK.defaultMistMonsterShare)
+  );
+  const hasMistPerk = perks.some((p) => p.type === "conditional_mist_monsters");
 
-  const shotsInWindow = Math.max(1, res.effectiveFireRate * SCORE_BENCHMARK.engagementWindowSeconds);
+  const resRegular = calculateWeaponDamage(weapon, {
+    ...input,
+    sixthPerk: effectiveSixth,
+    targetIsMistMonster: false,
+  });
+  const resMist =
+    mistShare > 0 && hasMistPerk
+      ? calculateWeaponDamage(weapon, {
+          ...input,
+          sixthPerk: effectiveSixth,
+          targetIsMistMonster: true,
+        })
+      : resRegular;
+
+  const shotsInWindow = Math.max(
+    1,
+    resRegular.effectiveFireRate * SCORE_BENCHMARK.engagementWindowSeconds
+  );
   const hit1Weight = 1 / shotsInWindow;
   const hit2PlusWeight = 1 - hit1Weight;
 
-  let blendedSingleDps =
-    res.firstHit.sustainedDps * hit1Weight + res.subsequentHits.sustainedDps * hit2PlusWeight;
+  const regularDps =
+    resRegular.firstHit.sustainedDps * hit1Weight +
+    resRegular.subsequentHits.sustainedDps * hit2PlusWeight;
+  const mistDps =
+    resMist.firstHit.sustainedDps * hit1Weight +
+    resMist.subsequentHits.sustainedDps * hit2PlusWeight;
+
+  const elementMult = getWeightedElementMultiplier(
+    resRegular.weaponElement,
+    options?.elementMix
+  );
+  let blendedSingleDps = (regularDps * (1 - mistShare) + mistDps * mistShare) * elementMult;
 
   if (effectiveSixth === "standing_still_damage") {
     const uptimeBonus = SCORE_BENCHMARK.standingStillMaxBonus * SCORE_BENCHMARK.standingStillUptime;
     blendedSingleDps *= 1 + uptimeBonus;
   } else if (effectiveSixth === "standing_still_mist") {
-    // Applies to Mist Monsters (~30% of high-value targets) at 55% standing uptime.
-    blendedSingleDps *= 1 + 0.85 * SCORE_BENCHMARK.standingStillUptime * 0.3;
+    blendedSingleDps *= 1 + 0.85 * SCORE_BENCHMARK.standingStillUptime * mistShare;
   } else if (effectiveSixth === "stack_damage") {
-    // Ramps up over the 3s engagement window (avg ~18% additive damage).
     blendedSingleDps *= 1.18;
   } else if (effectiveSixth === "stack_crit_rating") {
-    // +1.8 CR/shot (ranged) or +6 CR/hit (melee), modeled as ~+15% effective crit DPS uplift.
     blendedSingleDps *= 1.15;
   } else if (effectiveSixth === "headshot_streak_damage") {
-    // +30% damage after 5 consecutive headshots; weighted by ranged headshot rate.
     blendedSingleDps *= 1 + 0.3 * Math.min(1, input.headshotRate * 2);
   } else if (effectiveSixth === "reload_damage") {
-    // Active Reload: +1.7% dmg & +1% reload per hit up to 25 stacks (~+16% avg sustained uplift).
     blendedSingleDps *= 1.16;
   } else if (effectiveSixth === "impact_break_damage") {
     blendedSingleDps *= 1.04;
   }
 
-  const effectiveDps = blendedSingleDps + (res.affliction.active ? res.affliction.dpsContribution : 0);
+  const effectiveDps =
+    blendedSingleDps + (resRegular.affliction.active ? resRegular.affliction.dpsContribution : 0);
   const aoeDps = computeAoeDps(
     weapon,
     effectiveSixth,
     blendedSingleDps,
-    res.totalCritChance,
+    resRegular.totalCritChance,
     input.headshotRate
   );
   const handlingRaw = computeHandlingRaw(
     weapon,
     effectiveSixth,
-    res.effectiveFireRate,
-    res.effectiveMagazineSize,
-    res.effectiveReloadTime
+    resRegular.effectiveFireRate,
+    resRegular.effectiveMagazineSize,
+    resRegular.effectiveReloadTime
   );
 
   // Proxy raw score used to rank perk combinations before catalog-wide normalization.
@@ -322,13 +387,77 @@ export function findOptimalWeaponLoadout(
 }
 
 /**
+ * Computes the PL 130 catalog-wide normalization ceilings once.
+ */
+export function computeCatalogBenchmarks(
+  weapons: WeaponSchematic[],
+  options?: Pick<
+    BenchmarkOptions,
+    "offense" | "tech" | "heroAbilityDamage" | "headshotRate" | "elementMix" | "mistMonsterShare"
+  >
+): CatalogBenchmarks {
+  let maxSingle = 1;
+  let maxAoe = 1;
+  let maxHandling = 1;
+
+  for (const weapon of weapons) {
+    const best = findOptimalWeaponLoadout(weapon, options);
+    if (best.effectiveDps > maxSingle) maxSingle = best.effectiveDps;
+    if (best.aoeDps > maxAoe) maxAoe = best.aoeDps;
+    if (best.handlingRaw > maxHandling) maxHandling = best.handlingRaw;
+  }
+
+  return { maxSingle, maxAoe, maxHandling };
+}
+
+/**
+ * Normalizes a single raw loadout evaluation against precomputed catalog benchmarks.
+ */
+export function normalizeLoadoutScore(
+  raw: RawLoadoutMetrics,
+  benchmarks: CatalogBenchmarks
+): WeaponScoreResult {
+  const rawSingle = Math.sqrt(Math.max(0, raw.effectiveDps) / benchmarks.maxSingle) * 100;
+  const rawAoe = raw.aoeDps > 0 ? Math.sqrt(raw.aoeDps / benchmarks.maxAoe) * 100 : 0;
+  const rawHandling = (raw.handlingRaw / benchmarks.maxHandling) * 100;
+
+  const singleTargetScore = Math.round(rawSingle * 100) / 100;
+  const aoeScore = Math.round(rawAoe * 100) / 100;
+  const handlingScore = Math.round(rawHandling * 100) / 100;
+
+  const combatScore = Math.max(
+    rawSingle,
+    rawSingle * SCORE_WEIGHTS.aoeBlendSingle + rawAoe * SCORE_WEIGHTS.aoeBlendCrowd
+  );
+  const rawOverall = combatScore * SCORE_WEIGHTS.combat + rawHandling * SCORE_WEIGHTS.handling;
+
+  const overallScore = Math.max(0, Math.min(100, Math.round(rawOverall * 100) / 100));
+
+  return {
+    overallScore,
+    singleTargetScore,
+    aoeScore,
+    handlingScore,
+    effectiveDps: raw.effectiveDps,
+    aoeDps: raw.aoeDps,
+    bestPerks: raw.perks,
+    bestSixthPerk: raw.sixthPerk,
+    benchmarkRarity: raw.benchmarkRarity,
+    benchmarkEvolution: raw.benchmarkEvolution,
+    benchmarkElement: raw.benchmarkElement,
+  };
+}
+
+/**
  * Computes normalized 0-100 Weapon Scores across a catalog of schematics.
- * Optionally evaluates one target weapon at a custom tier/evolution while keeping
- * the catalog's PL 130 top benchmarks as the 100-point normalization reference.
  */
 export function scoreWeaponCatalog(
   weapons: WeaponSchematic[],
-  overrideTarget?: { slug: string; options: BenchmarkOptions }
+  overrideTarget?: { slug: string; options: BenchmarkOptions },
+  globalOptions?: Pick<
+    BenchmarkOptions,
+    "offense" | "tech" | "heroAbilityDamage" | "headshotRate" | "elementMix" | "mistMonsterShare"
+  >
 ): Record<string, WeaponScoreResult> {
   const rawBySlug: Record<string, RawLoadoutMetrics> = {};
   let maxSingle = 1;
@@ -336,55 +465,25 @@ export function scoreWeaponCatalog(
   let maxHandling = 1;
 
   for (const weapon of weapons) {
-    const baseBest = findOptimalWeaponLoadout(weapon);
+    const baseBest = findOptimalWeaponLoadout(weapon, globalOptions);
     if (baseBest.effectiveDps > maxSingle) maxSingle = baseBest.effectiveDps;
     if (baseBest.aoeDps > maxAoe) maxAoe = baseBest.aoeDps;
     if (baseBest.handlingRaw > maxHandling) maxHandling = baseBest.handlingRaw;
 
     if (overrideTarget && overrideTarget.slug === weapon.slug) {
-      rawBySlug[weapon.slug] = findOptimalWeaponLoadout(weapon, overrideTarget.options);
+      rawBySlug[weapon.slug] = findOptimalWeaponLoadout(weapon, {
+        ...globalOptions,
+        ...overrideTarget.options,
+      });
     } else {
       rawBySlug[weapon.slug] = baseBest;
     }
   }
 
+  const benchmarks: CatalogBenchmarks = { maxSingle, maxAoe, maxHandling };
   const scored: Record<string, WeaponScoreResult> = {};
   for (const weapon of weapons) {
-    const raw = rawBySlug[weapon.slug];
-    // Square-root compression prevents extreme launcher burst from crushing AR/SMG/Bow scores.
-    const rawSingle = Math.sqrt(Math.max(0, raw.effectiveDps) / maxSingle) * 100;
-    const rawAoe = raw.aoeDps > 0 ? Math.sqrt(raw.aoeDps / maxAoe) * 100 : 0;
-    const rawHandling = (raw.handlingRaw / maxHandling) * 100;
-
-    const singleTargetScore = Math.round(rawSingle * 100) / 100;
-    const aoeScore = Math.round(rawAoe * 100) / 100;
-    const handlingScore = Math.round(rawHandling * 100) / 100;
-
-    const combatScore = Math.max(
-      rawSingle,
-      rawSingle * SCORE_WEIGHTS.aoeBlendSingle + rawAoe * SCORE_WEIGHTS.aoeBlendCrowd
-    );
-    const rawOverall =
-      combatScore * SCORE_WEIGHTS.combat + rawHandling * SCORE_WEIGHTS.handling;
-
-    const overallScore = Math.max(
-      0,
-      Math.min(100, Math.round(rawOverall * 100) / 100)
-    );
-
-    scored[weapon.slug] = {
-      overallScore,
-      singleTargetScore,
-      aoeScore,
-      handlingScore,
-      effectiveDps: raw.effectiveDps,
-      aoeDps: raw.aoeDps,
-      bestPerks: raw.perks,
-      bestSixthPerk: raw.sixthPerk,
-      benchmarkRarity: raw.benchmarkRarity,
-      benchmarkEvolution: raw.benchmarkEvolution,
-      benchmarkElement: raw.benchmarkElement,
-    };
+    scored[weapon.slug] = normalizeLoadoutScore(rawBySlug[weapon.slug], benchmarks);
   }
 
   return scored;

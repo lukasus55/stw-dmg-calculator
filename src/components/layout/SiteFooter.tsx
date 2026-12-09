@@ -6,7 +6,7 @@ export function SiteFooter() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-muted">
         <div className="space-y-1 max-w-2xl">
           <p className="font-bold text-foreground">
-            STW DMG Calculator — Unofficial Fan Tool
+            STW DMG Calculator - Unofficial Fan Tool
           </p>
           <p>
             Portions of the materials used are trademarks and/or copyrighted works

@@ -21,8 +21,9 @@
 
 ## 3. Typography & Fonts
 - Font families are mapped through CSS variables in `src/app/globals.css` and `src/app/layout.tsx` so typefaces can be swapped in one place:
-  - `--font-sans` / `--font-header`: `Nanum Gothic` (loaded via `next/font/google`)
-  - `--font-mono`: `JetBrains Mono` (used with `tabular-nums` for all damage numbers, DPS outputs, percentages, and stat tables)
+  - `--font-sans` / `--font-header`: `Noto Sans Mayan Numerals` (loaded via `next/font/google`)
+  - Use the standard body font with `tabular-nums` for all damage numbers, DPS outputs, percentages, and stat tables. **Never use `font-mono`** on static numbers or inputs; reserve `font-mono` strictly for live animated counters where horizontal digit jitter would occur.
+- **No Em Dashes (`—`):** Never use em dashes (`—`) anywhere in UI copy, tooltips, or documentation, even where grammatically valid. Always use a standard hyphen (`-`) or colon (`:`).
 
 ## 4. Media, Artwork & Iconography
 - **Icon-First Comprehension:** Minimize text walls. Use recognizable weapon illustrations, evolution material icons (Brightcore/Sunbeam), element icons, and perk stat icons so players scan configurations visually.

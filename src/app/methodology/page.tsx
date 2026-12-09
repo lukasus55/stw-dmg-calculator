@@ -33,10 +33,12 @@ export default function MethodologyPage() {
             100% Hero Ability Damage.
           </p>
           <p className="text-sm text-muted leading-relaxed">
-            Weapons with a locked element use that element. All other weapons are tested
-            with Energy (75% damage against elemental husks). Ranged weapons with a
-            headshot multiplier assume a 25% headshot rate; melee weapons and launchers
-            use 0%.
+            Weapons with a locked element use that element. All other weapons are scored
+            against the default target mix: 80% Physical husks and 20% Elemental husks
+            (split evenly across Fire, Water, and Nature), with 95% Regular Husks and
+            5% Mist Monsters or Bosses. Ranged weapons with a headshot multiplier assume
+            a 25% headshot rate; melee weapons and launchers use 0%. All of these can
+            be customized in F.O.R.T. &amp; Combat Settings.
           </p>
         </section>
 

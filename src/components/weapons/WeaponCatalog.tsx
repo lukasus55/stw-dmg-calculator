@@ -1,14 +1,21 @@
 "use client";
 
-import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useCombatSettings } from "@/components/settings/SettingsContext";
 import { Button } from "@/components/ui/Button";
 import { GameAssetImage } from "@/components/ui/GameAssetImage";
 import { Input } from "@/components/ui/Input";
 import { RichPopoverSelect } from "@/components/ui/RichPopoverSelect";
 import { ToggleGroup } from "@/components/ui/ToggleGroup";
-import type { WeaponCategory, WeaponSchematic, WeaponScoreResult, WeaponSubClass } from "@/lib/stw";
+import {
+  scoreWeaponCatalog,
+  type WeaponCategory,
+  type WeaponSchematic,
+  type WeaponScoreResult,
+  type WeaponSubClass,
+} from "@/lib/stw";
 
 const PAGE_SIZE = 20;
 
@@ -43,11 +50,24 @@ interface WeaponCatalogProps {
 }
 
 export function WeaponCatalog({ weapons, weaponIcons, scores }: WeaponCatalogProps) {
+  const { settings, isDefault } = useCombatSettings();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"all" | WeaponCategory>("all");
   const [subClass, setSubClass] = useState<"all" | WeaponSubClass>("all");
   const [sort, setSort] = useState<SortState | null>(null);
   const [page, setPage] = useState(1);
+
+  const activeScores = useMemo(() => {
+    if (isDefault) return scores;
+    return scoreWeaponCatalog(weapons, undefined, {
+      offense: settings.offense,
+      tech: settings.tech,
+      heroAbilityDamage: settings.heroAbilityDamage,
+      headshotRate: settings.headshotRate,
+      elementMix: settings.elementMix,
+      mistMonsterShare: settings.mistMonsterShare,
+    });
+  }, [isDefault, scores, weapons, settings]);
 
   const availableSubClasses = useMemo(() => {
     const seen = new Set<WeaponSubClass>();
@@ -84,13 +104,13 @@ export function WeaponCatalog({ weapons, weaponIcons, scores }: WeaponCatalogPro
       } else if (sort.field === "subClass") {
         cmp = a.subClass.localeCompare(b.subClass);
       } else {
-        const sa = scores[a.slug]?.overallScore ?? -1;
-        const sb = scores[b.slug]?.overallScore ?? -1;
+        const sa = activeScores[a.slug]?.overallScore ?? -1;
+        const sb = activeScores[b.slug]?.overallScore ?? -1;
         cmp = sa - sb;
       }
       return sort.direction === "asc" ? cmp : -cmp;
     });
-  }, [weapons, query, category, activeSubClass, sort, scores]);
+  }, [weapons, query, category, activeSubClass, sort, activeScores]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -198,10 +218,10 @@ export function WeaponCatalog({ weapons, weaponIcons, scores }: WeaponCatalogPro
       ) : (
         <div className="space-y-4">
           <div className="overflow-x-auto border border-border bg-surface">
-            <table className="w-full table-fixed min-w-[680px] text-left border-collapse text-sm">
+            <table className="w-full table-fixed min-w-[540px] text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-border bg-surface-muted text-xs uppercase tracking-wider text-muted">
-                  <th className="w-[40%] py-2.5 px-4 font-normal" aria-sort={getAriaSort("name")}>
+                  <th className="w-[54%] py-2.5 px-4 font-normal" aria-sort={getAriaSort("name")}>
                     <button
                       type="button"
                       onClick={() => handleSortClick("name")}
@@ -213,7 +233,7 @@ export function WeaponCatalog({ weapons, weaponIcons, scores }: WeaponCatalogPro
                       {renderSortIcon("name")}
                     </button>
                   </th>
-                  <th className="w-[15%] py-2.5 px-4 font-normal" aria-sort={getAriaSort("subClass")}>
+                  <th className="w-[24%] py-2.5 px-4 font-normal" aria-sort={getAriaSort("subClass")}>
                     <button
                       type="button"
                       onClick={() => handleSortClick("subClass")}
@@ -225,7 +245,7 @@ export function WeaponCatalog({ weapons, weaponIcons, scores }: WeaponCatalogPro
                       {renderSortIcon("subClass")}
                     </button>
                   </th>
-                  <th className="w-[15%] py-2.5 px-4 font-normal" aria-sort={getAriaSort("score")}>
+                  <th className="w-[22%] py-2.5 px-4 font-normal text-right" aria-sort={getAriaSort("score")}>
                     <button
                       type="button"
                       onClick={() => handleSortClick("score")}
@@ -237,14 +257,13 @@ export function WeaponCatalog({ weapons, weaponIcons, scores }: WeaponCatalogPro
                       {renderSortIcon("score")}
                     </button>
                   </th>
-                  <th className="w-[30%] py-2.5 px-4 font-normal text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {paginated.map((weapon) => {
                   const iconSrc = weaponIcons[weapon.slug];
                   const highestRarity = weapon.rarities[weapon.rarities.length - 1];
-                  const score = scores[weapon.slug];
+                  const score = activeScores[weapon.slug];
 
                   return (
                     <tr
@@ -275,30 +294,8 @@ export function WeaponCatalog({ weapons, weaponIcons, scores }: WeaponCatalogPro
                       <td className="py-3 px-4 capitalize text-foreground">
                         {SUBCLASS_LABELS[weapon.subClass]}
                       </td>
-                      <td className="py-3 px-4 tabular-nums text-foreground">
-                        {score ? score.overallScore.toFixed(2) : "—"}
-                      </td>
-                      <td className="py-3 px-4 text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-2">
-                          <Button
-                            href={`/weapons/${weapon.slug}`}
-                            variant="secondary"
-                            size="sm"
-                            icon={<FileText className="w-3.5 h-3.5 text-muted" aria-hidden="true" />}
-                            iconSide="left"
-                          >
-                            View Schematic
-                          </Button>
-                          <Button
-                            href={`/calculator?weapon=${weapon.slug}`}
-                            variant="primary"
-                            size="sm"
-                            icon={<ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />}
-                            iconSide="right"
-                          >
-                            Open in Calculator
-                          </Button>
-                        </div>
+                      <td className="py-3 px-4 tabular-nums text-foreground text-right">
+                        {score ? score.overallScore.toFixed(2) : "-"}
                       </td>
                     </tr>
                   );

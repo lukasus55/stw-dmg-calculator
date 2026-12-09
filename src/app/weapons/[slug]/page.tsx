@@ -4,12 +4,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WeaponDetailWorkbench } from "@/components/weapons/WeaponDetailWorkbench";
 import {
+  computeCatalogBenchmarks,
+  findOptimalWeaponLoadout,
   getWeaponBySlug,
-  scoreWeaponCatalog,
+  normalizeLoadoutScore,
   WEAPONS,
   type AmmoType,
   type EvolutionPath,
-  type WeaponScoreResult,
 } from "@/lib/stw";
 
 export function generateStaticParams() {
@@ -25,7 +26,7 @@ export async function generateMetadata({
     return { title: "Weapon Not Found" };
   }
   return {
-    title: `${weapon.name} — Schematic Stats & Score`,
+    title: `${weapon.name} - Schematic Stats & Score`,
     description: weapon.description,
   };
 }
@@ -81,40 +82,23 @@ export default async function WeaponDetailPage({
     iconSrc: getCraftingMaterialIcon(mat.name),
   }));
 
-  const variantScores: Record<string, WeaponScoreResult> = {};
-  const tierLevels: [string, number][] = [
-    ["1", 10],
-    ["2", 20],
-    ["3", 30],
-    ["4", 40],
-    ["5", 50],
-  ];
+  // Single-pass catalog benchmarks for instant rendering and live client recalculation.
+  const benchmarks = computeCatalogBenchmarks(WEAPONS);
+  const defaultEvo: EvolutionPath = weapon.supportsCrystalEvolution ? "crystal" : "ore";
+  const oreScore = normalizeLoadoutScore(
+    findOptimalWeaponLoadout(weapon, { rarity: highestRarity, level: 50, evolution: "ore" }),
+    benchmarks
+  );
+  const crystalScore = weapon.supportsCrystalEvolution
+    ? normalizeLoadoutScore(
+        findOptimalWeaponLoadout(weapon, { rarity: highestRarity, level: 50, evolution: "crystal" }),
+        benchmarks
+      )
+    : null;
 
-  let defaultVariantKey = `${highestRarity}-5-ore`;
-  let bestOverall = -1;
-
-  for (const rarity of weapon.rarities) {
-    for (const [tierKey, lvl] of tierLevels) {
-      const evolutions: EvolutionPath[] =
-        weapon.supportsCrystalEvolution && (tierKey === "4" || tierKey === "5")
-          ? ["ore", "crystal"]
-          : ["ore"];
-
-      for (const evo of evolutions) {
-        const key = `${rarity}-${tierKey}-${evo}`;
-        const result = scoreWeaponCatalog(WEAPONS, {
-          slug: weapon.slug,
-          options: { rarity, level: lvl, evolution: evo },
-        })[weapon.slug];
-
-        variantScores[key] = result;
-        if (result.overallScore > bestOverall) {
-          bestOverall = result.overallScore;
-          defaultVariantKey = key;
-        }
-      }
-    }
-  }
+  const initialEvolution: EvolutionPath =
+    crystalScore && crystalScore.overallScore >= oreScore.overallScore ? defaultEvo : "ore";
+  const initialOptimal = initialEvolution === "crystal" && crystalScore ? crystalScore : oreScore;
 
   return (
     <WeaponDetailWorkbench
@@ -123,8 +107,11 @@ export default async function WeaponDetailPage({
       categoryIconSrc={categoryIconSrc}
       ammoIconSrc={ammoIconSrc}
       craftingMaterials={craftingMaterials}
-      variantScores={variantScores}
-      defaultVariantKey={defaultVariantKey}
+      benchmarks={benchmarks}
+      initialRarity={highestRarity}
+      initialEvolution={initialEvolution}
+      initialOptimalPerks={initialOptimal.bestPerks}
+      initialOptimalSixthPerk={initialOptimal.bestSixthPerk}
     />
   );
 }

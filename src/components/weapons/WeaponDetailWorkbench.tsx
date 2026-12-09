@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowUpRight, Star } from "lucide-react";
+import { RotateCcw, Star } from "lucide-react";
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import { useCombatSettings } from "@/components/settings/SettingsContext";
 import { ElementIcon } from "@/components/stw/ElementIcon";
 import { Button } from "@/components/ui/Button";
 import { GameAssetImage } from "@/components/ui/GameAssetImage";
@@ -10,16 +11,22 @@ import { ToggleGroup } from "@/components/ui/ToggleGroup";
 import { PerkPoolItem, SixthPerkPoolItem } from "@/components/weapons/PerkPoolItem";
 import { TermTooltip } from "@/components/weapons/TermTooltip";
 import {
-  CRYSTAL_EVOLUTION_MODS,
+  calculateWeaponDamage,
+  computeCatalogBenchmarks,
+  evaluatePerkLoadoutScore,
+  findOptimalWeaponLoadout,
   getEffectivePowerLevel,
   getLevelMultiplier,
-  RARITY_STAT_MULTIPLIERS,
-  SCORE_BENCHMARK,
+  normalizeLoadoutScore,
   UNLOCKED_PERK_SLOTS_BY_RARITY,
+  WEAPONS,
+  type CatalogBenchmarks,
   type EvolutionPath,
+  type PerkStatType,
   type Rarity,
+  type SelectedPerk,
+  type SixthPerkType,
   type WeaponSchematic,
-  type WeaponScoreResult,
 } from "@/lib/stw";
 
 export type TierNumber = "1" | "2" | "3" | "4" | "5";
@@ -65,8 +72,11 @@ interface WeaponDetailWorkbenchProps {
   categoryIconSrc: string;
   ammoIconSrc: string | null;
   craftingMaterials: CraftingMaterialView[];
-  variantScores: Record<string, WeaponScoreResult>;
-  defaultVariantKey: string;
+  benchmarks: CatalogBenchmarks;
+  initialRarity: Rarity;
+  initialEvolution: EvolutionPath;
+  initialOptimalPerks: SelectedPerk[];
+  initialOptimalSixthPerk: SixthPerkType;
 }
 
 export function WeaponDetailWorkbench({
@@ -75,60 +85,130 @@ export function WeaponDetailWorkbench({
   categoryIconSrc,
   ammoIconSrc,
   craftingMaterials,
-  variantScores,
-  defaultVariantKey,
+  benchmarks,
+  initialRarity,
+  initialEvolution,
+  initialOptimalPerks,
+  initialOptimalSixthPerk,
 }: WeaponDetailWorkbenchProps) {
-  const [defaultRarity, defaultTier, defaultEvo] = defaultVariantKey.split("-") as [
-    Rarity,
-    TierNumber,
-    EvolutionPath,
-  ];
-  const [rarity, setRarity] = useState<Rarity>(defaultRarity);
-  const [tier, setTier] = useState<TierNumber>(defaultTier);
-  const [evolution, setEvolution] = useState<EvolutionPath>(defaultEvo);
+  const { settings, isDefault } = useCombatSettings();
+  const [rarity, setRarity] = useState<Rarity>(initialRarity);
+  const [tier, setTier] = useState<TierNumber>("5");
+  const [evolution, setEvolution] = useState<EvolutionPath>(initialEvolution);
+  const [customPerks, setCustomPerks] = useState<SelectedPerk[] | null>(null);
+  const [customSixthPerk, setCustomSixthPerk] = useState<SixthPerkType | null>(null);
 
   const canChooseCrystal =
     weapon.supportsCrystalEvolution && (tier === "4" || tier === "5");
   const effectiveEvolution: EvolutionPath = canChooseCrystal ? evolution : "ore";
-  const activeKey = `${rarity}-${tier}-${effectiveEvolution}`;
-  const score = variantScores[activeKey] ?? variantScores[defaultVariantKey];
+  const level = TIER_LEVEL[tier];
+
+  // Recompute optimal roll for current rarity/tier/evolution/settings when needed.
+  const optimalRaw = useMemo(() => {
+    if (
+      rarity === initialRarity &&
+      tier === "5" &&
+      effectiveEvolution === initialEvolution &&
+      isDefault
+    ) {
+      return {
+        perks: initialOptimalPerks,
+        sixthPerk: initialOptimalSixthPerk,
+      };
+    }
+    return findOptimalWeaponLoadout(weapon, {
+      rarity,
+      level,
+      evolution: effectiveEvolution,
+      offense: settings.offense,
+      tech: settings.tech,
+      heroAbilityDamage: settings.heroAbilityDamage,
+      headshotRate: settings.headshotRate,
+      elementMix: settings.elementMix,
+      mistMonsterShare: settings.mistMonsterShare,
+    });
+  }, [
+    weapon,
+    rarity,
+    tier,
+    level,
+    effectiveEvolution,
+    settings,
+    isDefault,
+    initialRarity,
+    initialEvolution,
+    initialOptimalPerks,
+    initialOptimalSixthPerk,
+  ]);
+
+  const activePerks = customPerks ?? optimalRaw.perks;
+  const activeSixthPerk = customSixthPerk ?? optimalRaw.sixthPerk;
+  const isCustomRoll = customPerks !== null || customSixthPerk !== null;
+
+  const activeBenchmarks = useMemo(() => {
+    if (isDefault) return benchmarks;
+    return computeCatalogBenchmarks(WEAPONS, {
+      offense: settings.offense,
+      tech: settings.tech,
+      heroAbilityDamage: settings.heroAbilityDamage,
+      headshotRate: settings.headshotRate,
+      elementMix: settings.elementMix,
+      mistMonsterShare: settings.mistMonsterShare,
+    });
+  }, [isDefault, benchmarks, settings]);
+
+  const score = useMemo(() => {
+    const raw = evaluatePerkLoadoutScore(weapon, activePerks, activeSixthPerk, {
+      rarity,
+      level,
+      evolution: effectiveEvolution,
+      offense: settings.offense,
+      tech: settings.tech,
+      heroAbilityDamage: settings.heroAbilityDamage,
+      headshotRate: settings.headshotRate,
+      elementMix: settings.elementMix,
+      mistMonsterShare: settings.mistMonsterShare,
+    });
+    return normalizeLoadoutScore(raw, activeBenchmarks);
+  }, [weapon, activePerks, activeSixthPerk, rarity, level, effectiveEvolution, settings, activeBenchmarks]);
+
+  const calcResult = useMemo(() => {
+    return calculateWeaponDamage(weapon, {
+      rarity,
+      level,
+      evolution: effectiveEvolution,
+      perks: activePerks,
+      sixthPerk: activeSixthPerk,
+      offense: settings.offense,
+      tech: settings.tech,
+      heroAbilityDamage: settings.heroAbilityDamage,
+      headshotRate: settings.headshotRate,
+      targetElement: settings.elementMix === "fire" || settings.elementMix === "water" || settings.elementMix === "nature" ? settings.elementMix : "physical",
+      targetIsMistMonster: settings.mistMonsterShare >= 0.5,
+      includeFortStats: true,
+    });
+  }, [weapon, rarity, level, effectiveEvolution, activePerks, activeSixthPerk, settings]);
 
   const variant = weapon.rarityVariants?.[rarity];
   const displayName = variant?.name ?? weapon.name;
   const displayIconSrc = variant?.iconPath ?? weaponIconSrc;
-
-  const level = TIER_LEVEL[tier];
   const powerLevel = getEffectivePowerLevel(rarity, level);
-  const levelMult = getLevelMultiplier(level);
-  const isCrystal = effectiveEvolution === "crystal";
   const unlockedSlotsByRarity = UNLOCKED_PERK_SLOTS_BY_RARITY[rarity];
 
   const scaledStats = useMemo(() => {
-    const baseDmg =
-      variant?.baseDamage ?? weapon.baseStats.baseDamage * RARITY_STAT_MULTIPLIERS[rarity];
-    const baseImp =
-      variant?.baseImpact ?? weapon.baseStats.baseImpact * RARITY_STAT_MULTIPLIERS[rarity];
-
-    const offenseMult = 1 + SCORE_BENCHMARK.offense / 100;
-    const dmgMult = levelMult * (isCrystal ? CRYSTAL_EVOLUTION_MODS.damageMultiplier : 1) * offenseMult;
-    const frMult = isCrystal ? CRYSTAL_EVOLUTION_MODS.fireRateMultiplier : 1;
-    const durMult = isCrystal ? CRYSTAL_EVOLUTION_MODS.durabilityMultiplier : 1;
-
-    const damage = Math.round(baseDmg * dmgMult);
-    const fireRate = weapon.baseStats.fireRate * frMult;
-    const durability = Math.round(weapon.baseStats.baseDurability * durMult);
-    const impact = Math.round(baseImp * levelMult);
+    const baseImp = variant?.baseImpact ?? weapon.baseStats.baseImpact;
+    const impact = Math.round(baseImp * getLevelMultiplier(level));
     const shotsBeforeBreak = weapon.baseStats.durabilityPerUse
-      ? Math.round(durability / weapon.baseStats.durabilityPerUse)
+      ? Math.round(calcResult.effectiveDurability / weapon.baseStats.durabilityPerUse)
       : null;
 
     return [
-      { label: "Damage", value: damage.toLocaleString("en-US") },
+      { label: "Damage", value: Math.round(calcResult.firstHit.bodyShot).toLocaleString("en-US") },
       {
         label: "Crit Chance / Damage",
-        value: `${Math.round(weapon.baseStats.baseCritChance * 100)}% / +${Math.round(weapon.baseStats.baseCritDamage * 100)}%`,
+        value: `${Math.round(calcResult.totalCritChance * 100)}% / +${Math.round(calcResult.totalCritDamage * 100)}%`,
       },
-      { label: "Fire / Attack Rate", value: `${fireRate.toFixed(2)}/s` },
+      { label: "Fire / Attack Rate", value: `${calcResult.effectiveFireRate.toFixed(2)}/s` },
       {
         label: "Headshot Multiplier",
         value: weapon.baseStats.headshotMultiplier
@@ -137,19 +217,36 @@ export function WeaponDetailWorkbench({
       },
       {
         label: "Magazine Size",
-        value: weapon.baseStats.magazineSize !== null ? `${weapon.baseStats.magazineSize}` : "N/A",
+        value:
+          calcResult.effectiveMagazineSize !== null
+            ? `${calcResult.effectiveMagazineSize}`
+            : "N/A",
       },
       {
         label: "Reload Time",
-        value: weapon.baseStats.reloadTime !== null ? `${weapon.baseStats.reloadTime}s` : "N/A",
+        value:
+          calcResult.effectiveReloadTime !== null
+            ? `${calcResult.effectiveReloadTime.toFixed(2)}s`
+            : "N/A",
       },
       { label: "Impact", value: impact.toLocaleString("en-US") },
-      { label: "Durability", value: durability.toString() },
+      { label: "Durability", value: Math.round(calcResult.effectiveDurability).toString() },
       ...(shotsBeforeBreak !== null
         ? [{ label: "Shots Before Breakage", value: shotsBeforeBreak.toLocaleString("en-US") }]
         : []),
     ];
-  }, [weapon, variant, rarity, levelMult, isCrystal]);
+  }, [weapon, variant, level, calcResult]);
+
+  function handleSelectPerk(slotIdx: number, perkType: PerkStatType) {
+    const base = [...(customPerks ?? optimalRaw.perks)];
+    base[slotIdx] = { type: perkType, rarity: "legendary" };
+    setCustomPerks(base);
+  }
+
+  function handleResetToOptimal() {
+    setCustomPerks(null);
+    setCustomSixthPerk(null);
+  }
 
   const oreLabel = tier === "5" ? "Brightcore" : "Obsidian";
   const crystalLabel = tier === "5" ? "Sunbeam" : "Shadowshard";
@@ -232,24 +329,12 @@ export function WeaponDetailWorkbench({
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-3 shrink-0">
-            <Button
-              href={`/calculator?weapon=${weapon.slug}`}
-              variant="primary"
-              size="md"
-              icon={<ArrowUpRight className="w-4 h-4" aria-hidden="true" />}
-              iconSide="right"
-            >
-              Open in Calculator
-            </Button>
-
-            <div className="md:text-right">
-              <div className="text-xs text-muted">
-                <TermTooltip term="weapon_score" label="Weapon Score" />
-              </div>
-              <div className="tabular-nums font-bold text-2xl text-foreground">
-                {score.overallScore.toFixed(2)}
-              </div>
+          <div className="md:text-right shrink-0">
+            <div className="text-xs text-muted">
+              <TermTooltip term="weapon_score" label="Weapon Score" />
+            </div>
+            <div className="tabular-nums font-bold text-3xl text-foreground">
+              {score.overallScore.toFixed(2)}
             </div>
           </div>
         </div>
@@ -319,7 +404,7 @@ export function WeaponDetailWorkbench({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
         <section className="border border-border bg-surface p-4 space-y-2.5">
           <h2 className="font-header font-bold text-sm text-foreground">
-            Statistics (Tier {tier} · PL {powerLevel} · Offense {SCORE_BENCHMARK.offense.toLocaleString("en-US")})
+            Statistics (Tier {tier} · PL {powerLevel} · Offense {settings.offense.toLocaleString("en-US")})
           </h2>
           <div className="divide-y divide-border">
             {scaledStats.map((row) => (
@@ -410,15 +495,27 @@ export function WeaponDetailWorkbench({
         </div>
       </div>
 
-      {/* Row 2: Valid Perk Pools with Rarity & Tier Unlock State */}
+      {/* Row 2: Interactive Perk Pools */}
       <section className="border border-border bg-surface p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-h-8 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-header font-bold text-sm text-foreground">
-            Valid Perk Pools (Slots 1–5 &amp; 6th Perk)
+            Perks (Slots 1-5 &amp; 6th Perk)
           </h2>
-          <span className="text-xs text-foreground">
-            Optimal God Roll highlighted
-          </span>
+          {isCustomRoll ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={handleResetToOptimal}
+              icon={<RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />}
+              iconSide="left"
+            >
+              Reset to Optimal
+            </Button>
+          ) : (
+            <span className="text-xs text-muted">
+              Optimal God Roll selected · Click any perk to customize
+            </span>
+          )}
         </div>
 
         <div className="divide-y divide-border">
@@ -427,7 +524,8 @@ export function WeaponDetailWorkbench({
             const lockedByRarity = idx >= unlockedSlotsByRarity;
             const lockedByLevel = level < unlockLvl;
             const isLocked = lockedByRarity || lockedByLevel;
-            const optimalPerk = score.bestPerks[idx]?.type;
+            const selectedType = activePerks[idx]?.type;
+            const optimalType = optimalRaw.perks[idx]?.type;
 
             return (
               <div
@@ -449,7 +547,10 @@ export function WeaponDetailWorkbench({
                     <PerkPoolItem
                       key={perk}
                       type={perk}
-                      isOptimal={!isLocked && perk === optimalPerk}
+                      isSelected={!isLocked && perk === selectedType}
+                      isOptimal={!isLocked && perk === optimalType}
+                      disabled={isLocked}
+                      onSelect={() => handleSelectPerk(idx, perk)}
                     />
                   ))}
                 </div>
@@ -482,7 +583,10 @@ export function WeaponDetailWorkbench({
                       key={sp.type}
                       label={sp.label}
                       description={sp.description}
-                      isOptimal={!isLocked && sp.type === score.bestSixthPerk}
+                      isSelected={!isLocked && sp.type === activeSixthPerk}
+                      isOptimal={!isLocked && sp.type === optimalRaw.sixthPerk}
+                      disabled={isLocked}
+                      onSelect={() => setCustomSixthPerk(sp.type)}
                     />
                   ))}
                 </div>
