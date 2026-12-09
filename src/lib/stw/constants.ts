@@ -238,6 +238,18 @@ export const PERK_VALUES: Record<PerkStatType, Record<PerkRarity, number>> = {
     epic: 0.375,
     legendary: 0.45,
   },
+  sparkburst_reload: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 },
+  sparkburst_kill: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 },
+  sparkburst_impact: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 },
+  sparkburst_headshot: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 },
+  sparkburst_hitstreak: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 },
+  ranged_dmg_vs_nature: { common: 0.44, uncommon: 0.44, rare: 0.44, epic: 0.44, legendary: 0.44 },
+  melee_dmg_vs_nature: { common: 0.44, uncommon: 0.44, rare: 0.44, epic: 0.44, legendary: 0.44 },
+  stormking_special: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 },
+  hunters_mark: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 },
+  lovestruck_stun: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 },
+  curse_mark: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 },
+  auto_reload: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 },
 };
 
 export const PERK_LABELS: Record<PerkStatType, string> = {
@@ -268,6 +280,18 @@ export const PERK_LABELS: Record<PerkStatType, string> = {
   conditional_stunned: "Damage to Stunned/Staggered Targets",
   conditional_dancing: "Damage to Dancing Targets",
   conditional_mist_monsters: "Damage to Mist Monsters & Bosses",
+  sparkburst_reload: "Reload Spark Burst",
+  sparkburst_kill: "Elimination Streak Spark Burst",
+  sparkburst_impact: "Impact Break Spark Burst",
+  sparkburst_headshot: "Headshot Spark Burst",
+  sparkburst_hitstreak: "Hit Streak Spark Burst",
+  ranged_dmg_vs_nature: "Ranged Damage vs Nature",
+  melee_dmg_vs_nature: "Melee Damage vs Nature",
+  stormking_special: "Mythic Storm King Perk",
+  hunters_mark: "Hunter's Mark",
+  lovestruck_stun: "Lovestruck Stun",
+  curse_mark: "Curse Mark",
+  auto_reload: "Auto Reload",
 };
 
 /**

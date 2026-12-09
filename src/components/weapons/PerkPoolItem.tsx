@@ -41,10 +41,23 @@ const PERK_DESCRIPTIONS: Record<PerkStatType, string> = {
   conditional_stunned: "Damage to Stunned, Staggered, or Knocked Down targets",
   conditional_dancing: "Damage to Dancing targets",
   conditional_mist_monsters: "Damage to Mist Monsters & Bosses",
+  sparkburst_reload: "Reloading drains 12.5% HP and triggers an AoE Spark Burst on the next hit (scales with missing HP, Tech, and Crit)",
+  sparkburst_kill: "Elimination streak drains HP and triggers an AoE Spark Burst (scales with missing HP, Tech, and Crit)",
+  sparkburst_impact: "Stunning or knocking back an enemy drains HP and triggers an AoE Spark Burst",
+  sparkburst_headshot: "After 5 headshots, drains HP and triggers an AoE Spark Burst",
+  sparkburst_hitstreak: "After 4 melee hits, drains HP and triggers an AoE Spark Burst",
+  ranged_dmg_vs_nature: "Ranged hits deal +44% bonus damage against Nature elemental enemies",
+  melee_dmg_vs_nature: "Melee hits deal +44% bonus damage against Nature elemental enemies",
+  stormking_special: "Mythic Storm King signature weapon perk",
+  hunters_mark: "Fully drawn arrow marks target, increasing all damage taken by +20% for 10s",
+  lovestruck_stun: "Fully drawn arrow stuns target for 10s (breaks on damage)",
+  curse_mark: "ADS marks up to 8 targets; releasing fires homing projectiles",
+  auto_reload: "Reloads 2 rounds per second automatically when not firing",
 };
 
 function formatPerkValue(type: PerkStatType, rarity: PerkRarity): string {
   const val = PERK_VALUES[type][rarity];
+  if (val === 0) return "Unique";
   if (type === "crit_rating" || type === "armor") return `+${val}`;
   const pct = Math.round(val * 1000) / 10;
   return `+${pct}%`;

@@ -24,12 +24,12 @@ const fileLookup = new Map(allFiles.map((f) => [f.toLowerCase(), f]));
 const directImgMap = new Map(
   fs
     .readdirSync(WEAPONS_IMG_DIR)
-    .filter((f) => f.toLowerCase().endsWith(".png"))
+    .filter((f) => /\.(png|webp)$/i.test(f))
     .map((f) => [f.toLowerCase(), f])
 );
 const catalogImgMap = new Map(
   (fs.existsSync(CATALOG_IMG_DIR) ? fs.readdirSync(CATALOG_IMG_DIR) : [])
-    .filter((f) => f.toLowerCase().endsWith(".png"))
+    .filter((f) => /\.(png|webp)$/i.test(f))
     .map((f) => [f.toLowerCase(), f])
 );
 
@@ -65,6 +65,25 @@ const AID_TO_PERK = {
   aid_conditional_stunned_dmgbonus_t05: "conditional_stunned",
   aid_conditional_boss_dmgbonus_t05: "conditional_mist_monsters",
   aid_conditional_dancing_dmgbonus_t05: "conditional_dancing",
+  aid_g_onreload_spawnsparkburst: "sparkburst_reload",
+  aid_g_onkill_spawnsparkburst: "sparkburst_kill",
+  aid_g_onkill_spawnsparkburst_r: "sparkburst_kill",
+  aid_g_onkill_spawnsparkburst_r_bow: "sparkburst_kill",
+  aid_g_onimpact_spawnsparkburst_r: "sparkburst_impact",
+  aid_g_onimpact_spawnsparkburst_m: "sparkburst_impact",
+  aid_g_onheadshot_spawnsparkburst_r: "sparkburst_headshot",
+  aid_g_onhitstreak_spawnsparkburst_m: "sparkburst_hitstreak",
+  aid_g_rangeddmgvslightning: "ranged_dmg_vs_nature",
+  aid_g_meleedmgvslightning: "melee_dmg_vs_nature",
+  aid_g_onhit_chargestormkinghammer: "stormking_special",
+  aid_g_onhit_chargestormkingsword: "stormking_special",
+  aid_g_onhit_stack_stormkingassault: "stormking_special",
+  aid_g_stormkinglaunchercharge: "stormking_special",
+  aid_g_stormkingpistolhomingprojectiles: "stormking_special",
+  aid_g_onhit_applyhuntersmark: "hunters_mark",
+  aid_g_onhit_stun_lovestruck: "lovestruck_stun",
+  aid_g_ontarget_cursemark: "curse_mark",
+  aid_g_static_autoreload: "auto_reload",
 };
 
 const AID_TO_SIXTH_OVERRIDES = {
@@ -189,7 +208,8 @@ function classifySixthPerkType(aid) {
   if (aid.includes("shieldregen") || aid.includes("regenshields") || aid.includes("stackbuff_shield")) {
     return "shield_regen";
   }
-  if (aid.includes("execute") || aid.includes("highhealth_bonusdamage") || aid.includes("damagebasedonhealth")) {
+  if (aid.includes("damagebasedonhealth")) return "missing_health_damage";
+  if (aid.includes("execute") || aid.includes("highhealth_bonusdamage")) {
     return "execute";
   }
   if (aid.includes("dmgvsfire") || aid.includes("dmgvsice") || aid.includes("dmgvslightning")) {
@@ -339,8 +359,11 @@ function normalizeLargeIconFile(assetPath) {
 }
 
 function resolveIconPath(slug, largeIconAssetPath) {
-  const direct = directImgMap.get(`${slug}.png`);
+  const direct = directImgMap.get(`${slug}.png`) || directImgMap.get(`${slug}.webp`);
   if (direct) return `/images/weapons/${direct}`;
+
+  const catalogBySlug = catalogImgMap.get(`${slug}.png`) || catalogImgMap.get(`${slug}.webp`);
+  if (catalogBySlug) return `/images/weapons/catalog/${catalogBySlug}`;
 
   const norm = normalizeLargeIconFile(largeIconAssetPath);
   if (norm) {

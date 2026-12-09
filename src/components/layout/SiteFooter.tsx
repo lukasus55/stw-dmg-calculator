@@ -15,11 +15,11 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="flex items-center gap-4 font-bold text-foreground">
-          <Link href="/calculator" className="hover:underline cursor-pointer">
-            Damage Calculator
-          </Link>
           <Link href="/weapons" className="hover:underline cursor-pointer">
             Weapon Database
+          </Link>
+          <Link href="/methodology" className="hover:underline cursor-pointer">
+            Methodology
           </Link>
         </div>
       </div>

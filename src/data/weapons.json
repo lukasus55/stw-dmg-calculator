@@ -42,7 +42,7 @@
     },
     "perkPools": [
       [
-        "damage"
+        "curse_mark"
       ],
       [
         "element_physical",
@@ -1552,7 +1552,9 @@
     },
     "perkPools": [
       [
-        "damage"
+        "sparkburst_kill",
+        "melee_dmg_vs_nature",
+        "sparkburst_hitstreak"
       ],
       [
         "crit_rating",
@@ -1584,7 +1586,7 @@
     ],
     "sixthPerks": [
       {
-        "type": "execute",
+        "type": "missing_health_damage",
         "label": "TEMP - Damage Based On Health",
         "description": "Adds up to 80% bonus damage based on the percentage of your missing health."
       },
@@ -1686,7 +1688,10 @@
     },
     "perkPools": [
       [
-        "damage"
+        "sparkburst_reload",
+        "sparkburst_kill",
+        "sparkburst_impact",
+        "ranged_dmg_vs_nature"
       ],
       [
         "crit_rating",
@@ -1718,7 +1723,7 @@
     ],
     "sixthPerks": [
       {
-        "type": "execute",
+        "type": "missing_health_damage",
         "label": "TEMP - Damage Based On Health",
         "description": "Adds up to 80% bonus damage based on the percentage of your missing health."
       },
@@ -1815,7 +1820,10 @@
     },
     "perkPools": [
       [
-        "damage"
+        "sparkburst_reload",
+        "sparkburst_kill",
+        "sparkburst_impact",
+        "ranged_dmg_vs_nature"
       ],
       [
         "crit_rating",
@@ -1847,7 +1855,7 @@
     ],
     "sixthPerks": [
       {
-        "type": "execute",
+        "type": "missing_health_damage",
         "label": "TEMP - Damage Based On Health",
         "description": "Adds up to 80% bonus damage based on the percentage of your missing health."
       },
@@ -2913,7 +2921,10 @@
     },
     "perkPools": [
       [
-        "damage"
+        "sparkburst_kill",
+        "sparkburst_hitstreak",
+        "sparkburst_impact",
+        "melee_dmg_vs_nature"
       ],
       [
         "crit_rating",
@@ -2944,7 +2955,7 @@
     ],
     "sixthPerks": [
       {
-        "type": "execute",
+        "type": "missing_health_damage",
         "label": "TEMP - Damage Based On Health",
         "description": "Adds up to 80% bonus damage based on the percentage of your missing health."
       },
@@ -3478,13 +3489,13 @@
     "rarityVariants": {
       "legendary": {
         "name": "Chaos Exploder",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/rifle-chaosexploder-ui.png",
         "baseDamage": 98,
         "baseImpact": 261
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/rifle-chaosexploder-ui.png",
     "description": "A self-reloading heavy assault rifle that is a favored weapon of the Dark Voyager's forces. It fires small explosive cubes that detonate on impact, being specially effective against structures.",
     "baseStats": {
       "baseDamage": 98,
@@ -3507,7 +3518,7 @@
     },
     "perkPools": [
       [
-        "damage"
+        "auto_reload"
       ],
       [
         "damage",
@@ -5329,7 +5340,9 @@
     },
     "perkPools": [
       [
-        "damage"
+        "sparkburst_reload",
+        "ranged_dmg_vs_nature",
+        "sparkburst_kill"
       ],
       [
         "headshot_damage",
@@ -5361,7 +5374,7 @@
     ],
     "sixthPerks": [
       {
-        "type": "execute",
+        "type": "missing_health_damage",
         "label": "TEMP - Damage Based On Health",
         "description": "Adds up to 80% bonus damage based on the percentage of your missing health."
       },
@@ -7370,13 +7383,13 @@
     "rarityVariants": {
       "legendary": {
         "name": "Dual Pistols",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/dual-pistols.webp",
         "baseDamage": 26,
         "baseImpact": 69
       }
     },
     "supportsCrystalEvolution": false,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/dual-pistols.webp",
     "description": "Pistol Weapon: Dual",
     "baseStats": {
       "baseDamage": 26,
@@ -8033,19 +8046,19 @@
       },
       "epic": {
         "name": "Elegant Scythe",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-scythe.png",
         "baseDamage": 108,
         "baseImpact": 276
       },
       "legendary": {
         "name": "Elegant Scythe",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-scythe.png",
         "baseDamage": 118,
         "baseImpact": 301
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/sk-scythe.png",
     "description": "Scythe: Heavy. A slow weapon that deals high damage and moderate impact. Push and Swipe: Two-strike heavy attack with increased damage and knock back.",
     "baseStats": {
       "baseDamage": 118,
@@ -8682,26 +8695,26 @@
     "rarityVariants": {
       "rare": {
         "name": "Founder's Blazing Masamune",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-ninja-sword-katana-01.png",
         "baseDamage": 63,
         "baseImpact": 83
       },
       "epic": {
         "name": "Founder's Blazing Masamune",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-ninja-sword-katana-01.png",
         "baseDamage": 69,
         "baseImpact": 91
       },
       "legendary": {
         "name": "Founder's Blazing Masamune",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-ninja-sword-katana-01.png",
         "baseDamage": 75,
         "baseImpact": 100
       }
     },
     "lockedElement": "fire",
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/sk-ninja-sword-katana-01.png",
     "description": "Sword: High Tech. Energized blade with a fast swing speed for great sustained damage. Deals fire damage that is very effective against nature enemies. Cut and Thrust: A series of three heavy attacks that cut twice and thrust once while moving forward.",
     "baseStats": {
       "baseDamage": 75,
@@ -8801,25 +8814,25 @@
     "rarityVariants": {
       "rare": {
         "name": "Founder's Deconstructor",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-constructor-pump-shotgun.png",
         "baseDamage": 239.2,
         "baseImpact": 635.2
       },
       "epic": {
         "name": "Founder's Deconstructor",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-constructor-pump-shotgun.png",
         "baseDamage": 263.2,
         "baseImpact": 698.4
       },
       "legendary": {
         "name": "Founder's Deconstructor",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-constructor-pump-shotgun.png",
         "baseDamage": 287.2,
         "baseImpact": 762.4
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/sk-constructor-pump-shotgun.png",
     "description": "Shotgun: Tactical. Precise pump shotgun that can deal good damage at medium range. Slow fire rate and limited magazine size.",
     "baseStats": {
       "baseDamage": 287.2,
@@ -8919,19 +8932,19 @@
     "rarityVariants": {
       "epic": {
         "name": "Founder's Drumroll",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-drum-assault-rifle.png",
         "baseDamage": 26,
         "baseImpact": 69
       },
       "legendary": {
         "name": "Founder's Drumroll",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-drum-assault-rifle.png",
         "baseDamage": 28,
         "baseImpact": 75
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/sk-drum-assault-rifle.png",
     "description": "Assault Weapon: Light Machine Gun. A heavy weapon with high damage, an extreme rate of fire, and a large magazine size. Inaccurate unless aiming down sights and firing in short bursts.",
     "baseStats": {
       "baseDamage": 28,
@@ -9031,25 +9044,25 @@
     "rarityVariants": {
       "rare": {
         "name": "Founder's QuickShot",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-machine-pistol.png",
         "baseDamage": 26,
         "baseImpact": 60
       },
       "epic": {
         "name": "Founder's QuickShot",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-machine-pistol.png",
         "baseDamage": 28,
         "baseImpact": 66
       },
       "legendary": {
         "name": "Founder's QuickShot",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-machine-pistol.png",
         "baseDamage": 31,
         "baseImpact": 72
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/sk-machine-pistol.png",
     "description": "SMG. Fires at a very high rate, dealing great damage while consuming a lot of ammo. Good for run-and-gun combat, and accurate enough to fight at mid range when fired in short bursts.",
     "baseStats": {
       "baseDamage": 31,
@@ -9149,25 +9162,25 @@
     "rarityVariants": {
       "rare": {
         "name": "Freedom's Herald",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-firecrackergun.png",
         "baseDamage": 146,
         "baseImpact": 844
       },
       "epic": {
         "name": "Freedom's Herald",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-firecrackergun.png",
         "baseDamage": 160,
         "baseImpact": 928
       },
       "legendary": {
         "name": "Freedom's Herald",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-firecrackergun.png",
         "baseDamage": 175,
         "baseImpact": 1013
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/sk-firecrackergun.png",
     "description": "Pistol: Special. Launches firecrackers that bounce off walls, and will knockback and damage enemies in a small radius when they explode.",
     "baseStats": {
       "baseDamage": 175,
@@ -11546,7 +11559,9 @@
     },
     "perkPools": [
       [
-        "damage"
+        "sparkburst_impact",
+        "melee_dmg_vs_nature",
+        "sparkburst_kill"
       ],
       [
         "crit_damage",
@@ -11578,7 +11593,7 @@
     ],
     "sixthPerks": [
       {
-        "type": "execute",
+        "type": "missing_health_damage",
         "label": "TEMP - Damage Based On Health",
         "description": "Adds up to 80% bonus damage based on the percentage of your missing health."
       },
@@ -13686,7 +13701,7 @@
     },
     "perkPools": [
       [
-        "damage"
+        "lovestruck_stun"
       ],
       [
         "crit_damage",
@@ -14319,7 +14334,8 @@
     },
     "perkPools": [
       [
-        "damage"
+        "sparkburst_impact",
+        "ranged_dmg_vs_nature"
       ],
       [
         "crit_damage",
@@ -14349,7 +14365,7 @@
     ],
     "sixthPerks": [
       {
-        "type": "execute",
+        "type": "missing_health_damage",
         "label": "TEMP - Damage Based On Health",
         "description": "Adds up to 80% bonus damage based on the percentage of your missing health."
       },
@@ -14567,7 +14583,10 @@
     },
     "perkPools": [
       [
-        "damage"
+        "sparkburst_headshot",
+        "sparkburst_reload",
+        "sparkburst_kill",
+        "ranged_dmg_vs_nature"
       ],
       [
         "crit_rating",
@@ -14599,7 +14618,7 @@
     ],
     "sixthPerks": [
       {
-        "type": "execute",
+        "type": "missing_health_damage",
         "label": "TEMP - Damage Based On Health",
         "description": "Adds up to 80% bonus damage based on the percentage of your missing health."
       },
@@ -15347,7 +15366,8 @@
     },
     "perkPools": [
       [
-        "damage"
+        "sparkburst_kill",
+        "ranged_dmg_vs_nature"
       ],
       [
         "crit_rating",
@@ -15379,7 +15399,7 @@
     ],
     "sixthPerks": [
       {
-        "type": "execute",
+        "type": "missing_health_damage",
         "label": "TEMP - Damage Based On Health",
         "description": "Adds up to 80% bonus damage based on the percentage of your missing health."
       },
@@ -15613,7 +15633,10 @@
     },
     "perkPools": [
       [
-        "damage"
+        "sparkburst_kill",
+        "sparkburst_hitstreak",
+        "sparkburst_impact",
+        "melee_dmg_vs_nature"
       ],
       [
         "crit_rating",
@@ -15644,7 +15667,7 @@
     ],
     "sixthPerks": [
       {
-        "type": "execute",
+        "type": "missing_health_damage",
         "label": "TEMP - Damage Based On Health",
         "description": "Adds up to 80% bonus damage based on the percentage of your missing health."
       },
@@ -16935,14 +16958,14 @@
     "rarityVariants": {
       "legendary": {
         "name": "Plasmatic Discharger",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/badnewsweapon.png",
         "baseDamage": 457,
         "baseImpact": 1247
       }
     },
     "lockedElement": "energy",
     "supportsCrystalEvolution": false,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/badnewsweapon.png",
     "description": "Launch a slow moving energy ball that zaps nearby objects and destroys any buildings in its path.",
     "baseStats": {
       "baseDamage": 457,
@@ -17535,19 +17558,19 @@
     "rarityVariants": {
       "epic": {
         "name": "Primal Pistol",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/bonepistolweapon.png",
         "baseDamage": 82,
         "baseImpact": 217
       },
       "legendary": {
         "name": "Primal Pistol",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/bonepistolweapon.png",
         "baseDamage": 89,
         "baseImpact": 237
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/bonepistolweapon.png",
     "description": "Burst pistol with a wild kick. While this weapon is held, wildlife will not attack unless provoked.",
     "baseStats": {
       "baseDamage": 89,
@@ -17655,19 +17678,19 @@
     "rarityVariants": {
       "epic": {
         "name": "Primal Rifle",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/boneassultrifleweapon.png",
         "baseDamage": 46,
         "baseImpact": 20
       },
       "legendary": {
         "name": "Primal Rifle",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/boneassultrifleweapon.png",
         "baseDamage": 50,
         "baseImpact": 22
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/boneassultrifleweapon.png",
     "description": "High capacity, wild firing rifle. While this weapon is held, wildlife will not attack unless provoked.",
     "baseStats": {
       "baseDamage": 50,
@@ -17775,19 +17798,19 @@
     "rarityVariants": {
       "epic": {
         "name": "Primal Shotgun",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/boneshotgunweapon.png",
         "baseDamage": 111,
         "baseImpact": 294
       },
       "legendary": {
         "name": "Primal Shotgun",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/boneshotgunweapon.png",
         "baseDamage": 121,
         "baseImpact": 320.5
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/boneshotgunweapon.png",
     "description": "Burst shotgun with a drum magazine. While this weapon is held, wildlife will not attack unless provoked.",
     "baseStats": {
       "baseDamage": 121,
@@ -17895,19 +17918,19 @@
     "rarityVariants": {
       "epic": {
         "name": "Primal SMG",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/bonesmgweapon.png",
         "baseDamage": 29,
         "baseImpact": 77
       },
       "legendary": {
         "name": "Primal SMG",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/bonesmgweapon.png",
         "baseDamage": 32,
         "baseImpact": 84
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/bonesmgweapon.png",
     "description": "Wild-firing submachine gun. While this weapon is held, wildlife will not attack unless provoked.",
     "baseStats": {
       "baseDamage": 32,
@@ -18242,20 +18265,20 @@
     "rarityVariants": {
       "epic": {
         "name": "Pulse Pounder",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/pastaripperexoticweapon.png",
         "baseDamage": 74,
         "baseImpact": 61
       },
       "legendary": {
         "name": "Pulse Pounder",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/pastaripperexoticweapon.png",
         "baseDamage": 81,
         "baseImpact": 66
       }
     },
     "lockedElement": "energy",
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/pastaripperexoticweapon.png",
     "description": "Fully Automatic when hip-fired, slower shots and extra headshot damage when aimed down sights.",
     "baseStats": {
       "baseDamage": 81,
@@ -18360,19 +18383,19 @@
     "rarityVariants": {
       "epic": {
         "name": "Pulverizer",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-hydraulic-hammer.png",
         "baseDamage": 89,
         "baseImpact": 565
       },
       "legendary": {
         "name": "Pulverizer",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-hydraulic-hammer.png",
         "baseDamage": 97,
         "baseImpact": 617
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/sk-hydraulic-hammer.png",
     "description": "Hardware: Hydraulic. A hammer that delivers very high knockback at a slow swing rate. Hydraulic Smash: Heavy attack that knocks back foes.",
     "baseStats": {
       "baseDamage": 97,
@@ -20280,13 +20303,13 @@
     "rarityVariants": {
       "legendary": {
         "name": "Scrap Shot",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/scavengerbow.png",
         "baseDamage": 268,
         "baseImpact": 701
       }
     },
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/scavengerbow.png",
     "description": "Sniper Rifle: Bow - Scavenger. Fires an arrow that drops over time. Damage, range, and velocity increase with charge time. Reduced durability, but much cheaper to craft.",
     "baseStats": {
       "baseDamage": 268,
@@ -20629,20 +20652,20 @@
     "rarityVariants": {
       "epic": {
         "name": "Shooting Star",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/invasion-raygunweapon.png",
         "baseDamage": 20,
         "baseImpact": 34
       },
       "legendary": {
         "name": "Shooting Star",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/invasion-raygunweapon.png",
         "baseDamage": 22,
         "baseImpact": 38
       }
     },
     "lockedElement": "energy",
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/invasion-raygunweapon.png",
     "description": "This alien weapon emits a star-fueled laser blast.",
     "baseStats": {
       "baseDamage": 22,
@@ -21547,20 +21570,20 @@
     "rarityVariants": {
       "epic": {
         "name": "Slicicle",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/slicicle.webp",
         "baseDamage": 61,
         "baseImpact": 74
       },
       "legendary": {
         "name": "Slicicle",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/slicicle.webp",
         "baseDamage": 67,
         "baseImpact": 81
       }
     },
     "lockedElement": "water",
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/slicicle.webp",
     "description": "Sword: Medium - A very cool looking scimitar.",
     "baseStats": {
       "baseDamage": 67,
@@ -23467,7 +23490,7 @@
     },
     "perkPools": [
       [
-        "damage"
+        "stormking_special"
       ],
       [
         "crit_rating",
@@ -23583,7 +23606,7 @@
     },
     "perkPools": [
       [
-        "damage"
+        "stormking_special"
       ],
       [
         "cooling_rate",
@@ -23697,7 +23720,7 @@
     },
     "perkPools": [
       [
-        "damage"
+        "stormking_special"
       ],
       [
         "crit_rating",
@@ -23813,7 +23836,7 @@
     },
     "perkPools": [
       [
-        "damage"
+        "stormking_special"
       ],
       [
         "cooling_rate",
@@ -23928,7 +23951,7 @@
     },
     "perkPools": [
       [
-        "damage"
+        "stormking_special"
       ],
       [
         "cooling_rate",
@@ -26646,7 +26669,7 @@
     },
     "perkPools": [
       [
-        "damage"
+        "hunters_mark"
       ],
       [
         "crit_damage",
@@ -28088,20 +28111,20 @@
     "rarityVariants": {
       "epic": {
         "name": "Third Rail",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/invasion-railgun-weapon.png",
         "baseDamage": 304,
         "baseImpact": 612
       },
       "legendary": {
         "name": "Third Rail",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/invasion-railgun-weapon.png",
         "baseDamage": 332,
         "baseImpact": 667
       }
     },
     "lockedElement": "energy",
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/invasion-railgun-weapon.png",
     "description": "A high tech rifle; charge it up to aim and fire a single powerful shot, great for dealing with enemies behind walls.",
     "baseStats": {
       "baseDamage": 332,
@@ -33426,20 +33449,20 @@
     "rarityVariants": {
       "epic": {
         "name": "Zap Zapp",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-raygun-pistol.png",
         "baseDamage": 204,
         "baseImpact": 542
       },
       "legendary": {
         "name": "Zap Zapp",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-raygun-pistol.png",
         "baseDamage": 223,
         "baseImpact": 591
       }
     },
     "lockedElement": "energy",
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/sk-raygun-pistol.png",
     "description": "Pistol: High Tech. Fires balls of energy that deal damage to enemies in a small radius. Deals energy damage that is fairly effective against all types of elemental enemies.",
     "baseStats": {
       "baseDamage": 223,
@@ -33554,26 +33577,26 @@
     "rarityVariants": {
       "rare": {
         "name": "Zapotron",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-amr.png",
         "baseDamage": 147,
         "baseImpact": 294
       },
       "epic": {
         "name": "Zapotron",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-amr.png",
         "baseDamage": 161,
         "baseImpact": 324
       },
       "legendary": {
         "name": "Zapotron",
-        "iconPath": "/images/image-not-found.png",
+        "iconPath": "/images/weapons/catalog/sk-amr.png",
         "baseDamage": 176,
         "baseImpact": 353
       }
     },
     "lockedElement": "energy",
     "supportsCrystalEvolution": true,
-    "iconPath": null,
+    "iconPath": "/images/weapons/catalog/sk-amr.png",
     "description": "Sniper Rifle: High Tech. Energy rifle that can be fired normally, or can be charged up to fire a single powerful shot that does extreme damage and can pierce through multiple enemies. Deals energy damage which is fairly effective against all elemental enemies.",
     "baseStats": {
       "baseDamage": 176,

@@ -85,6 +85,41 @@ export interface CatalogBenchmarks {
   maxSingle: number;
   maxAoe: number;
   maxHandling: number;
+  p95Single?: number;
+  p95Aoe?: number;
+}
+
+const WEAPON_MECHANIC_OVERRIDES: Record<
+  string,
+  { singleTargetMult?: number; aoeTargets?: number }
+> = {
+  "plasmatic-discharger": { singleTargetMult: 2.4, aoeTargets: 3.0 },
+  "xenon-bow": { aoeTargets: 4.5 },
+  "de-atomizer-9000": { singleTargetMult: 1.15, aoeTargets: 3.5 },
+};
+
+function getNatureTargetShare(mix: ElementMixMode = "default_mix"): number {
+  if (mix === "nature") return 1;
+  if (mix === "physical" || mix === "fire" || mix === "water") return 0;
+  if (mix === "elemental_even") return 1 / 3;
+  return 0.2 / 3;
+}
+
+function getPercentile(values: number[], percentile: number): number {
+  const positive = values.filter((v) => v > 0).sort((a, b) => a - b);
+  if (positive.length === 0) return 1;
+  const idx = Math.min(positive.length - 1, Math.floor((positive.length - 1) * percentile));
+  return Math.max(1, positive[idx]);
+}
+
+function normalizeSoftCapCurve(value: number, p95: number, max: number): number {
+  if (value <= 0) return 0;
+  const anchor = Math.max(1, Math.min(p95, max));
+  if (value <= anchor) {
+    return Math.pow(value / anchor, 0.42) * 92;
+  }
+  const headroom = Math.max(1, max - anchor);
+  return 92 + 8 * Math.min(1, (value - anchor) / headroom);
 }
 
 function getWeightedElementMultiplier(
@@ -161,10 +196,10 @@ function computeAoeDps(
     aoeMultiplier += 0.45 * SCORE_BENCHMARK.explosionTargets;
   }
 
-  if (weapon.subClass === "launcher") {
+  if (weapon.slug in WEAPON_MECHANIC_OVERRIDES && WEAPON_MECHANIC_OVERRIDES[weapon.slug].aoeTargets) {
+    aoeMultiplier += WEAPON_MECHANIC_OVERRIDES[weapon.slug].aoeTargets!;
+  } else if (weapon.subClass === "launcher") {
     aoeMultiplier += SCORE_BENCHMARK.launcherSplashTargets;
-  } else if (weapon.slug === "xenon-bow") {
-    aoeMultiplier += SCORE_BENCHMARK.piercingBonusTargets;
   }
 
   return blendedSingleDps * aoeMultiplier;
@@ -178,7 +213,11 @@ function computeHandlingRaw(
   effectiveReload: number | null
 ): number {
   let magazineUptime = 1.0;
-  if (effectiveMag !== null && effectiveReload !== null && effectiveMag > 0 && effectiveFireRate > 0) {
+  if (effectiveMag === 1 && effectiveReload !== null) {
+    // 1-shot weapons (bows, single-shot launchers/snipers) already include reload in sustainedDps;
+    // do not double-penalize them for having a 1-round magazine.
+    magazineUptime = Math.min(0.95, 0.78 + 0.15 / Math.max(0.6, effectiveReload));
+  } else if (effectiveMag !== null && effectiveReload !== null && effectiveMag > 0 && effectiveFireRate > 0) {
     const firingTime = effectiveMag / effectiveFireRate;
     magazineUptime = firingTime / (firingTime + effectiveReload);
   }
@@ -257,6 +296,23 @@ export function evaluatePerkLoadoutScore(
   );
   let blendedSingleDps = (regularDps * (1 - mistShare) + mistDps * mistShare) * elementMult;
 
+  const mechanicOverride = WEAPON_MECHANIC_OVERRIDES[weapon.slug];
+  if (mechanicOverride?.singleTargetMult) {
+    blendedSingleDps *= mechanicOverride.singleTargetMult;
+  }
+
+  // Slot 1-5 unique gameplay perks
+  const hasSparkburstReload = perks.some((p) => p.type === "sparkburst_reload");
+  if (perks.some((p) => p.type === "stormking_special")) {
+    blendedSingleDps *= 1.25;
+  }
+  if (perks.some((p) => p.type === "hunters_mark")) {
+    blendedSingleDps *= 1.15;
+  }
+  if (perks.some((p) => p.type === "ranged_dmg_vs_nature" || p.type === "melee_dmg_vs_nature")) {
+    blendedSingleDps *= 1 + 0.44 * getNatureTargetShare(options?.elementMix);
+  }
+
   if (effectiveSixth === "standing_still_damage") {
     const uptimeBonus = SCORE_BENCHMARK.standingStillMaxBonus * SCORE_BENCHMARK.standingStillUptime;
     blendedSingleDps *= 1 + uptimeBonus;
@@ -268,6 +324,9 @@ export function evaluatePerkLoadoutScore(
     blendedSingleDps *= 1.15;
   } else if (effectiveSixth === "stack_fire_rate") {
     blendedSingleDps *= 1.16;
+  } else if (effectiveSixth === "missing_health_damage") {
+    // Black Metal up to +80% damage based on missing health (higher uptime when paired with Reload Spark Burst).
+    blendedSingleDps *= hasSparkburstReload ? 1.65 : 1.45;
   } else if (effectiveSixth === "execute") {
     blendedSingleDps *= 1.14;
   } else if (effectiveSixth === "elemental_bonus") {
@@ -276,19 +335,55 @@ export function evaluatePerkLoadoutScore(
     blendedSingleDps *= 1 + 0.3 * Math.min(1, input.headshotRate * 2);
   } else if (effectiveSixth === "reload_damage") {
     blendedSingleDps *= 1.16;
+  } else if (effectiveSixth === "reload_explosion") {
+    // Paint the Field detonates marks on the primary target as well as nearby enemies.
+    blendedSingleDps *= 1.4;
   } else if (effectiveSixth === "impact_break_damage") {
     blendedSingleDps *= 1.04;
   }
 
-  const effectiveDps =
-    blendedSingleDps + (resRegular.affliction.active ? resRegular.affliction.dpsContribution : 0);
-  const aoeDps = computeAoeDps(
-    weapon,
-    effectiveSixth,
-    blendedSingleDps,
-    resRegular.totalCritChance,
-    input.headshotRate
+  let sparkburstSingleDps = 0;
+  let sparkburstAoeDps = 0;
+  const hasCooldownSparkburst = perks.some(
+    (p) =>
+      p.type === "sparkburst_kill" ||
+      p.type === "sparkburst_impact" ||
+      p.type === "sparkburst_headshot" ||
+      p.type === "sparkburst_hitstreak"
   );
+  if (hasSparkburstReload || hasCooldownSparkburst) {
+    const critAvg = 1 + resRegular.totalCritChance * resRegular.totalCritDamage;
+    const sparkPerTrigger =
+      110 *
+      (Math.max(0, input.heroAbilityDamage) / 100) *
+      (1 + (Math.max(0, input.offense) + Math.max(0, input.tech)) / 100) *
+      critAvg *
+      12;
+    if (hasSparkburstReload) {
+      const cycleSeconds = Math.max(
+        1.0,
+        (resRegular.effectiveReloadTime ?? 1.5) + 1 / Math.max(0.5, resRegular.effectiveFireRate)
+      );
+      sparkburstSingleDps = sparkPerTrigger / cycleSeconds;
+      sparkburstAoeDps = sparkburstSingleDps * SCORE_BENCHMARK.explosionTargets;
+    } else {
+      sparkburstSingleDps = sparkPerTrigger / 5.0;
+      sparkburstAoeDps = sparkburstSingleDps * SCORE_BENCHMARK.explosionTargets;
+    }
+  }
+
+  const effectiveDps =
+    blendedSingleDps +
+    sparkburstSingleDps +
+    (resRegular.affliction.active ? resRegular.affliction.dpsContribution : 0);
+  const aoeDps =
+    computeAoeDps(
+      weapon,
+      effectiveSixth,
+      blendedSingleDps,
+      resRegular.totalCritChance,
+      input.headshotRate
+    ) + sparkburstAoeDps;
   const handlingRaw = computeHandlingRaw(
     weapon,
     effectiveSixth,
@@ -407,15 +502,25 @@ export function computeCatalogBenchmarks(
   let maxSingle = 1;
   let maxAoe = 1;
   let maxHandling = 1;
+  const singles: number[] = [];
+  const aoes: number[] = [];
 
   for (const weapon of weapons) {
     const best = findOptimalWeaponLoadout(weapon, options);
+    singles.push(best.effectiveDps);
+    aoes.push(best.aoeDps);
     if (best.effectiveDps > maxSingle) maxSingle = best.effectiveDps;
     if (best.aoeDps > maxAoe) maxAoe = best.aoeDps;
     if (best.handlingRaw > maxHandling) maxHandling = best.handlingRaw;
   }
 
-  return { maxSingle, maxAoe, maxHandling };
+  return {
+    maxSingle,
+    maxAoe,
+    maxHandling,
+    p95Single: getPercentile(singles, 0.95),
+    p95Aoe: getPercentile(aoes, 0.95),
+  };
 }
 
 /**
@@ -425,8 +530,10 @@ export function normalizeLoadoutScore(
   raw: RawLoadoutMetrics,
   benchmarks: CatalogBenchmarks
 ): WeaponScoreResult {
-  const rawSingle = Math.sqrt(Math.max(0, raw.effectiveDps) / benchmarks.maxSingle) * 100;
-  const rawAoe = raw.aoeDps > 0 ? Math.sqrt(raw.aoeDps / benchmarks.maxAoe) * 100 : 0;
+  const p95Single = benchmarks.p95Single ?? benchmarks.maxSingle;
+  const p95Aoe = benchmarks.p95Aoe ?? benchmarks.maxAoe;
+  const rawSingle = normalizeSoftCapCurve(raw.effectiveDps, p95Single, benchmarks.maxSingle);
+  const rawAoe = raw.aoeDps > 0 ? normalizeSoftCapCurve(raw.aoeDps, p95Aoe, benchmarks.maxAoe) : 0;
   const rawHandling = (raw.handlingRaw / benchmarks.maxHandling) * 100;
 
   const singleTargetScore = Math.round(rawSingle * 100) / 100;
@@ -471,9 +578,13 @@ export function scoreWeaponCatalog(
   let maxSingle = 1;
   let maxAoe = 1;
   let maxHandling = 1;
+  const singles: number[] = [];
+  const aoes: number[] = [];
 
   for (const weapon of weapons) {
     const baseBest = findOptimalWeaponLoadout(weapon, globalOptions);
+    singles.push(baseBest.effectiveDps);
+    aoes.push(baseBest.aoeDps);
     if (baseBest.effectiveDps > maxSingle) maxSingle = baseBest.effectiveDps;
     if (baseBest.aoeDps > maxAoe) maxAoe = baseBest.aoeDps;
     if (baseBest.handlingRaw > maxHandling) maxHandling = baseBest.handlingRaw;
@@ -488,7 +599,13 @@ export function scoreWeaponCatalog(
     }
   }
 
-  const benchmarks: CatalogBenchmarks = { maxSingle, maxAoe, maxHandling };
+  const benchmarks: CatalogBenchmarks = {
+    maxSingle,
+    maxAoe,
+    maxHandling,
+    p95Single: getPercentile(singles, 0.95),
+    p95Aoe: getPercentile(aoes, 0.95),
+  };
   const scored: Record<string, WeaponScoreResult> = {};
   for (const weapon of weapons) {
     scored[weapon.slug] = normalizeLoadoutScore(rawBySlug[weapon.slug], benchmarks);

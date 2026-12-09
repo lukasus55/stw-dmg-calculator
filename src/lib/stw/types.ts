@@ -58,7 +58,19 @@ export type PerkStatType =
   | "conditional_snared"
   | "conditional_stunned"
   | "conditional_dancing"
-  | "conditional_mist_monsters";
+  | "conditional_mist_monsters"
+  | "sparkburst_reload"
+  | "sparkburst_kill"
+  | "sparkburst_impact"
+  | "sparkburst_headshot"
+  | "sparkburst_hitstreak"
+  | "ranged_dmg_vs_nature"
+  | "melee_dmg_vs_nature"
+  | "stormking_special"
+  | "hunters_mark"
+  | "lovestruck_stun"
+  | "curse_mark"
+  | "auto_reload";
 
 export type SixthPerkType =
   | "affliction"
@@ -81,6 +93,7 @@ export type SixthPerkType =
   | "dance"
   | "shield_regen"
   | "execute"
+  | "missing_health_damage"
   | "elemental_bonus"
   | "special"
   | "none";
