@@ -18,7 +18,14 @@ export function GameAssetImage({
   size = 64,
   className = "",
 }: GameAssetImageProps) {
+  const [prevSrc, setPrevSrc] = useState(src);
   const [failed, setFailed] = useState(false);
+
+  if (src !== prevSrc) {
+    setPrevSrc(src);
+    setFailed(false);
+  }
+
   const resolvedSrc = !src || failed ? FALLBACK_SRC : src;
 
   return (
